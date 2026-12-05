@@ -8,4 +8,19 @@
     <string name="saved_weather">Tempo guardado · atualização necessária</string>
     <string name="last_updated">Atualizado: %1$s</string>
     <string name="saved_weather_short">Guardado</string>
+    <string name="widget_condition_clear">Céu limpo</string>
+    <string name="widget_condition_mostly_clear">Pouco nublado</string>
+    <string name="widget_condition_cloudy">Nublado</string>
+    <string name="widget_condition_foggy">Nevoeiro</string>
+    <string name="widget_condition_drizzle">Chuvisco</string>
+    <string name="widget_condition_rain">Chuva</string>
+    <string name="widget_condition_snow">Neve</string>
+    <string name="widget_condition_showers">Aguaceiros</string>
+    <string name="widget_condition_thunderstorm">Trovoada</string>
+    <string name="widget_condition_unknown">Tempo</string>
+    <string name="widget_spoken_range">Máxima de %1$d°, mínima de %2$d°</string>
+    <string name="widget_preview_city">Tasquente</string>
+    <string name="widget_preview_details" formatted="false">Precip. 20% · IQA 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

@@ -8,4 +8,19 @@
     <string name="saved_weather">Saved weather · update needed</string>
     <string name="last_updated">Updated %1$s</string>
     <string name="saved_weather_short">Saved</string>
+    <string name="widget_condition_clear">Clear</string>
+    <string name="widget_condition_mostly_clear">Mostly clear</string>
+    <string name="widget_condition_cloudy">Cloudy</string>
+    <string name="widget_condition_foggy">Foggy</string>
+    <string name="widget_condition_drizzle">Drizzle</string>
+    <string name="widget_condition_rain">Rain</string>
+    <string name="widget_condition_snow">Snow</string>
+    <string name="widget_condition_showers">Showers</string>
+    <string name="widget_condition_thunderstorm">Thunderstorm</string>
+    <string name="widget_condition_unknown">Weather</string>
+    <string name="widget_spoken_range">High %1$d°, low %2$d°</string>
+    <string name="widget_preview_city">Tashkent</string>
+    <string name="widget_preview_details" formatted="false">Precip. 20% · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

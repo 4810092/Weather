@@ -8,4 +8,19 @@
     <string name="saved_weather">सहेजा गया मौसम · अपडेट ज़रूरी</string>
     <string name="last_updated">अपडेट: %1$s</string>
     <string name="saved_weather_short">सहेजा गया</string>
+    <string name="widget_condition_clear">साफ़</string>
+    <string name="widget_condition_mostly_clear">अधिकतर साफ़</string>
+    <string name="widget_condition_cloudy">बादल</string>
+    <string name="widget_condition_foggy">कोहरा</string>
+    <string name="widget_condition_drizzle">फुहार</string>
+    <string name="widget_condition_rain">बारिश</string>
+    <string name="widget_condition_snow">बर्फ़</string>
+    <string name="widget_condition_showers">बौछारें</string>
+    <string name="widget_condition_thunderstorm">आँधी-तूफ़ान</string>
+    <string name="widget_condition_unknown">मौसम</string>
+    <string name="widget_spoken_range">अधिकतम %1$d°, न्यूनतम %2$d°</string>
+    <string name="widget_preview_city">ताशकंद</string>
+    <string name="widget_preview_details" formatted="false">वर्षण 20% · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

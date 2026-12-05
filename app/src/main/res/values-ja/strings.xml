@@ -8,4 +8,19 @@
     <string name="saved_weather">保存済みの天気 · 更新が必要です</string>
     <string name="last_updated">更新：%1$s</string>
     <string name="saved_weather_short">保存済み</string>
+    <string name="widget_condition_clear">快晴</string>
+    <string name="widget_condition_mostly_clear">おおむね晴れ</string>
+    <string name="widget_condition_cloudy">曇り</string>
+    <string name="widget_condition_foggy">霧</string>
+    <string name="widget_condition_drizzle">霧雨</string>
+    <string name="widget_condition_rain">雨</string>
+    <string name="widget_condition_snow">雪</string>
+    <string name="widget_condition_showers">にわか雨</string>
+    <string name="widget_condition_thunderstorm">雷雨</string>
+    <string name="widget_condition_unknown">天気</string>
+    <string name="widget_spoken_range">最高%1$d度、最低%2$d度</string>
+    <string name="widget_preview_city">タシュケント</string>
+    <string name="widget_preview_details" formatted="false">降水確率 20% · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

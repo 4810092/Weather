@@ -8,4 +8,19 @@
     <string name="saved_weather">Saqlangan ob-havo · yangilash kerak</string>
     <string name="last_updated">Yangilandi: %1$s</string>
     <string name="saved_weather_short">Saqlangan</string>
+    <string name="widget_condition_clear">Ochiq</string>
+    <string name="widget_condition_mostly_clear">Asosan ochiq</string>
+    <string name="widget_condition_cloudy">Bulutli</string>
+    <string name="widget_condition_foggy">Tumanli</string>
+    <string name="widget_condition_drizzle">Mayda yomg‘ir</string>
+    <string name="widget_condition_rain">Yomg‘ir</string>
+    <string name="widget_condition_snow">Qor</string>
+    <string name="widget_condition_showers">Jala</string>
+    <string name="widget_condition_thunderstorm">Momaqaldiroq</string>
+    <string name="widget_condition_unknown">Ob-havo</string>
+    <string name="widget_spoken_range">Eng yuqori %1$d°, eng past %2$d°</string>
+    <string name="widget_preview_city">Toshkent</string>
+    <string name="widget_preview_details" formatted="false">Yog‘in 20% · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

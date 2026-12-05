@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="widget_background">#101820</color>
-    <color name="widget_primary">#F3F7FC</color>
-    <color name="widget_secondary">#AFC3D6</color>
-    <color name="widget_tertiary">#C1D4E8</color>
+    <color name="widget_background">#1B2B37</color>
+    <color name="widget_primary">#EDF4F8</color>
+    <color name="widget_secondary">#C2D3DE</color>
+    <color name="widget_tertiary">#A8BECD</color>
+    <color name="widget_accent">#92BBD1</color>
+    <color name="widget_divider">#3A505E</color>
 </resources>

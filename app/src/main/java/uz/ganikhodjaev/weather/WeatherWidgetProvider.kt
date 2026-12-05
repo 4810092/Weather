@@ -6,15 +6,20 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Paint
+import android.os.Build
 import android.os.Bundle
+import android.text.format.DateUtils
+import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Date
+import uz.ganikhodjaev.weather.shared.model.WeatherCondition
+import uz.ganikhodjaev.weather.shared.model.weatherCondition
 import uz.ganikhodjaev.weather.surface.SurfaceWeatherRenderModel
-import uz.ganikhodjaev.weather.surface.SurfaceWeatherState
 import uz.ganikhodjaev.weather.surface.buildSurfaceWeatherRenderModel
 
 class WeatherWidgetProvider : AppWidgetProvider() {
@@ -35,20 +40,6 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         updateWidgets(context, appWidgetManager, appWidgetIds)
     }
 
-    private fun updateWidgets(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray
-    ) {
-        val nowEpochSeconds = System.currentTimeMillis() / 1_000L
-        appWidgetIds.forEach { appWidgetId ->
-            val height = appWidgetManager.getAppWidgetOptions(appWidgetId)
-                .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 180)
-            val compact = height < 180 * context.resources.configuration.fontScale
-            appWidgetManager.updateAppWidget(appWidgetId, views(context, nowEpochSeconds, compact))
-        }
-    }
-
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action == ACTION_WIDGET_DATA_CHANGED) {
@@ -58,118 +49,211 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    private fun views(context: Context, nowEpochSeconds: Long, compact: Boolean): RemoteViews {
+    private fun updateWidgets(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         val preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
-        val model = buildSurfaceWeatherRenderModel(preferences.all, nowEpochSeconds)
+        val model = buildSurfaceWeatherRenderModel(
+            preferences.all,
+            System.currentTimeMillis() / 1000
+        )
         val openApp = PendingIntent.getActivity(
             context,
             0,
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        return RemoteViews(context.packageName, R.layout.weather_widget).apply {
-            if (model.state == SurfaceWeatherState.Empty) {
-                setTextViewText(R.id.widget_location, context.getString(R.string.widget_open_nimbo))
-                setViewVisibility(R.id.widget_temperature, View.GONE)
-                setViewVisibility(R.id.widget_temperature_range, View.GONE)
-                setViewVisibility(R.id.widget_details, View.GONE)
-                setViewVisibility(R.id.widget_status, View.GONE)
+        appWidgetIds.forEach { id ->
+            val views = if (model.showsOpenAction) {
+                RemoteViews(context.packageName, R.layout.weather_widget_empty).apply {
+                    setOnClickPendingIntent(R.id.widget_root, openApp)
+                }
             } else {
-                renderWeather(context, model, compact)
+                sizedViews(manager.getAppWidgetOptions(id)) { width, height ->
+                    weatherViews(context, model, width, height).apply {
+                        setOnClickPendingIntent(R.id.widget_root, openApp)
+                    }
+                }
             }
-            setOnClickPendingIntent(R.id.widget_root, openApp)
+            manager.updateAppWidget(id, views)
         }
     }
 
-    private fun RemoteViews.renderWeather(
+    @Suppress("DEPRECATION")
+    private fun sizedViews(options: Bundle, render: (Float, Float) -> RemoteViews): RemoteViews {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val sizes = options.getParcelableArrayList<SizeF>(
+                AppWidgetManager.OPTION_APPWIDGET_SIZES
+            )
+            if (!sizes.isNullOrEmpty() && sizes.size <= 16) {
+                return RemoteViews(sizes.associateWith { render(it.width, it.height) })
+            }
+        }
+        val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 180).toFloat()
+        val minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110).toFloat()
+        val maxWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, minWidth.toInt())
+        val maxHeight = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
+            minHeight.toInt()
+        )
+        return RemoteViews(
+            render(maxWidth.toFloat(), minHeight),
+            render(minWidth, maxHeight.toFloat())
+        )
+    }
+
+    private fun weatherViews(
         context: Context,
         model: SurfaceWeatherRenderModel,
-        compact: Boolean
-    ) {
-        val temperature = requireNotNull(model.temperature)
-        val temperatureUnit = requireNotNull(model.temperatureUnit)
-        val maximum = model.temperatureMaximum
-        val minimum = model.temperatureMinimum
-        val details = buildString {
-            append(weatherSymbol(requireNotNull(model.weatherCode)))
-            model.rainChance?.let { chance ->
-                val locale = context.resources.configuration.locales[0]
-                val percent = NumberFormat.getPercentInstance(locale).format(chance / 100.0)
-                append("  ·  ")
-                append(context.getString(R.string.widget_precipitation, percent))
-            }
-            model.airQuality?.let { airQuality ->
-                append("  ·  ")
-                append(context.getString(R.string.widget_aqi, airQuality))
-            }
-        }
-
-        setTextViewText(R.id.widget_location, requireNotNull(model.location))
-        setTextViewText(R.id.widget_temperature, "$temperature$temperatureUnit")
-        setViewVisibility(R.id.widget_temperature, View.VISIBLE)
-        if (model.showsDailyRange && !compact) {
-            setTextViewText(
-                R.id.widget_temperature_range,
-                context.getString(
-                    R.string.widget_temperature_range,
-                    requireNotNull(maximum),
-                    requireNotNull(minimum)
-                )
+        width: Float,
+        height: Float
+    ): RemoteViews {
+        val locale = context.resources.configuration.locales[0]
+        val numbers = NumberFormat.getIntegerInstance(locale)
+        val temperature = numbers.format(requireNotNull(model.temperature)) + model.temperatureUnit
+        val (icon, label) = conditionResources(requireNotNull(model.weatherCode))
+        val condition = context.getString(label)
+        val range = if (model.showsDailyRange) {
+            context.getString(
+                R.string.widget_temperature_range,
+                model.temperatureMaximum,
+                model.temperatureMinimum
             )
-            setViewVisibility(R.id.widget_temperature_range, View.VISIBLE)
         } else {
-            setViewVisibility(R.id.widget_temperature_range, View.GONE)
+            null
         }
-        setTextViewText(R.id.widget_details, details)
-        setViewVisibility(R.id.widget_details, if (compact) View.GONE else View.VISIBLE)
-        val updated = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
-            .format(Date(requireNotNull(model.updatedAtEpochSeconds) * 1_000))
-        setTextViewText(
-            R.id.widget_status,
-            listOfNotNull(
-                if (compact) updated else context.getString(R.string.last_updated, updated),
+        val metrics = listOfNotNull(
+            model.rainChance?.let {
+                val percent = NumberFormat.getPercentInstance(locale).format(it / 100.0)
+                context.getString(R.string.widget_precipitation, percent)
+            },
+            model.airQuality?.let { context.getString(R.string.widget_aqi, it) }
+        ).joinToString("  ·  ")
+        val updated = Date(requireNotNull(model.updatedAtEpochSeconds) * 1000)
+        val time = android.text.format.DateFormat.getTimeFormat(context).format(updated)
+        val date = DateFormat.getDateInstance(DateFormat.SHORT, locale).format(updated)
+        val timestamp = if (DateUtils.isToday(updated.time)) time else "$date $time"
+        val status = if (model.showsStaleStatus) {
+            "${context.getString(R.string.saved_weather_short)} · $timestamp"
+        } else {
+            context.getString(R.string.last_updated, timestamp)
+        }
+        val description = listOfNotNull(
+            model.location,
+            temperature,
+            condition,
+            range?.let {
                 context.getString(
-                    if (compact) R.string.saved_weather_short else R.string.saved_weather
-                ).takeIf { model.showsStaleStatus }
-            ).joinToString("\n")
-        )
-        setViewVisibility(R.id.widget_status, View.VISIBLE)
-        setContentDescription(
-            R.id.widget_status,
-            listOfNotNull(
-                context.getString(R.string.last_updated, updated),
-                context.getString(R.string.saved_weather).takeIf { model.showsStaleStatus }
-            ).joinToString(". ")
-        )
-        if (compact) {
-            val padding = (8 * context.resources.displayMetrics.density).toInt()
-            setViewPadding(R.id.widget_root, padding, padding, padding, padding)
-            val fontScale = context.resources.configuration.fontScale
-            // Home widgets cannot scroll. Keep the status readable in a short resized widget.
-            val scale = minOf(fontScale, 1.2f)
-            setTextViewTextSize(R.id.widget_temperature, TypedValue.COMPLEX_UNIT_DIP, 28f * scale)
-            setTextViewTextSize(R.id.widget_status, TypedValue.COMPLEX_UNIT_DIP, 12f * scale)
-            setTextViewTextSize(R.id.widget_location, TypedValue.COMPLEX_UNIT_SP, 12f)
-            if (fontScale > 1.2f) {
-                setViewVisibility(R.id.widget_location, View.GONE)
-                setContentDescription(
-                    R.id.widget_temperature,
-                    "${model.location}, $temperature$temperatureUnit"
+                    R.string.widget_spoken_range,
+                    model.temperatureMaximum,
+                    model.temperatureMinimum
                 )
+            },
+            metrics.takeIf { it.isNotEmpty() },
+            context.getString(R.string.saved_weather).takeIf { model.showsStaleStatus },
+            context.getString(R.string.last_updated, "$date $time")
+        ).joinToString(". ")
+
+        val fontScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
+        val compact = height < 126 * fontScale || width < 220 * fontScale
+        val narrow = width < 175 * fontScale
+        val spacious = height >= 190 * fontScale && width >= 270 * fontScale
+        val short = height < 100 * fontScale
+        val slim = height < 75 * fontScale
+        val showOutlook = width >= 148 * fontScale
+        val showMetrics = metrics.isNotEmpty() && !short
+        val padding = when {
+            slim -> 8
+            compact -> 10
+            spacious -> 20
+            height < 150 * fontScale -> 12
+            else -> 16
+        }
+        val footerWidth = textWidth(context, metrics, 13f) + textWidth(context, status, 12f)
+        val inlineStatus = showMetrics &&
+            width >= 260 * fontScale &&
+            footerWidth + 16 <= width - 2 * padding
+        val footer = when {
+            !slim -> status
+            model.showsStaleStatus -> context.getString(R.string.saved_weather_short)
+            else -> time
+        }
+        val inset = (padding * context.resources.displayMetrics.density + 0.5f).toInt()
+        return RemoteViews(context.packageName, R.layout.weather_widget).apply {
+            setViewPadding(R.id.widget_root, inset, inset, inset, inset)
+            setContentDescription(R.id.widget_root, description)
+            setTextViewText(R.id.widget_location, model.location)
+            setTextViewText(R.id.widget_temperature, temperature)
+            setImageViewResource(R.id.widget_icon, icon)
+            setTextViewText(R.id.widget_condition, condition)
+            setTextViewText(R.id.widget_temperature_range, range)
+            setTextViewText(R.id.widget_details, metrics)
+            setTextViewText(R.id.widget_status_inline, status)
+            setTextViewText(R.id.widget_status, footer)
+            setViewVisibility(R.id.widget_outlook, visible(showOutlook))
+            setViewVisibility(R.id.widget_temperature_range, visible(range != null))
+            setViewVisibility(R.id.widget_details, visible(showMetrics))
+            setViewVisibility(R.id.widget_divider, visible(!short))
+            setViewVisibility(R.id.widget_status_inline, visible(inlineStatus))
+            setViewVisibility(R.id.widget_status, visible(!inlineStatus))
+            val citySize = when {
+                slim -> 13f
+                compact -> 14f
+                spacious -> 18f
+                else -> 16f
+            }
+            val temperatureSize = when {
+                slim -> 21f
+                narrow -> 26f
+                compact -> 32f
+                spacious -> 58f
+                else -> 42f
+            }
+            textSize(R.id.widget_location, citySize)
+            textSize(R.id.widget_temperature, temperatureSize)
+            textSize(R.id.widget_condition, if (spacious) 18f else citySize - 1f)
+            textSize(R.id.widget_temperature_range, if (compact) 12f else 13f)
+            textSize(R.id.widget_status, if (slim) 11f else 12f)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val iconSize = when {
+                    spacious -> 40f
+                    narrow -> 24f
+                    else -> 28f
+                }
+                setViewLayoutWidth(R.id.widget_icon, iconSize, TypedValue.COMPLEX_UNIT_DIP)
+                setViewLayoutHeight(R.id.widget_icon, iconSize, TypedValue.COMPLEX_UNIT_DIP)
             }
         }
     }
 
-    private fun weatherSymbol(code: Int): String = when (code) {
-        0 -> "☀"
-        1, 2 -> "🌤"
-        3 -> "☁"
-        45, 48 -> "≋"
-        51, 53, 55, 56, 57 -> "☂"
-        61, 63, 65, 66, 67, 80, 81, 82 -> "☔"
-        71, 73, 75, 77, 85, 86 -> "❄"
-        95, 96, 99 -> "ϟ"
-        else -> "Nimbo"
+    private fun RemoteViews.textSize(id: Int, sp: Float) {
+        setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, sp)
+    }
+
+    private fun textWidth(context: Context, value: String, sp: Float): Float {
+        val metrics = context.resources.displayMetrics
+        val paint = Paint().apply {
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics)
+        }
+        return paint.measureText(value) / metrics.density
+    }
+
+    private fun visible(show: Boolean): Int = if (show) View.VISIBLE else View.GONE
+
+    private fun conditionResources(code: Int): Pair<Int, Int> = when (weatherCondition(code)) {
+        WeatherCondition.Clear -> R.drawable.widget_clear to R.string.widget_condition_clear
+        WeatherCondition.MainlyClear ->
+            R.drawable.widget_mainly_clear to
+                R.string.widget_condition_mostly_clear
+        WeatherCondition.Cloudy -> R.drawable.widget_cloudy to R.string.widget_condition_cloudy
+        WeatherCondition.Fog -> R.drawable.widget_fog to R.string.widget_condition_foggy
+        WeatherCondition.Drizzle -> R.drawable.widget_drizzle to R.string.widget_condition_drizzle
+        WeatherCondition.Rain -> R.drawable.widget_rain to R.string.widget_condition_rain
+        WeatherCondition.Snow -> R.drawable.widget_snow to R.string.widget_condition_snow
+        WeatherCondition.Showers -> R.drawable.widget_showers to R.string.widget_condition_showers
+        WeatherCondition.Thunderstorm ->
+            R.drawable.widget_storm to
+                R.string.widget_condition_thunderstorm
+        WeatherCondition.Unknown ->
+            R.drawable.widget_thermometer to R.string.widget_condition_unknown
     }
 
     private companion object {

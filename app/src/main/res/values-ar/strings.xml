@@ -8,4 +8,19 @@
     <string name="saved_weather">طقس محفوظ · يلزم التحديث</string>
     <string name="last_updated">آخر تحديث: %1$s</string>
     <string name="saved_weather_short">محفوظ</string>
+    <string name="widget_condition_clear">صافٍ</string>
+    <string name="widget_condition_mostly_clear">صافٍ غالبًا</string>
+    <string name="widget_condition_cloudy">غائم</string>
+    <string name="widget_condition_foggy">ضبابي</string>
+    <string name="widget_condition_drizzle">رذاذ</string>
+    <string name="widget_condition_rain">مطر</string>
+    <string name="widget_condition_snow">ثلج</string>
+    <string name="widget_condition_showers">زخات</string>
+    <string name="widget_condition_thunderstorm">عاصفة رعدية</string>
+    <string name="widget_condition_unknown">الطقس</string>
+    <string name="widget_spoken_range">العظمى %1$d°، الصغرى %2$d°</string>
+    <string name="widget_preview_city">طشقند</string>
+    <string name="widget_preview_details" formatted="false">هطول ٢٠٪ · AQI ٢٣</string>
+    <string name="widget_preview_temperature">١٦°C</string>
+    <string name="widget_preview_range">↑١٨°  ↓١٢°</string>
 </resources>

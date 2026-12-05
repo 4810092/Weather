@@ -8,4 +8,19 @@
     <string name="saved_weather">Gespeichertes Wetter · Aktualisierung nötig</string>
     <string name="last_updated">Aktualisiert: %1$s</string>
     <string name="saved_weather_short">Gespeichert</string>
+    <string name="widget_condition_clear">Klar</string>
+    <string name="widget_condition_mostly_clear">Überwiegend klar</string>
+    <string name="widget_condition_cloudy">Bewölkt</string>
+    <string name="widget_condition_foggy">Neblig</string>
+    <string name="widget_condition_drizzle">Nieselregen</string>
+    <string name="widget_condition_rain">Regen</string>
+    <string name="widget_condition_snow">Schnee</string>
+    <string name="widget_condition_showers">Schauer</string>
+    <string name="widget_condition_thunderstorm">Gewitter</string>
+    <string name="widget_condition_unknown">Wetter</string>
+    <string name="widget_spoken_range">Höchstwert %1$d°, Tiefstwert %2$d°</string>
+    <string name="widget_preview_city">Taschkent</string>
+    <string name="widget_preview_details" formatted="false">Niederschlag 20 % · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

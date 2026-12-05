@@ -8,4 +8,19 @@
     <string name="saved_weather">已保存的天气 · 需要更新</string>
     <string name="last_updated">更新时间：%1$s</string>
     <string name="saved_weather_short">已保存</string>
+    <string name="widget_condition_clear">晴</string>
+    <string name="widget_condition_mostly_clear">大部晴朗</string>
+    <string name="widget_condition_cloudy">多云</string>
+    <string name="widget_condition_foggy">有雾</string>
+    <string name="widget_condition_drizzle">毛毛雨</string>
+    <string name="widget_condition_rain">雨</string>
+    <string name="widget_condition_snow">雪</string>
+    <string name="widget_condition_showers">阵雨</string>
+    <string name="widget_condition_thunderstorm">雷暴</string>
+    <string name="widget_condition_unknown">天气</string>
+    <string name="widget_spoken_range">最高%1$d度，最低%2$d度</string>
+    <string name="widget_preview_city">塔什干</string>
+    <string name="widget_preview_details" formatted="false">降水 20% · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>

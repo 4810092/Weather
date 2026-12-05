@@ -8,4 +8,19 @@
     <string name="saved_weather">Сохранённая погода · нужно обновить</string>
     <string name="last_updated">Обновлено: %1$s</string>
     <string name="saved_weather_short">Сохранено</string>
+    <string name="widget_condition_clear">Ясно</string>
+    <string name="widget_condition_mostly_clear">Преимущественно ясно</string>
+    <string name="widget_condition_cloudy">Облачно</string>
+    <string name="widget_condition_foggy">Туман</string>
+    <string name="widget_condition_drizzle">Морось</string>
+    <string name="widget_condition_rain">Дождь</string>
+    <string name="widget_condition_snow">Снег</string>
+    <string name="widget_condition_showers">Ливни</string>
+    <string name="widget_condition_thunderstorm">Гроза</string>
+    <string name="widget_condition_unknown">Погода</string>
+    <string name="widget_spoken_range">Максимум %1$d°, минимум %2$d°</string>
+    <string name="widget_preview_city">Ташкент</string>
+    <string name="widget_preview_details" formatted="false">Осадки 20 % · AQI 23</string>
+    <string name="widget_preview_temperature">16°C</string>
+    <string name="widget_preview_range">↑18°  ↓12°</string>
 </resources>
