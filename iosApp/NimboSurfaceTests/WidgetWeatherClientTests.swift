@@ -21,7 +21,7 @@ final class WidgetWeatherClientTests: XCTestCase {
         XCTAssertEqual(values["daily"], "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset")
     }
 
-    func testMapsNearestHourlyValueAndTodaysRange() throws {
+    func testMapsCurrentHourlyValueAndTodaysRange() throws {
         let fetchedAt = now.addingTimeInterval(-1)
         let snapshot = try WidgetWeatherClient.snapshot(
             forecast: forecastJSON(hourlyTimes: [1_779_999_600, 1_780_000_400]),
@@ -40,6 +40,28 @@ final class WidgetWeatherClientTests: XCTestCase {
         XCTAssertEqual(snapshot.airQuality, 42)
         XCTAssertEqual(snapshot.maximum, 27)
         XCTAssertEqual(snapshot.minimum, 16)
+    }
+
+    func testCurrentWeatherChangesAtTheHourBoundary() throws {
+        let hour: Int64 = 1_780_002_000
+        let times = [hour, hour + 3_600]
+        let forecast = forecastJSON(
+            hourlyTimes: times, temperatures: [11, 10],
+            weatherCodes: [2, 3], probabilities: [0, 25]
+        )
+        let airQuality = airQualityJSON(times: times, values: [47, 48])
+        for offset in [-1, 0, 1_920, 3_599, 3_600] {
+            let now = Date(timeIntervalSince1970: TimeInterval(hour + Int64(offset)))
+            let snapshot = try WidgetWeatherClient.snapshot(
+                forecast: forecast, airQuality: airQuality, config: configuration(),
+                fetchedAt: now, now: now
+            )
+            let nextHour = offset == 3_600
+            XCTAssertEqual(snapshot.temperature, nextHour ? 10 : 11, "offset \(offset)")
+            XCTAssertEqual(snapshot.airQuality, nextHour ? 48 : 47, "offset \(offset)")
+            XCTAssertEqual(snapshot.weatherCode, nextHour ? 3 : 2, "offset \(offset)")
+            XCTAssertEqual(snapshot.rainChance, nextHour ? 25 : 0, "offset \(offset)")
+        }
     }
 
     func testFahrenheitUsesKotlinHalfAwayFromZeroRounding() throws {

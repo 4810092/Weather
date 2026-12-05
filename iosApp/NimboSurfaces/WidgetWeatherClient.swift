@@ -55,7 +55,7 @@ enum WidgetWeatherClient {
     ) throws -> SurfaceWeatherSnapshot {
         try validate(config: config)
         let decoded = try JSONDecoder().decode(ForecastResponse.self, from: forecast)
-        let current = try decoded.hourly.nearest(to: now)
+        let current = try decoded.hourly.current(at: now)
         let today = decoded.daily?.today(at: now, timezone: decoded.timezone)
         let aqi = airQuality.flatMap { try? decodeAirQuality($0, nearestTo: current.time) }
         let temperature = try displayTemperature(current.temperature, unit: config.temperatureUnit)
@@ -180,16 +180,18 @@ private struct ForecastResponse: Decodable {
             humidity = try values.decode([Int].self, forKey: .humidity)
         }
 
-        func nearest(to now: Date) throws -> (time: Int64, temperature: Double, weatherCode: Int, precipitationProbability: Int?) {
+        func current(at now: Date) throws -> (time: Int64, temperature: Double, weatherCode: Int, precipitationProbability: Int?) {
             let requiredCount = [
                 time.count, temperature.count, apparentTemperature.count,
                 weatherCode.count, windSpeed.count, humidity.count
             ].min() ?? 0
-            guard requiredCount > 0 else { throw WidgetWeatherClient.Error.invalidForecast }
             let target = Int64(now.timeIntervalSince1970)
-            guard let index = (0..<requiredCount).min(by: {
-                distance(time[$0], from: target) < distance(time[$1], from: target)
-            }) else { throw WidgetWeatherClient.Error.invalidForecast }
+            let indices = 0..<requiredCount
+            // Match the app's weatherHourAt: each forecast applies from its timestamp.
+            let startedHour = indices.filter { time[$0] <= target }.max { time[$0] < time[$1] }
+            guard let index = startedHour ?? indices.min(by: { time[$0] < time[$1] }) else {
+                throw WidgetWeatherClient.Error.invalidForecast
+            }
             let chance = precipitationProbability.indices.contains(index) ? precipitationProbability[index] : nil
             guard temperature[index].isFinite,
                   distance(time[index], from: target) <= WidgetWeatherClient.maximumCurrentObservationDistance,
