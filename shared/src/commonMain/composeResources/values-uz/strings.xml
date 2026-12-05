@@ -96,7 +96,7 @@
   <string name="comparison_cooler">Kecha shu vaqtdagidan biroz salqinroq.</string>
   <string name="comparison_much_cooler">Kecha shu vaqtdagidan ancha salqinroq.</string>
   <string name="comparison_unavailable">Kelgusi soatlarning aniq ko‘rinishi.</string>
-  <string name="upcoming_rain">Taxminan %1$s da yomg‘ir yog‘ishi mumkin.</string>
+  <string name="upcoming_rain">Taxminan soat %1$s da yog‘ingarchilik kutilmoqda.</string>
   <string name="upcoming_cooler">Taxminan %1$s da havo salqinlashadi.</string>
   <string name="upcoming_warmer">Taxminan %1$s da havo iliqlashadi.</string>
   <string name="reason_comfortable">qulay harorat</string>

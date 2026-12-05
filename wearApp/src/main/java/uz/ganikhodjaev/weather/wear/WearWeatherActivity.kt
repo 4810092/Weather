@@ -12,6 +12,7 @@ import com.google.android.gms.wearable.DataMap
 import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.Wearable
 import java.text.DateFormat
+import java.text.NumberFormat
 import java.util.Date
 import uz.ganikhodjaev.weather.surface.SurfaceWeatherKeys
 import uz.ganikhodjaev.weather.surface.SurfaceWeatherRenderModel
@@ -59,6 +60,7 @@ class WearWeatherActivity :
                 SurfaceWeatherKeys.RAIN_CHANCE,
                 intent.getIntExtra(SurfaceWeatherKeys.RAIN_CHANCE, 10)
             )
+            .remove(SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY)
             .putInt(
                 SurfaceWeatherKeys.AIR_QUALITY,
                 intent.getIntExtra(SurfaceWeatherKeys.AIR_QUALITY, 42)
@@ -120,13 +122,20 @@ class WearWeatherActivity :
                 requireNotNull(model.temperatureUnit)
             )
             .putInt(SurfaceWeatherKeys.WEATHER_CODE, requireNotNull(model.weatherCode))
-            .putInt(SurfaceWeatherKeys.RAIN_CHANCE, requireNotNull(model.rainChance))
             .putInt(SurfaceWeatherKeys.AIR_QUALITY, model.airQuality ?: -1)
             .putBoolean(SurfaceWeatherKeys.HAS_DAILY_RANGE, model.showsDailyRange)
             .putLong(
                 SurfaceWeatherKeys.UPDATED_AT,
                 requireNotNull(model.updatedAtEpochSeconds)
             )
+        val chance = model.rainChance
+        if (chance == null) {
+            editor.remove(SurfaceWeatherKeys.RAIN_CHANCE)
+                .putBoolean(SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY, false)
+        } else {
+            editor.putInt(SurfaceWeatherKeys.RAIN_CHANCE, chance)
+                .remove(SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY)
+        }
         if (model.showsDailyRange) {
             editor
                 .putInt(
@@ -179,10 +188,17 @@ class WearWeatherActivity :
             }
         }
         findViewById<TextView>(R.id.details).apply {
-            text = model.airQuality?.let { airQuality ->
-                getString(R.string.details_with_aqi, requireNotNull(model.rainChance), airQuality)
-            } ?: getString(R.string.details, requireNotNull(model.rainChance))
-            visibility = View.VISIBLE
+            val details = listOfNotNull(
+                model.rainChance?.let { chance ->
+                    val locale = resources.configuration.locales[0]
+                    val locale = locale).format(chance / 100.0
+                    val percent = NumberFormat.getPercentInstance(locale)
+                    getString(R.string.precipitation, percent)
+                },
+                model.airQuality?.let { getString(R.string.air_quality, it) }
+            )
+            text = details.joinToString(" · ")
+            visibility = if (details.isEmpty()) View.GONE else View.VISIBLE
         }
         findViewById<TextView>(R.id.status).apply {
             val updated = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)

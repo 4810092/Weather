@@ -133,6 +133,43 @@ final class SurfaceWeatherStateTests: XCTestCase {
         )
     }
 
+    func testUnavailablePrecipitationRoundTripsWithoutLosingOtherFactsOrReusingOldChance() throws {
+        writeRequiredSnapshot(updatedAt: now, rainChance: 0)
+        let known = try XCTUnwrap(SurfaceWeatherStateReader.snapshot(from: defaults, now: now))
+        var context = known.applicationContext
+        context.removeValue(forKey: "rain_chance")
+        XCTAssertNil(SurfaceWeatherStateReader.snapshot(from: context, now: now))
+        context["has_precipitation_probability"] = false
+        let unknown = try XCTUnwrap(SurfaceWeatherStateReader.snapshot(from: context, now: now))
+        XCTAssertNil(unknown.rainChance)
+        XCTAssertNil(unknown.precipitationLabel)
+        XCTAssertEqual(unknown.temperature, known.temperature)
+        XCTAssertEqual(unknown.applicationContext["has_precipitation_probability"] as? Bool, false)
+        XCTAssertNil(unknown.applicationContext["rain_chance"])
+
+        unknown.write(to: defaults)
+        XCTAssertNil(defaults.object(forKey: "rain_chance"))
+        XCTAssertEqual(SurfaceWeatherStateReader.snapshot(from: defaults, now: now), unknown)
+        known.write(to: defaults)
+        XCTAssertNil(defaults.object(forKey: "has_precipitation_probability"))
+        XCTAssertEqual(SurfaceWeatherStateReader.snapshot(from: defaults, now: now)?.rainChance, 0)
+        XCTAssertNotNil(known.precipitationLabel)
+    }
+
+    func testInvalidOrConflictingPrecipitationMarkerFailsClosed() throws {
+        writeRequiredSnapshot(updatedAt: now)
+        let snapshot = try XCTUnwrap(SurfaceWeatherStateReader.snapshot(from: defaults, now: now))
+        var context = snapshot.applicationContext
+        for marker: Any in [false, 0, "false", NSNull()] as [Any] {
+            context["has_precipitation_probability"] = marker
+            XCTAssertNil(SurfaceWeatherStateReader.snapshot(from: context, now: now))
+        }
+        context["has_precipitation_probability"] = true
+        XCTAssertEqual(SurfaceWeatherStateReader.snapshot(from: context, now: now), snapshot)
+        context.removeValue(forKey: "rain_chance")
+        XCTAssertNil(SurfaceWeatherStateReader.snapshot(from: context, now: now))
+    }
+
     func testMissingDailyRangeFlagFailsClosed() {
         writeRequiredSnapshot(updatedAt: now)
         defaults.removeObject(forKey: "has_daily_range")
@@ -224,6 +261,7 @@ final class SurfaceWeatherStateTests: XCTestCase {
 
     func testRemovingSnapshotClearsEveryWeatherFact() {
         writeRequiredSnapshot(updatedAt: now, hasDailyRange: true)
+        defaults.set(false, forKey: "has_precipitation_probability")
         defaults.set(42, forKey: "aqi")
         defaults.set(27, forKey: "temperature_max")
         defaults.set(18, forKey: "temperature_min")
@@ -240,6 +278,7 @@ final class SurfaceWeatherStateTests: XCTestCase {
             "temperature_unit",
             "weather_code",
             "rain_chance",
+            "has_precipitation_probability",
             "aqi",
             "has_daily_range",
             "temperature_max",

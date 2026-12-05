@@ -95,7 +95,7 @@
   <string name="comparison_cooler">比昨天此时凉一些。</string>
   <string name="comparison_much_cooler">明显比昨天此时更凉。</string>
   <string name="comparison_unavailable">清楚了解接下来几小时的天气。</string>
-  <string name="upcoming_rain">%1$s 左右可能下雨。</string>
+  <string name="upcoming_rain">%1$s 左右可能有降水。</string>
   <string name="upcoming_cooler">%1$s 左右会转凉。</string>
   <string name="upcoming_warmer">%1$s 左右会转暖。</string>
   <string name="reason_comfortable">温度舒适</string>

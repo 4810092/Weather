@@ -98,7 +98,7 @@
   <string name="comparison_cooler">Немного прохладнее, чем вчера в это время.</string>
   <string name="comparison_much_cooler">Заметно прохладнее, чем вчера в это время.</string>
   <string name="comparison_unavailable">Погода на ближайшие часы.</string>
-  <string name="upcoming_rain">Около %1$s вероятен дождь.</string>
+  <string name="upcoming_rain">Около %1$s вероятны осадки.</string>
   <string name="upcoming_cooler">Около %1$s станет прохладнее.</string>
   <string name="upcoming_warmer">Около %1$s станет теплее.</string>
   <string name="reason_comfortable">комфортная температура</string>

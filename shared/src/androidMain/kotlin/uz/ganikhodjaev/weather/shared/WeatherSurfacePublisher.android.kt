@@ -5,6 +5,7 @@ import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
+import uz.ganikhodjaev.weather.shared.model.WeatherHour
 import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
 
 internal actual fun publishWeatherSnapshot(
@@ -17,16 +18,22 @@ internal actual fun publishWeatherSnapshot(
         kotlin.math.abs(it.epochSeconds - snapshot.current.epochSeconds)
     }
     val today = snapshot.dailyForecast.firstOrNull()
+    val hasProbability = snapshot.current.hasField(WeatherHour.RAIN_PROBABILITY)
     val preferences = context.getSharedPreferences(PREFERENCES_NAME, 0)
     val editor = preferences.edit()
         .putString(KEY_LOCATION, snapshot.location.name.ifBlank { snapshot.location.country })
         .putInt(KEY_TEMPERATURE, displayUnits.temperature(snapshot.current.temperatureC))
         .putString(KEY_TEMPERATURE_UNIT, displayUnits.temperatureSymbol)
         .putInt(KEY_WEATHER_CODE, snapshot.current.weatherCode)
-        .putInt(KEY_RAIN_CHANCE, snapshot.current.precipitationProbability)
         .putInt(KEY_AQI, airQuality?.usAqi ?: -1)
         .putBoolean(KEY_HAS_DAILY_RANGE, today != null)
         .putLong(KEY_UPDATED_AT, snapshot.fetchedAtEpochSeconds)
+    if (hasProbability) {
+        editor.putInt(KEY_RAIN_CHANCE, snapshot.current.precipitationProbability)
+            .remove(KEY_HAS_PRECIPITATION_PROBABILITY)
+    } else {
+        editor.remove(KEY_RAIN_CHANCE).putBoolean(KEY_HAS_PRECIPITATION_PROBABILITY, false)
+    }
     if (today != null) {
         editor
             .putInt(KEY_TEMPERATURE_MAX, displayUnits.temperature(today.temperatureMaxC))
@@ -44,7 +51,11 @@ internal actual fun publishWeatherSnapshot(
         dataMap.putInt(KEY_TEMPERATURE, displayUnits.temperature(snapshot.current.temperatureC))
         dataMap.putString(KEY_TEMPERATURE_UNIT, displayUnits.temperatureSymbol)
         dataMap.putInt(KEY_WEATHER_CODE, snapshot.current.weatherCode)
-        dataMap.putInt(KEY_RAIN_CHANCE, snapshot.current.precipitationProbability)
+        if (hasProbability) {
+            dataMap.putInt(KEY_RAIN_CHANCE, snapshot.current.precipitationProbability)
+        } else {
+            dataMap.putBoolean(KEY_HAS_PRECIPITATION_PROBABILITY, false)
+        }
         dataMap.putInt(KEY_AQI, airQuality?.usAqi ?: -1)
         dataMap.putBoolean(KEY_HAS_DAILY_RANGE, today != null)
         if (today != null) {
@@ -72,6 +83,7 @@ private const val KEY_TEMPERATURE = "temperature_c"
 private const val KEY_TEMPERATURE_UNIT = "temperature_unit"
 private const val KEY_WEATHER_CODE = "weather_code"
 private const val KEY_RAIN_CHANCE = "rain_chance"
+private const val KEY_HAS_PRECIPITATION_PROBABILITY = "has_precipitation_probability"
 private const val KEY_AQI = "aqi"
 private const val KEY_HAS_DAILY_RANGE = "has_daily_range"
 private const val KEY_TEMPERATURE_MAX = "temperature_max"

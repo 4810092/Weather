@@ -145,7 +145,8 @@ private struct NimboWidgetView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(snapshot.location).font(.headline).lineLimit(1)
-            Text("\(symbol(snapshot.weatherCode)) \(temperature(snapshot)) · \(rainLabel(snapshot))")
+            let conditions = "\(symbol(snapshot.weatherCode)) \(temperature(snapshot))"
+            Text([conditions, snapshot.precipitationLabel].compactMap { $0 }.joined(separator: " · "))
                 .font(.caption)
             if snapshot.hasDailyRange {
                 Text(rangeText(snapshot)).font(.caption2.weight(.semibold))
@@ -180,11 +181,13 @@ private struct NimboWidgetView: View {
                     .monospacedDigit()
                     .accessibilityLabel(dailyRangeAccessibilityLabel(snapshot))
             }
-            if !compact {
+            if !compact && (snapshot.rainChance != nil || snapshot.airQuality != nil) {
                 HStack(spacing: 6) {
-                    Label("\(snapshot.rainChance)%", systemImage: "drop.fill")
+                    if let precipitation = snapshot.precipitationLabel {
+                        Text(precipitation)
+                    }
                     if let airQuality = snapshot.airQuality {
-                        Text("· AQI \(airQuality)")
+                        Text("AQI \(airQuality)")
                     }
                 }
                 .font(.caption)
@@ -212,10 +215,6 @@ private struct NimboWidgetView: View {
     private func rangeText(_ snapshot: SurfaceWeatherSnapshot) -> String {
         guard let maximum = snapshot.maximum, let minimum = snapshot.minimum else { return "—" }
         return "↑\(maximum)°  ↓\(minimum)°"
-    }
-
-    private func rainLabel(_ snapshot: SurfaceWeatherSnapshot) -> String {
-        "\(String(localized: "Rain")) \(snapshot.rainChance)%"
     }
 
     private func dailyRangeAccessibilityLabel(_ snapshot: SurfaceWeatherSnapshot) -> String {
@@ -246,10 +245,9 @@ private struct NimboWidgetView: View {
         _ snapshot: SurfaceWeatherSnapshot,
         isStale: Bool
     ) -> String {
-        let rangeOrRain = snapshot.hasDailyRange
-            ? rangeText(snapshot)
-            : rainLabel(snapshot)
-        let weather = "\(symbol(snapshot.weatherCode)) \(temperature(snapshot)) · \(rangeOrRain)"
+        let conditions = "\(symbol(snapshot.weatherCode)) \(temperature(snapshot))"
+        let detail = snapshot.hasDailyRange ? rangeText(snapshot) : snapshot.precipitationLabel
+        let weather = [conditions, detail].compactMap { $0 }.joined(separator: " · ")
         if isStale {
             return "\(weather) · \(String(localized: "Saved"))"
         }

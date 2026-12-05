@@ -48,6 +48,34 @@ class SurfaceWeatherContractTest {
     }
 
     @Test
+    fun explicitlyMissingPrecipitationKeepsTheRestOfTheForecast() {
+        val payload = (completePayload() - SurfaceWeatherKeys.RAIN_CHANCE) +
+            (SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY to false)
+        val model = buildSurfaceWeatherRenderModel(payload, NOW)
+
+        assertEquals(SurfaceWeatherState.Fresh, model.state)
+        assertEquals(24, model.temperature)
+        assertEquals(42, model.airQuality)
+        assertNull(model.rainChance)
+    }
+
+    @Test
+    fun contradictoryOrMalformedPrecipitationAvailabilityIsRejected() {
+        val key = SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY
+        val withoutChance = completePayload() - SurfaceWeatherKeys.RAIN_CHANCE
+        val malformed = listOf(
+            completePayload() + (key to false),
+            withoutChance + (key to true),
+            withoutChance + (key to "false")
+        )
+        malformed.forEach {
+            assertEquals(SurfaceWeatherState.Empty, buildSurfaceWeatherRenderModel(it, NOW).state)
+        }
+        val zero = completePayload() + (key to true) + (SurfaceWeatherKeys.RAIN_CHANCE to 0)
+        assertEquals(0, buildSurfaceWeatherRenderModel(zero, NOW).rainChance)
+    }
+
+    @Test
     fun incompleteDailyRangeFailsClosed() {
         val withoutMaximum = completePayload().minus(SurfaceWeatherKeys.TEMPERATURE_MAX)
         val withoutMinimum = completePayload().minus(SurfaceWeatherKeys.TEMPERATURE_MIN)

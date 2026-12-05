@@ -81,6 +81,21 @@ final class WidgetWeatherClientTests: XCTestCase {
         XCTAssertNil(snapshot.airQuality)
     }
 
+    func testMissingPrecipitationPreservesForecastAndRealZeroSurvives() throws {
+        let inputs: [[Int?]?] = [nil, [], [nil], [0]]
+        for probabilities in inputs {
+            let snapshot = try WidgetWeatherClient.snapshot(
+                forecast: forecastJSON(hourlyTimes: [1_780_000_000], probabilities: probabilities),
+                airQuality: nil,
+                config: configuration(),
+                fetchedAt: now,
+                now: now
+            )
+            XCTAssertEqual(snapshot.temperature, 21)
+            XCTAssertEqual(snapshot.rainChance, probabilities?.first ?? nil)
+        }
+    }
+
     func testInvalidPrimaryWeatherDoesNotPublish() {
         XCTAssertThrowsError(
             try WidgetWeatherClient.snapshot(
@@ -109,22 +124,24 @@ final class WidgetWeatherClientTests: XCTestCase {
     private func forecastJSON(
         hourlyTimes: [Int64],
         temperatures: [Double] = [20.5, 21.4],
-        weatherCodes: [Int] = [3, 2]
+        weatherCodes: [Int] = [3, 2],
+        probabilities: [Int?]? = [22, 41]
     ) -> Data {
+        var hourly: [String: Any] = [
+            "time": hourlyTimes,
+            "temperature_2m": Array(temperatures.prefix(hourlyTimes.count)),
+            "apparent_temperature": Array(temperatures.prefix(hourlyTimes.count)),
+            "weather_code": Array(weatherCodes.prefix(hourlyTimes.count)),
+            "wind_speed_10m": Array(repeating: 10, count: hourlyTimes.count),
+            "relative_humidity_2m": Array(repeating: 50, count: hourlyTimes.count)
+        ]
+        hourly["precipitation_probability"] = probabilities
         let payload: [String: Any] = [
             "latitude": 41.2995,
             "longitude": 69.2401,
             "timezone": "UTC",
             "utc_offset_seconds": 0,
-            "hourly": [
-                "time": hourlyTimes,
-                "temperature_2m": Array(temperatures.prefix(hourlyTimes.count)),
-                "apparent_temperature": Array(temperatures.prefix(hourlyTimes.count)),
-                "weather_code": Array(weatherCodes.prefix(hourlyTimes.count)),
-                "precipitation_probability": [22, 41],
-                "wind_speed_10m": Array(repeating: 10, count: hourlyTimes.count),
-                "relative_humidity_2m": Array(repeating: 50, count: hourlyTimes.count)
-            ],
+            "hourly": hourly,
             "daily": [
                 "time": [1_779_994_800],
                 "weather_code": [3],

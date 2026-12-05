@@ -96,7 +96,7 @@
   <string name="comparison_cooler">Dün bu saate göre biraz daha serin.</string>
   <string name="comparison_much_cooler">Dün bu saate göre belirgin biçimde daha serin.</string>
   <string name="comparison_unavailable">Önümüzdeki saatlere net bir bakış.</string>
-  <string name="upcoming_rain">%1$s civarında yağmur olası.</string>
+  <string name="upcoming_rain">%1$s civarında yağış bekleniyor.</string>
   <string name="upcoming_cooler">%1$s civarında hava serinleyecek.</string>
   <string name="upcoming_warmer">%1$s civarında hava ısınacak.</string>
   <string name="reason_comfortable">rahat sıcaklık</string>

@@ -64,7 +64,9 @@ private struct WatchWeatherContent: View {
                         .monospacedDigit()
                         .accessibilityLabel(dailyRangeAccessibilityLabel(snapshot))
                 }
-                Text("\(symbol(snapshot.weatherCode))  ·  \(rainLabel(snapshot))")
+                Text([symbol(snapshot.weatherCode), snapshot.precipitationLabel]
+                    .compactMap { $0 }
+                    .joined(separator: "  ·  "))
                     .font(.caption2)
                 if let airQuality = snapshot.airQuality {
                     Text("AQI \(airQuality)")
@@ -96,10 +98,6 @@ private struct WatchWeatherContent: View {
         case 95...99: "ϟ"
         default: ""
         }
-    }
-
-    private func rainLabel(_ snapshot: SurfaceWeatherSnapshot) -> String {
-        "\(String(localized: "Rain")) \(snapshot.rainChance)%"
     }
 
     private func dailyRangeAccessibilityLabel(_ snapshot: SurfaceWeatherSnapshot) -> String {

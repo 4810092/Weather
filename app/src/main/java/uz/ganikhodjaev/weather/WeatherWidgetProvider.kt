@@ -11,6 +11,7 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.text.DateFormat
+import java.text.NumberFormat
 import java.util.Date
 import uz.ganikhodjaev.weather.surface.SurfaceWeatherRenderModel
 import uz.ganikhodjaev.weather.surface.SurfaceWeatherState
@@ -91,8 +92,13 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         val minimum = model.temperatureMinimum
         val details = buildString {
             append(weatherSymbol(requireNotNull(model.weatherCode)))
-            append("  ·  ")
-            append(context.getString(R.string.widget_rain, requireNotNull(model.rainChance)))
+            model.rainChance?.let { chance ->
+                val locale = context.resources.configuration.locales[0]
+                val locale = locale).format(chance / 100.0
+                val percent = NumberFormat.getPercentInstance(locale)
+                append("  ·  ")
+                append(context.getString(R.string.widget_precipitation, percent))
+            }
             model.airQuality?.let { airQuality ->
                 append("  ·  ")
                 append(context.getString(R.string.widget_aqi, airQuality))

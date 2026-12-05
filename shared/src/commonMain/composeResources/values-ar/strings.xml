@@ -100,7 +100,7 @@
   <string name="comparison_cooler">أبرد قليلًا من أمس في هذا الوقت.</string>
   <string name="comparison_much_cooler">أبرد بوضوح من أمس في هذا الوقت.</string>
   <string name="comparison_unavailable">نظرة واضحة إلى الساعات القادمة.</string>
-  <string name="upcoming_rain">يُحتمل هطول المطر نحو %1$s.</string>
+  <string name="upcoming_rain">يُتوقع هطول أمطار أو ثلوج نحو %1$s.</string>
   <string name="upcoming_cooler">يصبح الطقس أبرد نحو %1$s.</string>
   <string name="upcoming_warmer">يصبح الطقس أدفأ نحو %1$s.</string>
   <string name="reason_comfortable">حرارة مريحة</string>

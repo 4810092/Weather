@@ -95,7 +95,7 @@
   <string name="comparison_cooler">어제 이 시간보다 조금 선선합니다.</string>
   <string name="comparison_much_cooler">어제 이 시간보다 확연히 선선합니다.</string>
   <string name="comparison_unavailable">앞으로 몇 시간의 날씨를 한눈에 확인하세요.</string>
-  <string name="upcoming_rain">%1$s쯤 비가 올 가능성이 있습니다.</string>
+  <string name="upcoming_rain">%1$s쯤 비나 눈이 올 가능성이 있습니다.</string>
   <string name="upcoming_cooler">%1$s쯤 선선해집니다.</string>
   <string name="upcoming_warmer">%1$s쯤 따뜻해집니다.</string>
   <string name="reason_comfortable">쾌적한 기온</string>

@@ -96,7 +96,7 @@
   <string name="comparison_cooler">Etwas kühler als gestern um diese Zeit.</string>
   <string name="comparison_much_cooler">Deutlich kühler als gestern um diese Zeit.</string>
   <string name="comparison_unavailable">Ein klarer Blick auf die nächsten Stunden.</string>
-  <string name="upcoming_rain">Gegen %1$s ist Regen wahrscheinlich.</string>
+  <string name="upcoming_rain">Gegen %1$s ist Niederschlag wahrscheinlich.</string>
   <string name="upcoming_cooler">Gegen %1$s wird es kühler.</string>
   <string name="upcoming_warmer">Gegen %1$s wird es wärmer.</string>
   <string name="reason_comfortable">angenehme Temperatur</string>

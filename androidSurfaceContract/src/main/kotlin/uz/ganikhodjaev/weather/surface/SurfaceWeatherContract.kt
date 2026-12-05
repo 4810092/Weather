@@ -15,6 +15,7 @@ object SurfaceWeatherKeys {
     const val TEMPERATURE_UNIT = "temperature_unit"
     const val WEATHER_CODE = "weather_code"
     const val RAIN_CHANCE = "rain_chance"
+    const val HAS_PRECIPITATION_PROBABILITY = "has_precipitation_probability"
     const val AIR_QUALITY = "aqi"
     const val HAS_DAILY_RANGE = "has_daily_range"
     const val TEMPERATURE_MAX = "temperature_max"
@@ -75,9 +76,22 @@ fun buildSurfaceWeatherRenderModel(
     val weatherCode = (values[SurfaceWeatherKeys.WEATHER_CODE] as? Int)
         ?.takeIf(supportedSurfaceWeatherCodes::contains)
         ?: return SurfaceWeatherRenderModel(SurfaceWeatherState.Empty)
-    val rainChance = (values[SurfaceWeatherKeys.RAIN_CHANCE] as? Int)
-        ?.takeIf { it in 0..100 }
-        ?: return SurfaceWeatherRenderModel(SurfaceWeatherState.Empty)
+    val hasProbability = if (values.containsKey(SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY)) {
+        values[SurfaceWeatherKeys.HAS_PRECIPITATION_PROBABILITY] as? Boolean
+            ?: return SurfaceWeatherRenderModel(SurfaceWeatherState.Empty)
+    } else {
+        true // Older payloads always include the probability.
+    }
+    val rainChance = if (hasProbability) {
+        (values[SurfaceWeatherKeys.RAIN_CHANCE] as? Int)
+            ?.takeIf { it in 0..100 }
+            ?: return SurfaceWeatherRenderModel(SurfaceWeatherState.Empty)
+    } else {
+        if (values.containsKey(SurfaceWeatherKeys.RAIN_CHANCE)) {
+            return SurfaceWeatherRenderModel(SurfaceWeatherState.Empty)
+        }
+        null
+    }
     val airQuality = if (values.containsKey(SurfaceWeatherKeys.AIR_QUALITY)) {
         when (val storedAirQuality = values[SurfaceWeatherKeys.AIR_QUALITY]) {
             -1 -> null

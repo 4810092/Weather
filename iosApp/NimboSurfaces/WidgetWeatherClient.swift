@@ -180,7 +180,7 @@ private struct ForecastResponse: Decodable {
             humidity = try values.decode([Int].self, forKey: .humidity)
         }
 
-        func nearest(to now: Date) throws -> (time: Int64, temperature: Double, weatherCode: Int, precipitationProbability: Int) {
+        func nearest(to now: Date) throws -> (time: Int64, temperature: Double, weatherCode: Int, precipitationProbability: Int?) {
             let requiredCount = [
                 time.count, temperature.count, apparentTemperature.count,
                 weatherCode.count, windSpeed.count, humidity.count
@@ -190,16 +190,14 @@ private struct ForecastResponse: Decodable {
             guard let index = (0..<requiredCount).min(by: {
                 distance(time[$0], from: target) < distance(time[$1], from: target)
             }) else { throw WidgetWeatherClient.Error.invalidForecast }
-            let rain: Int = precipitationProbability.indices.contains(index)
-                ? (precipitationProbability[index] ?? 0)
-                : 0
+            let chance = precipitationProbability.indices.contains(index) ? precipitationProbability[index] : nil
             guard temperature[index].isFinite,
                   distance(time[index], from: target) <= WidgetWeatherClient.maximumCurrentObservationDistance,
                   WidgetWeatherClient.supportedWeatherCodes.contains(weatherCode[index]),
-                  (0...100).contains(rain) else {
+                  chance.map({ (0...100).contains($0) }) ?? true else {
                 throw WidgetWeatherClient.Error.invalidForecast
             }
-            return (time[index], temperature[index], weatherCode[index], rain)
+            return (time[index], temperature[index], weatherCode[index], chance)
         }
     }
 

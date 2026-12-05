@@ -95,7 +95,7 @@
   <string name="comparison_cooler">昨日の同じ時刻より少し涼しくなっています。</string>
   <string name="comparison_much_cooler">昨日の同じ時刻より明らかに涼しくなっています。</string>
   <string name="comparison_unavailable">今後数時間の天気をひと目で確認できます。</string>
-  <string name="upcoming_rain">%1$sごろに雨が降る見込みです。</string>
+  <string name="upcoming_rain">%1$sごろに雨や雪が降る見込みです。</string>
   <string name="upcoming_cooler">%1$sごろに涼しくなります。</string>
   <string name="upcoming_warmer">%1$sごろに暖かくなります。</string>
   <string name="reason_comfortable">快適な気温</string>

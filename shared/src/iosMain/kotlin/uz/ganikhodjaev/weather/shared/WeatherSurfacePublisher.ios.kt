@@ -10,6 +10,7 @@ import platform.Foundation.NSNumber
 import platform.Foundation.NSUserDefaults
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
+import uz.ganikhodjaev.weather.shared.model.WeatherHour
 import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
 
 internal actual fun configureWidgetRefresh(
@@ -52,7 +53,11 @@ internal actual fun publishWeatherSnapshot(
                     put("temperature_c", displayUnits.temperature(snapshot.current.temperatureC))
                     put("temperature_unit", displayUnits.temperatureSymbol)
                     put("weather_code", snapshot.current.weatherCode)
-                    put("rain_chance", snapshot.current.precipitationProbability)
+                    if (snapshot.current.hasField(WeatherHour.RAIN_PROBABILITY)) {
+                        put("rain_chance", snapshot.current.precipitationProbability)
+                    } else {
+                        put("has_precipitation_probability", false)
+                    }
                     put("aqi", airQuality?.usAqi ?: -1)
                     put("has_daily_range", today != null)
                     if (today != null) {

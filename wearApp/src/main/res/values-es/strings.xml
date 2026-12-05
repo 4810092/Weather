@@ -2,8 +2,8 @@
     <string name="open_phone">Abre Nimbo en tu teléfono</string>
     <string name="temperature">%1$d%2$s</string>
     <string name="temperature_range">↑%1$d°  ↓%2$d°</string>
-    <string name="details">Lluvia %1$d%%</string>
-    <string name="details_with_aqi">Lluvia %1$d%% · ICA %2$d</string>
+    <string name="precipitation">Precip. %1$s</string>
+    <string name="air_quality">ICA %1$d</string>
     <string name="saved_weather">Tiempo guardado · actualización necesaria</string>
     <string name="last_updated">Actualizado: %1$s</string>
 </resources>

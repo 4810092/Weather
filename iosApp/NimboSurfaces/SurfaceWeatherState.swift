@@ -13,7 +13,7 @@ struct SurfaceWeatherSnapshot: Codable, Equatable, Sendable {
     let temperature: Int
     let temperatureUnit: String
     let weatherCode: Int
-    let rainChance: Int
+    let rainChance: Int?
     let airQuality: Int?
     let maximum: Int?
     let minimum: Int?
@@ -22,16 +22,27 @@ struct SurfaceWeatherSnapshot: Codable, Equatable, Sendable {
         maximum != nil && minimum != nil
     }
 
+    var precipitationLabel: String? {
+        rainChance.map { chance in
+            let percent = (Double(chance) / 100).formatted(.percent)
+            return String(format: String(localized: "Precipitation %@"), percent)
+        }
+    }
+
     var applicationContext: [String: Any] {
         var context: [String: Any] = [
             "location": location,
             "temperature_c": temperature,
             "temperature_unit": temperatureUnit,
             "weather_code": weatherCode,
-            "rain_chance": rainChance,
             "has_daily_range": hasDailyRange,
             "updated_at": Int(updatedAt.timeIntervalSince1970)
         ]
+        if let rainChance {
+            context["rain_chance"] = rainChance
+        } else {
+            context["has_precipitation_probability"] = false
+        }
         if let airQuality {
             context["aqi"] = airQuality
         }
@@ -47,7 +58,13 @@ struct SurfaceWeatherSnapshot: Codable, Equatable, Sendable {
         defaults.set(temperature, forKey: "temperature_c")
         defaults.set(temperatureUnit, forKey: "temperature_unit")
         defaults.set(weatherCode, forKey: "weather_code")
-        defaults.set(rainChance, forKey: "rain_chance")
+        if let rainChance {
+            defaults.set(rainChance, forKey: "rain_chance")
+            defaults.removeObject(forKey: "has_precipitation_probability")
+        } else {
+            defaults.removeObject(forKey: "rain_chance")
+            defaults.set(false, forKey: "has_precipitation_probability")
+        }
         defaults.set(Int(updatedAt.timeIntervalSince1970), forKey: "updated_at")
 
         if let airQuality {
@@ -137,6 +154,7 @@ enum SurfaceWeatherStateReader {
             "temperature_unit",
             "weather_code",
             "rain_chance",
+            "has_precipitation_probability",
             "aqi",
             "has_daily_range",
             "temperature_max",
@@ -186,11 +204,22 @@ enum SurfaceWeatherStateReader {
             ),
             let weatherCode = integer(objectForKey("weather_code")),
             supportedWeatherCodes.contains(weatherCode),
-            let rainChance = integer(objectForKey("rain_chance")),
-            (0...100).contains(rainChance),
             let hasDailyRange = boolean(objectForKey("has_daily_range"))
         else {
             return nil
+        }
+
+        let availability = objectForKey("has_precipitation_probability")
+        let storedChance = objectForKey("rain_chance")
+        let rainChance: Int?
+        if boolean(availability) == false {
+            guard storedChance == nil else { return nil }
+            rainChance = nil
+        } else {
+            guard availability == nil || boolean(availability) == true,
+                  let value = integer(storedChance),
+                  (0...100).contains(value) else { return nil }
+            rainChance = value
         }
 
         let updatedAt = Date(timeIntervalSince1970: TimeInterval(updatedAtSeconds))

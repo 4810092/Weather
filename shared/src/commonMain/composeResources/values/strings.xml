@@ -95,7 +95,7 @@
     <string name="comparison_cooler">A little cooler than yesterday at this time.</string>
     <string name="comparison_much_cooler">Noticeably cooler than yesterday at this time.</string>
     <string name="comparison_unavailable">A clear view of the hours ahead.</string>
-    <string name="upcoming_rain">Rain is likely around %1$s.</string>
+    <string name="upcoming_rain">Precipitation is likely around %1$s.</string>
     <string name="upcoming_cooler">It turns cooler around %1$s.</string>
     <string name="upcoming_warmer">It turns warmer around %1$s.</string>
     <string name="reason_comfortable">comfortable</string>
@@ -154,7 +154,7 @@
     <string name="outside_title">For a walk</string>
     <string name="outside_caution">A window with reservations</string>
     <string name="outside_no_window">No suitable two-hour window today</string>
-    <string name="caveat_rain">Rain is possible</string>
+    <string name="caveat_rain">Precipitation possible</string>
     <string name="caveat_heat">Hot</string>
     <string name="caveat_cold">Cold</string>
     <string name="caveat_wind">Windy</string>

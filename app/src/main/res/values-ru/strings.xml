@@ -3,7 +3,7 @@
     <string name="widget_description">Текущая погода, максимум и минимум за сегодня, вероятность осадков и качество воздуха</string>
     <string name="widget_open_nimbo">Откройте Nimbo</string>
     <string name="widget_temperature_range">↑%1$d°  ↓%2$d°</string>
-    <string name="widget_rain">Осадки %1$d%%</string>
+    <string name="widget_precipitation">Осадки %1$s</string>
     <string name="widget_aqi">AQI %1$d</string>
     <string name="saved_weather">Сохранённая погода · нужно обновить</string>
     <string name="last_updated">Обновлено: %1$s</string>

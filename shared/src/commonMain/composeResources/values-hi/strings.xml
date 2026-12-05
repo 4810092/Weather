@@ -96,7 +96,7 @@
   <string name="comparison_cooler">कल इसी समय से थोड़ा ठंडा।</string>
   <string name="comparison_much_cooler">कल इसी समय से काफ़ी ठंडा।</string>
   <string name="comparison_unavailable">आने वाले घंटों का स्पष्ट दृश्य।</string>
-  <string name="upcoming_rain">लगभग %1$s बजे बारिश की संभावना है।</string>
+  <string name="upcoming_rain">लगभग %1$s बजे बारिश या बर्फ़बारी की संभावना है।</string>
   <string name="upcoming_cooler">लगभग %1$s बजे मौसम ठंडा होगा।</string>
   <string name="upcoming_warmer">लगभग %1$s बजे मौसम गर्म होगा।</string>
   <string name="reason_comfortable">आरामदायक तापमान</string>
@@ -155,7 +155,7 @@
     <string name="outside_title">टहलने के लिए</string>
     <string name="outside_caution">सावधानी के साथ उपयुक्त समय</string>
     <string name="outside_no_window">आज दो घंटे का कोई उपयुक्त समय नहीं है</string>
-    <string name="caveat_rain">वर्षा संभव है</string>
+    <string name="caveat_rain">बारिश या बर्फ़बारी संभव है</string>
     <string name="caveat_heat">गर्मी</string>
     <string name="caveat_cold">ठंड</string>
     <string name="caveat_wind">तेज़ हवा</string>

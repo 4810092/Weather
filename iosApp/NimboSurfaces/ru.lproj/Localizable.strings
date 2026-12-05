@@ -2,7 +2,7 @@
 "Open Nimbo on your phone" = "Откройте Nimbo на телефоне";
 "Nimbo Weather" = "Погода Nimbo";
 "Weather you can understand at a glance." = "Погода, понятная с первого взгляда.";
-"Rain" = "Осадки";
+"Precipitation %@" = "Осадки %@";
 "High" = "Максимум";
 "Low" = "Минимум";
 "Saved" = "Сохранено";

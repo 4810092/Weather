@@ -97,7 +97,7 @@
   <string name="comparison_cooler">Un peu plus frais qu’hier à la même heure.</string>
   <string name="comparison_much_cooler">Nettement plus frais qu’hier à la même heure.</string>
   <string name="comparison_unavailable">Une vue claire des prochaines heures.</string>
-  <string name="upcoming_rain">La pluie est probable vers %1$s.</string>
+  <string name="upcoming_rain">Des précipitations sont probables vers %1$s.</string>
   <string name="upcoming_cooler">Il fera plus frais vers %1$s.</string>
   <string name="upcoming_warmer">Il fera plus chaud vers %1$s.</string>
   <string name="reason_comfortable">température agréable</string>
