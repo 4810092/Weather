@@ -39,7 +39,11 @@ Both home-screen widgets showed Konyaaltı, 11°C, a partly cloudy symbol, a hig
 | Small | 471 × 471 | 45 | 45 | 66 | 39 |
 | Medium | 1044 × 471 | 54 | 48 | 54 | 43 |
 
-The first post-install inspection found no Nimbo-named crash report. Cropped images and native-pixel measurements are in `build/release16-qa/iphone8-plus/`. The physical iPad and paired Apple Watch checks remain open.
+The first post-install inspection found no Nimbo-named crash report. Cropped images and native-pixel measurements are in `build/release16-qa/iphone8-plus/`. The physical iPad check remains open.
+
+The physical iPhone 14 Pro reported TestFlight 1.1.0 (16) and the same embedded product revision. The owner also installed Nimbo on Apple Watch Series 5. Xcode could launch Nimbo on the iPhone. Direct inspection of the physical watch from the Mac timed out.
+
+On a separate iOS 27.2 and watchOS 27.2 simulator pair, both build 16 binaries reported the signed product’s revision. WatchConnectivity delivered a new Samarkand forecast with fog, 1°C, precipitation 0%, and AQI 18 at 20:18. The prior watch forecast had cloudy skies and AQI 21. All nine weather fields including the source timestamp matched between the phone and watch, and the watch UI rendered the new values. Evidence is in `build/release16-qa/paired-simulator/`.
 
 ## Wear OS
 
