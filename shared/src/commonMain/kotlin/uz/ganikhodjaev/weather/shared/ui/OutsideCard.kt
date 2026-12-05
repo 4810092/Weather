@@ -84,8 +84,9 @@ internal fun OutsideCard(
             is OutsideRecommendation.WithCaveats -> {
                 Text(recommendation.caveats.joinToString(" · ") { caveatLabels.getValue(it) })
                 if (OutsideCaveat.Rain in recommendation.caveats) {
+                    val amount = units.precipitationText(recommendation.maxRainMm)
                     Text(
-                        "${recommendation.maxRainProbability}% · ${units.precipitationText(recommendation.maxRainMm)}",
+                        "${recommendation.maxRainProbability}% · $amount",
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

@@ -225,6 +225,7 @@ internal fun Timeline(
                     val date = dates[index]
                     val time = times[index]
                     val newDay = index == 0 || dates[index - 1] != date
+                    val showDate = newDay || isNow || index == scroll.firstVisibleItemIndex
                     val rain = hour?.takeIf { it.hasField(WeatherHour.RAIN_PROBABILITY) }
                         ?.precipitationProbability?.toString() ?: "—"
                     val missingLabel = stringResource(Res.string.hour_missing_data)
@@ -298,7 +299,7 @@ internal fun Timeline(
                                 fontWeight = if (newDay) FontWeight.Bold else FontWeight.Normal,
                                 color = MaterialTheme.colorScheme.secondary,
                                 modifier = Modifier.padding(top = 8.dp).alpha(
-                                    if (newDay || isNow || index == scroll.firstVisibleItemIndex) 1f else 0f
+                                    if (showDate) 1f else 0f
                                 )
                             )
                             Text(
