@@ -1,6 +1,6 @@
 # Store release material
 
-Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts passed protected signing and independent verification. [Build 15 source record](../growth/quality/release15-source-2026-12-05.md)
+Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent verification are pending. [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
 
 This directory contains version-controlled metadata, declarations, artwork,
 production-UI screenshots, and draft growth creatives for Nimbo. Store consoles

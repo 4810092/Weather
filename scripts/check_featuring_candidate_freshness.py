@@ -25,6 +25,8 @@ EXPECTED_INTERNAL_ACTIONS = [
     "apple_testflight_internal_build10",
 ]
 CURRENT_EVIDENCE = [
+    "growth/quality/release16-widget-source-2026-12-05.md",
+    "growth/quality/release15-internal-delivery-2026-12-05.md",
     "growth/quality/signed-candidate-run-47505549763.md",
     "growth/quality/release15-signed-source-sync-2026-12-05.md",
     "growth/quality/signed-candidate-run-47499128377.md",

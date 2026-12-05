@@ -544,16 +544,20 @@ def sync(
     driver_query["executed_at"] = generated_at
     scale_reason = gates_payload.get("scale_status_reason")
     scale_status = gates_payload.get("scale_status")
-    if not isinstance(scale_reason, str) or not isinstance(scale_status, str):
+    if not all(
+        isinstance(value, str) and value.strip() and re.fullmatch(r"[^\r\n]+", value)
+        for value in (scale_status, scale_reason)
+    ):
         raise ValueError("dashboard scale status/reason is malformed")
-    sql, scale_comment_count = re.subn(
-        r"(?m)^-- Public outreach and acquisition scaling remain .*$",
-        f"-- {scale_reason}",
+    header = re.match(
+        r"-- Scale status: [ \t]*\S[^\n]*\.\n"
+        r"-- [ \t]*\S[^\n]*\n"
+        r"(?=-- Scale gates are fail-closed\. Unknown is not treated as pass\.\n)",
         sql,
-        count=1,
     )
-    if scale_comment_count != 1:
+    if not header:
         raise ValueError("dashboard gate SQL scale-status comment is missing")
+    sql = f"-- Scale status: {scale_status}.\n-- {scale_reason}\n" + sql[header.end():]
     gate_query["description"] = (
         "Loads the fail-closed scale gates and their next evidence-producing "
         f"action. Scale status is {scale_status}. {scale_reason}"

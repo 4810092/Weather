@@ -1,16 +1,16 @@
 # Nimbo growth operations
 
-Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts passed protected signing and independent verification. [Build 15 source record](quality/release15-source-2026-12-05.md)
+Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent verification are pending. [Build 16 widget checks](quality/release16-widget-source-2026-12-05.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:64b621eaa6c37d6eeebd123b833b3e50abf44381 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release15-internal-delivery-2026-12-05.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=f86776e375d59df8c2771eeb736527a0599eaad4c77f486909e3df7b4ef87ea5 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=7daed49078a56fd738d6dcb0ba0340780be9b43dac5392f322b908a4c0917b5a -->
+<!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=d5be6f9fd910c53a4e971bddbb0ba2457d89c6ffd830aa073725b2416bf43d6f -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=b58ece9acec38c8c0d7c11e782b71ab8238afe860700156ebbde7bb1c4d29b2a -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the

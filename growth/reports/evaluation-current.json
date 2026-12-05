@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 15 completed natural widget background downloads on iPhone and iPad simulators. Both unchanged-configuration host handoffs passed with identical timestamps; the iPad also discarded a pending payload after a unit change. The physical iPhone scheduled a background refresh and retained the forecast on return. No new Nimbo-named report appeared in a ten-minute device check. A natural distribution-device background callback is still unverified. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
+        "reason": "Build 15 had a bounded ten-minute physical crash inspection and scheduled background refresh. Build 16 needs a distribution-device background callback and fresh crash inspection. Historical build 9 crashed during background refresh. See growth/quality/release16-widget-source-2026-12-05.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -162,23 +162,23 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "pass",
-        "status": "pass",
-        "reason": "Protected signing run 47505549763 and independent verification confirmed phone 15, Wear 1000015 and Apple build 15 from 64b621eaa6c37d6eeebd123b833b3e50abf44381. The atomic 3/3 artifact set was verified together. The three signed file hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47505549763.md."
+        "actual": "blocked",
+        "status": "fail",
+        "reason": "Product revision 7682ea5c8e1baf70b7ade74260ec041415f1151d defines phone 16, Wear 1000016 and Apple 16. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification are pending. Build 15 signed files remain historical. See growth/quality/release16-widget-source-2026-12-05.md."
       },
       {
         "id": "android_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Google Play delivered phone 15 to a Galaxy S22 Ultra over 12, retaining Tashkent. Cold start, share, a launcher widget, 200% text and a 219-second crash/ANR inspection passed. Wear 1000015 is on Internal. Two naturally scheduled workers completed on the Samsung. The exact Play splits also passed cold offline/recovery and sampled English spoken TalkBack on an API 36 emulator. Physical Samsung cold offline, saved-weather warning and recovery passed. The offline cache time matched the minute of the second worker. Physical Samsung TalkBack focused two consecutive hourly columns and produced successful Russian TTS events for both. Physical tablet and paired Wear transfer remain open. See growth/quality/release15-internal-delivery-2026-12-05.md."
+        "reason": "Build 16 home widgets were exercised locally. The physical Samsung offline, TalkBack and Play upgrade checks belong to build 15. Current Play-delivered phone, tablet and paired Wear evidence is pending. See growth/quality/release16-widget-source-2026-12-05.md."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone and iPad widgets naturally refreshed. Both hosts consumed the exact refreshed snapshot on normal launch with unchanged settings. Changing the iPad region invalidated its preceding Fahrenheit payload. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Apple accepted and processed the signed IPA. On a physical iPhone 8 Plus running iOS 16.7.16, TestFlight build 15 matched the source revision and opened the Russian city picker. Accessibility inspection found the seven city buttons. Tashkent loaded at 0°C and 54% hourly precipitation. Background return and cold relaunch retained the source time. Arabic RTL and accessibility XXXL were also sampled. Physical widget and natural background execution are open. See growth/quality/release15-internal-delivery-2026-12-05.md."
+        "reason": "Build 16 small and medium WidgetKit layouts rendered on iOS and iPadOS simulators. Build 15 on the physical iPhone 8 Plus exposed legacy corner clipping. The new distribution build still needs physical device verification. See growth/quality/release16-widget-source-2026-12-05.md."
       },
       {
         "id": "domain_activation",

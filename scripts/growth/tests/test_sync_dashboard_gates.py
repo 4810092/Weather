@@ -14,6 +14,45 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 class SyncDashboardGatesTest(unittest.TestCase):
+    def test_sync_accepts_a_reworded_scale_reason_and_requires_the_header(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            artifact = root / "artifact.json"
+            sql = root / "gate_snapshot.sql"
+            gates = root / "gates.json"
+            shutil.copy2(ROOT / "growth/dashboard/artifact.json", artifact)
+            lines = (ROOT / "growth/dashboard/gate_snapshot.sql").read_text().splitlines(True)
+            lines[:2] = ["-- Scale status: previous.\n", "-- Earlier reason.\n"]
+            sql.write_text("".join(lines))
+            data = json.loads((ROOT / "growth/quality/gates.json").read_text())
+            data["scale_status_reason"] = r"Hold pending a new check of fixture \1."
+            gates.write_text(json.dumps(data))
+
+            def sync() -> None:
+                sync_dashboard_gates.sync(
+                    artifact, sql, gates, ROOT / "growth/reports/evaluation-current.json",
+                    "2026-08-30T12:34:56Z",
+                )
+
+            sync()
+            expected_sql = sql.read_text()
+            self.assertEqual(expected_sql.splitlines()[:3], [
+                f"-- Scale status: {data['scale_status']}.",
+                f"-- {data['scale_status_reason']}",
+                lines[2].rstrip("\n"),
+            ])
+            sync()
+            self.assertEqual(sql.read_text(), expected_sql)
+
+            # Without the reason line, neither the safeguard nor a SQL line can replace it.
+            broken_sql = expected_sql.replace(f"-- {data['scale_status_reason']}\n", "", 1)
+            sql.write_text(broken_sql)
+            before = artifact.read_bytes()
+            with self.assertRaisesRegex(ValueError, "SQL scale-status comment is missing"):
+                sync()
+            self.assertEqual(sql.read_text(), broken_sql)
+            self.assertEqual(artifact.read_bytes(), before)
+
     def test_sync_records_canonical_fail_closed_source_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             temporary_root = Path(directory)
