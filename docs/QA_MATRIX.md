@@ -1,21 +1,19 @@
 # Release QA matrix
 
-Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and independent byte verification passed for all three artifacts. Build 17 is available through both Google Play Internal tracks and internal TestFlight. The Galaxy S22 Ultra updated through Google Play. [Internal delivery and physical checks](../growth/quality/release17-internal-delivery-2026-12-05.md) [Signing evidence](../growth/quality/signed-candidate-run-47553158137.md) [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
+Candidate 18 uses source `f576036125913613f5ea53198cbdddcc5189cf6a` for phone `1.1.0 (18)`, Wear OS `1.1.0 (1000018)`, and Apple `1.1.0 (18)`. The current hour and air quality use one forecast observation time. Hourly accessibility labels follow the quantity in the selected language. Build 18 awaits signing and distribution checks. Build 17 is available on Google Play Internal and internal TestFlight. [Build 18 source](../growth/quality/release18-forecast-hour-2026-12-06.md) [Build 17 internal delivery](../growth/quality/release17-internal-delivery-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
-Candidate status as of December 5, 2026.
+Candidate status as of December 6, 2026.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=89e7253682fc7f4967325efceb4112209dab86d9c46ad917d657e8eb89fc84c5 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=846d293cf128e69803dff34ff00807d1c9565a1d98f6a989cd115faaf9c5e548 -->
+<!-- source_revision:f576036125913613f5ea53198cbdddcc5189cf6a -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=677a5e2cc69fe741879b269d50e36082894387db5605f18408f661065b3f3890 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=725a6b43e501c1c0806f538b429f179a1028f32b973d6ffe4818a5ce4e3dd634 -->
 <!-- release-authority-current:end -->
-
-Build 15 corrects precipitation labels and preserves missing probabilities. Signing and independent verification passed. Distribution acceptance remains **BLOCKED**.
 
 This document separates the exact `1.1.0` release candidate from historical
 store and device evidence. The current block below is checked against
@@ -34,9 +32,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (17)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000017)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (17)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (18)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000018)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (18)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -55,7 +53,7 @@ also requires `NimboSourceRevision` in the signed app, widget, and watch
 Info.plists, a matching retained archive app plus UUID-matching archive dSYMs,
 and the exact App Store Connect `ExportOptions.plist`. Historical build 10 had an externally retained distribution archive and IPA
 that passed trusted verification and bounded TestFlight smoke. That evidence
-does not validate build 15 or its natural background refresh. Historical build 9 remains byte-verifiable but is
+applies only to build 10. Historical build 9 remains byte-verifiable but is
 runtime-failed by two exact TestFlight background-refresh crash reports.
 The protected staged hosted chain is mandatory before every later use. The
 single staged directory layout and action-time command are documented in
@@ -145,14 +143,25 @@ The historical build 15 matrix below records the previous device observations. T
 
 ### Current runtime acceptance
 
+| Surface | Build 18 acceptance | Status |
+| --- | --- | --- |
+| Android phone and tablet | Upgrade, current forecast and AQI at the hour change, spoken units, widget, sharing and background health | Awaiting signed artifacts and candidate runtime observations. |
+| Wear OS | Distribution install and fresh forecast transfer over a paired Data Layer | Awaiting the signed candidate and paired transfer. |
+| iPhone and iPad | Hour transition in the app, home widget, sharing, natural main-app refresh and crash inspection | Awaiting the signed candidate and distribution follow-up. |
+| Apple Watch | Companion install and fresh paired forecast handoff | Awaiting the signed candidate and paired transfer. |
+
+## Historical evidence — non-transferable
+
+### Build 17 internal runtime matrix
+
+Phone and Apple `1.1.0 (17)` and Wear OS `1.1.0 (1000017)` used source `9122cee872c25befacbb1d48262e492f27db5077`. At the hour boundary the app briefly displayed the new temperature alongside the previous hour and unavailable air quality. [Build 17 device observations](../growth/quality/release17-internal-delivery-2026-12-05.md)
+
 | Surface | Build 17 acceptance | Status |
 | --- | --- | --- |
 | Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Play installed 17 over 16 on the Galaxy S22 Ultra. The forecast, widget tap, share preview and scheduled worker passed. The 30-minute device log contained no Nimbo crashes or ANRs. On an API 36 tablet emulator the verified AAB supplied the two-column forecast and working launcher widget. |
 | Wear OS | Distribution install and paired forecast transfer | Play made 1000017 available to internal testers on 82 supported models. The watch emulator rendered a controlled forecast. A paired phone-to-watch transfer remains open. |
 | iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | The build 17 widget autonomously fetched the current hour after half past on an iPhone simulator. All nine fields matched the app. The iPad simulator passed share preview, widget render and tap. A natural distribution-build main-app callback and crash check remain open. |
 | Apple Watch | Companion install and paired forecast transfer | TestFlight confirmed that the build 17 companion is ready to install on watchOS. A paired simulator displayed the changed city and matched all nine forecast fields. Handoff on the owner’s physical watch still awaits observation. |
-
-## Historical evidence — non-transferable
 
 ### Build 16 internal device matrix
 

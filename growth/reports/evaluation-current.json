@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 16 scheduled a main-app background refresh and passed a bounded physical crash inspection. Build 17 needs a distribution-device main-app callback and crash follow-up. Historical build 9 crashed during background refresh. See growth/quality/release16-internal-delivery-2026-12-05.md."
+        "reason": "Apple build 18 requires a distribution-build main-app background callback and subsequent crash inspection. Build 17 verified a natural WidgetKit fetch. The iPad simulator could not schedule a main-app background task. See growth/quality/release17-internal-delivery-2026-12-05.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -162,23 +162,23 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "pass",
-        "status": "pass",
-        "reason": "Protected signing run 47553158137 and independent local byte verification confirmed phone 17, Wear 1000017 and Apple build 17 from 9122cee872c25befacbb1d48262e492f27db5077. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47553158137.md."
+        "actual": "blocked",
+        "status": "fail",
+        "reason": "Product source f576036125913613f5ea53198cbdddcc5189cf6a defines Android phone 18, Wear 1000018 and Apple build 18. Protected signing and independent verification of all three artifacts are pending. See growth/quality/release18-forecast-hour-2026-12-06.md."
       },
       {
         "id": "android_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Play 17 passed phone, widget, share, scheduled worker and 30-minute crash checks on the Galaxy S22 Ultra. The verified AAB supplied the API 36 tablet layout and widget test. Wear 1000017 rendered on the watch emulator. Fresh transfer over a paired Data Layer remains open. Play has no reportable post-delivery population rate yet. See growth/quality/release17-internal-delivery-2026-12-05.md."
+        "reason": "Build 18 requires source-matched phone, tablet and paired Wear runtime checks and post-delivery Vitals. Build 17 passed the Samsung phone and emulator tablet checks. Its watch emulator rendered a forecast, and a fresh transfer across a paired Data Layer remained open. See growth/quality/release17-internal-delivery-2026-12-05.md."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 17 passed a natural WidgetKit fetch after half past the hour, a nine-field host comparison, iPad sharing and widget launch, and a forecast transfer on a paired Apple Watch simulator. The iPad simulator reported main-app background scheduling unavailable. The distribution main-app callback and subsequent crash inspection remain open. See growth/quality/release17-internal-delivery-2026-12-05.md."
+        "reason": "Build 18 needs source-matched acceptance for forecast transitions, widgets, iPad sharing and paired watch handoff. Build 17 passed the autonomous widget, iPad and watch simulator checks, then exposed a mixed-hour host display. See growth/quality/release18-forecast-hour-2026-12-06.md."
       },
       {
         "id": "domain_activation",
