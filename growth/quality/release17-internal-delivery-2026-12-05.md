@@ -14,6 +14,8 @@ Google Play accepted release notes in the 12 configured locales on each track. T
 
 Google Play updated 16 to 17 at 23:12:24. The installed app reported the expected product revision. The UID, original install time, selected city and current hourly forecast survived the upgrade. The 3×2 One UI widget displayed Tashkent, −1°C, 4% precipitation and AQI 81 with at least 62 native pixels of clearance. Tapping the card opened the same city's forecast. A subsequent cold launch took 140 ms and retained the same forecast. The Android share preview showed Tashkent, −1°C, clouds and 4% precipitation. The preview was closed without choosing a recipient. The original launcher icons and widgets were restored. The hourly accessibility text used the Russian form “4 процентов” for the correct value of 4%. Evidence is in `build/release17-qa/samsung-play/`.
 
+At 23:36:52, WorkManager recorded success for an ordinary scheduled weather refresh. On a later foreground refresh the forecast timestamp advanced to 01:38 in Tashkent and survived a cold launch. The two observations do not establish which refresh supplied those values. During the 30 minutes following the Play update (23:12:24–23:42:25), 39 successful device-log reads returned no Nimbo crash or ANR entries.
+
 After delivery, Play Console showed no reportable 28-day user-perceived crash or ANR rates. A build-specific population rate is unavailable. Physical Android tablet and paired Wear transfer checks remain open.
 
 ## Apple distribution devices

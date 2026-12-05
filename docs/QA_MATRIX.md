@@ -147,7 +147,7 @@ The historical build 15 matrix below records the previous device observations. T
 
 | Surface | Build 17 acceptance | Status |
 | --- | --- | --- |
-| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Play installed 17 over 16 on the Galaxy S22 Ultra. The forecast, home widget and return to the app passed. Physical tablet acceptance remains open. |
+| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Play installed 17 over 16 on the Galaxy S22 Ultra. The forecast, widget tap, share preview and scheduled worker passed. The 30-minute device log contained no Nimbo crashes or ANRs. Physical tablet acceptance remains open. |
 | Wear OS | Distribution install and paired forecast transfer | Play made 1000017 available to internal testers on 82 supported models. Physical paired transfer remains open. |
 | iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | Nine fields matched after an in-place simulator upgrade using the same forecast. TestFlight made 17 available to the existing tester. Physical widget, iPad and background checks remain open. |
 | Apple Watch | Companion install and paired forecast transfer | TestFlight confirmed that the build 17 companion is ready to install on watchOS. A paired simulator displayed the changed city. Physical handoff remains open. |
