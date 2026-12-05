@@ -39,6 +39,10 @@ Both home-screen widgets showed Konyaaltı, 11°C, a partly cloudy symbol, a hig
 | Small | 471 × 471 | 45 | 45 | 66 | 39 |
 | Medium | 1044 × 471 | 54 | 48 | 54 | 43 |
 
+At 20:32 both widgets updated automatically while Nimbo remained in the background. The update time advanced from 19:32 to 20:32, the temperature fell from 11°C to 10°C, and medium-widget AQI rose from 47 to 48. After returning to the app, its current forecast showed 11°C and AQI 47 with the same 20:32 source time. Its hourly forecast showed 11°C at 20:00 and 10°C at 21:00. A cold launch retained the same city, readings and source time. Accessibility exposed both hourly temperatures, feels-like values and zero precipitation. The app scheduled an ordinary background refresh at 20:35 and again at 20:36. The 20:36:49 device inspection found no Nimbo-named crash report. The successful widget refresh and background scheduling do not prove execution of the main app’s background callback.
+
+The autonomous widget selected the nearest hourly timestamp, counting 21:00 as current after 20:30. The app used the most recent hour already started. This mismatch also changed which hourly AQI the widget displayed. The fix and its failing-then-passing regression test are recorded for [build 17](release17-widget-hour-2026-12-05.md).
+
 The first post-install inspection found no Nimbo-named crash report. Cropped images and native-pixel measurements are in `build/release16-qa/iphone8-plus/`. The physical iPad check remains open.
 
 The physical iPhone 14 Pro reported TestFlight 1.1.0 (16) and the same embedded product revision. The owner also installed Nimbo on Apple Watch Series 5. Xcode could launch Nimbo on the iPhone. Direct inspection of the physical watch from the Mac timed out.
