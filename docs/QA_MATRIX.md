@@ -1,18 +1,18 @@
 # Release QA matrix
 
-Current development source (October 31): `602ee639f6fbc2518fcc09fca682caae40452dc8` integrates Gradle 9.8.2, AGP 9.4.1, Kotlin 2.4.21, Compose 1.12.2, Ktor 3.6.0, SQLDelight 2.4.1, backdrop 2.0.1, Fragment 1.9.1 desugar 2.1.5, WorkManager 2.12.0 and serialization 1.12.0 while retaining the glass, Dynamic Type and forecast-state fixes. October 7 runtime and performance results remain historical evidence for the earlier dependency set. Distribution artifacts are **blocked** until a separately authorized release signs this source with new build identities. Build13 signing and delivery evidence remains historical and preserved; no store state changed during this task. See `growth/quality/premium-local-source-2026-10-06.md`.
+Candidate 14 uses source `82e360a16a0487d5b6ff1a2444a552b849bd8b77` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
-Status date: October 7, 2026.
+Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:602ee639f6fbc2518fcc09fca682caae40452dc8 -->
+<!-- source_revision:82e360a16a0487d5b6ff1a2444a552b849bd8b77 -->
 <!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
 <!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=bc7ab246ae2d6b23e0586505dc6ba8b175d2d08e570dc459b1c866afd45da005 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=988bc18650efa430edadc44d567140ad1225e01e3eb2a078bcad04363cd38c69 -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=f36fcd3106b25a265308b2b0d4b526882f080eababde241f207d60cf8f0cb157 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9da89fb12c641538a4170a999ec1386edd1343f96cc994feb438d19849fdd663 -->
 <!-- release-authority-current:end -->
 
 The machine-validated block keeps the new source fail-closed. Historical build13 signing proof does not apply to these changes. Runtime/publication readiness remains **BLOCKED**.
@@ -34,9 +34,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (13)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000013)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (13)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (14)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000014)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (14)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -151,7 +151,9 @@ and its explicit external-build provenance boundary are recorded in
 
 ## Historical evidence — non-transferable
 
-Build12 phone/Apple `1.1.0 (12)` and Wear `1.1.0 (1000012)` remain prior signed/store-delivered candidates. Their evidence cannot satisfy exact-current build13 QA.
+Build 13 phone and Apple `1.1.0 (13)` and Wear OS `1.1.0 (1000013)` were signed from `44d3f7862b61ef95bf2b686820cfba3fc05a7b25`. That evidence cannot satisfy exact-current build 14 QA. [Build 13 signing evidence](../growth/quality/signed-candidate-run-37322319203.md)
+
+Build 12 phone/Apple `1.1.0 (12)` and Wear `1.1.0 (1000012)` remain prior signed/store-delivered candidates.
 
 The rows below are retained as regression and compatibility evidence only. They
 cannot be promoted to the exact-current section, even when the marketing version

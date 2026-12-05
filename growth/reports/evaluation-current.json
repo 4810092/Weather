@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build9 remains runtime-failed and detached. Liquid Glass candidate13 retains the actor-isolation and WidgetKit fixes. Natural widget/background completion and a fresh build13 crash window remain pending; historical TestFlight observations cannot satisfy this gate."
+        "reason": "Apple build 14 requires natural widget/background completion and fresh crash-log inspection. Historical build 9 failed during scheduled background refresh."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -164,21 +164,21 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Local premium forecast source 602ee639f6fbc2518fcc09fca682caae40452dc8 changes product code after signed build13. No source-current distribution artifacts exist. Build13 hashes/signing/delivery evidence remain historical and unchanged; local tests do not transfer their signing proof. See growth/quality/premium-local-source-2026-10-06.md. No signing, upload or publication is authorized by this task. The local registry atomically marks Apple, phone, and Wear artifacts blocked."
+        "reason": "Phone 14, Wear 1000014, and Apple build 14 at 82e360a16a0487d5b6ff1a2444a552b849bd8b77 await protected signing and independent byte verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 13 signing and delivery records are historical. See growth/quality/release14-source-2026-12-05.md."
       },
       {
         "id": "android_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Legacy gate ID retains the owner-approved emulator-sufficient policy. Source 44d3f7862b61ef95bf2b686820cfba3fc05a7b25 requires current phone13/Wear1000013 runtime evidence. Instrumented UI checks of shared code do not prove signed distribution bytes; prior build12 store evidence is historical."
+        "reason": "Phone 14 and Wear 1000014 from 82e360a16a0487d5b6ff1a2444a552b849bd8b77 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Apple1.1.0(13) from 44d3f7862b61ef95bf2b686820cfba3fc05a7b25 requires current iPhone/iPad UI and signed-runtime validation. Natural widget/background completion and a fresh crash window remain required; build12 records do not validate build13."
+        "reason": "Apple 1.1.0 (14) from 82e360a16a0487d5b6ff1a2444a552b849bd8b77 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
       },
       {
         "id": "domain_activation",

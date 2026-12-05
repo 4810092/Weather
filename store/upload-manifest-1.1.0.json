@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "release": "1.1.0",
-  "source_revision": "602ee639f6fbc2518fcc09fca682caae40452dc8",
-  "prepared_on": "2026-10-16",
+  "source_revision": "82e360a16a0487d5b6ff1a2444a552b849bd8b77",
+  "prepared_on": "2026-12-05",
   "status": "draft-blocked",
   "metadata": "store/metadata.json",
   "creative_manifest": "store/creative-sets/growth-2026-08.json",
@@ -21,13 +21,13 @@
   },
   "artifacts": {
     "android_phone": {
-      "filename": "nimbo-phone-1.1.0-vc13.aab",
-      "version_code": 13,
+      "filename": "nimbo-phone-1.1.0-vc14.aab",
+      "version_code": 14,
       "source_sync": "blocked",
       "sha256": null,
       "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/premium-local-source-2026-10-06.md",
+      "source_sync_evidence": "growth/quality/release14-source-2026-12-05.md",
       "historical_candidate": {
         "filename": "nimbo-phone-1.1.0-vc13.aab",
         "version_code": 13,
@@ -38,13 +38,13 @@
       }
     },
     "wear_os": {
-      "filename": "nimbo-wear-1.1.0-vc1000013.aab",
-      "version_code": 1000013,
+      "filename": "nimbo-wear-1.1.0-vc1000014.aab",
+      "version_code": 1000014,
       "source_sync": "blocked",
       "sha256": null,
       "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/premium-local-source-2026-10-06.md",
+      "source_sync_evidence": "growth/quality/release14-source-2026-12-05.md",
       "historical_candidate": {
         "filename": "nimbo-wear-1.1.0-vc1000013.aab",
         "version_code": 1000013,
@@ -56,12 +56,12 @@
     },
     "apple": {
       "filename": "Nimbo.ipa",
-      "build": 13,
+      "build": 14,
       "source_sync": "blocked",
       "sha256": null,
       "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/premium-local-source-2026-10-06.md",
+      "source_sync_evidence": "growth/quality/release14-source-2026-12-05.md",
       "historical_candidate": {
         "filename": "Nimbo.ipa",
         "build": 13,
@@ -166,9 +166,9 @@
     }
   ],
   "blocking_gates": [
-    "New local premium source has no distribution-signed artifacts; separate release authorization and new build identities required before delivery",
+    "Protected signing and independent byte verification of all three build 14 artifacts",
     "Current-source phone and Wear runtime QA and conclusive post-delivery UZ Vitals before production",
-    "Apple 1.1.0 (13) natural widget/background validation and fresh crash inspection before publication",
+    "Apple 1.1.0 (14) natural widget/background validation and fresh crash inspection before publication",
     "App Store base 1.1.0 keyword approval before CPP keyword assignment"
   ],
   "boundary": "This manifest resolves local inputs only. It is not proof of upload, review, publication, or public availability."

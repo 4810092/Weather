@@ -124,7 +124,7 @@
     },
     {
       "id": "candidate_artifact_boundary",
-      "claim": "Local source 602ee639f6fbc2518fcc09fca682caae40452dc8 retains development identities phone 1.1.0 (13), Wear OS 1.1.0 (1000013), and Apple 1.1.0 (13). No distribution-signed artifacts match this source. Historical build13 signing and delivery evidence is preserved without transferring authority. New build identities and separate action-time authorization are required before release. Local emulator/simulator runtime QA is separate from Google Play Internal delivery, App Store review, post-delivery Vitals, crash close-out, production release, public availability, rank impact. No featuring, outreach, signing, or store action is authorized by the local quality task.",
+      "claim": "Source 82e360a16a0487d5b6ff1a2444a552b849bd8b77 defines phone 1.1.0 (14), Wear OS 1.1.0 (1000014), and Apple 1.1.0 (14). Protected signing and independent verification are pending. Build 13 records remain historical. The following stages each require evidence specific to their scope: emulator/simulator runtime QA, Google Play Internal delivery, App Store review, post-delivery Vitals, crash close-out, production release, public availability, rank impact.",
       "evidence": [
         "growth/quality/signed-candidate-run-37322319203.md",
         "growth/quality/release13-signed-source-sync-2026-10-05.md",

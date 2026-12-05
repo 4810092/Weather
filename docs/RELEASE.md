@@ -1,8 +1,8 @@
 # Release process
 
-Current development source (October 19): `551ea2177a699aa9e7e12634e7b6c14e65fcccd8` integrates Gradle 9.8.1, AGP 9.4.1, Kotlin 2.4.21, Compose 1.12.2, Ktor 3.6.0, SQLDelight 2.4.1, backdrop 2.0.1, Fragment 1.9.1 and desugar 2.1.5 while retaining the glass, Dynamic Type and forecast-state fixes. October 7 runtime and performance results remain historical evidence for the earlier dependency set. Distribution artifacts are **blocked** until a separately authorized release signs this source with new build identities. Build13 signing and delivery evidence remains historical and preserved; no store state changed during this task. See `growth/quality/premium-local-source-2026-10-06.md`.
+Candidate 14 uses source `82e360a16a0487d5b6ff1a2444a552b849bd8b77` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
 
-The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
+## Historical build 12 checkpoint
 
 The current source retains the iPad Share fix, the background-refresh
 actor-isolation correction, and autonomous WidgetKit refresh. All three local
@@ -45,12 +45,12 @@ availability. Natural iPhone widget completion and a fresh crash window remain
 required before public release.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:551ea2177a699aa9e7e12634e7b6c14e65fcccd8 -->
+<!-- source_revision:82e360a16a0487d5b6ff1a2444a552b849bd8b77 -->
 <!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
 <!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=bc7ab246ae2d6b23e0586505dc6ba8b175d2d08e570dc459b1c866afd45da005 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=988bc18650efa430edadc44d567140ad1225e01e3eb2a078bcad04363cd38c69 -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=f36fcd3106b25a265308b2b0d4b526882f080eababde241f207d60cf8f0cb157 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9da89fb12c641538a4170a999ec1386edd1343f96cc994feb438d19849fdd663 -->
 <!-- release-authority-current:end -->
 
 ## Nimbo 1.1.0 build-10 background-refresh correction — 2026-09-04
