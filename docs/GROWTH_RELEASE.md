@@ -12,9 +12,9 @@ Current decision: **HOLD ACQUISITION**
 <!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
 <!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=3d39722402d4f03c6aa793a5c5e207640254326613af3cc6c924b75a49242832 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=8bec6c2374e45b15386ebde97a7255e72453af45cf4c63477fd99021c8eb2aed -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9716c787c145fba382df04c06160f98a742b8422a02cb1bc432e39b5376db031 -->
 <!-- release-authority-current:end -->
 
 The historical September 28 checkpoint bound source

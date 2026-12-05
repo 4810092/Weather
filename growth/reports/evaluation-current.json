@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 15 had a bounded ten-minute physical crash inspection and scheduled background refresh. Build 16 needs a distribution-device background callback and fresh crash inspection. Historical build 9 crashed during background refresh. See growth/quality/release16-widget-source-2026-12-05.md."
+        "reason": "The iPhone 8 Plus on TestFlight 16 had no Nimbo-named report at its initial post-install inspection. A physical main-app background refresh callback and follow-up crash inspection remain open. Build 9 previously crashed in background refresh. See growth/quality/release16-internal-delivery-2026-12-05.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -178,7 +178,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "TestFlight made build 16 available to its internal tester. The iPhone 8 Plus was on build 15 at the initial readback. Physical build 16 widget insets and iPhone/iPad distribution checks remain open. See growth/quality/release16-internal-delivery-2026-12-05.md."
+        "reason": "TestFlight 16 and the product revision were confirmed on iPhone 8 Plus and iPhone 14 Pro. Both legacy widgets passed physical inset checks. The iPad and paired-watch acceptance remains incomplete. See growth/quality/release16-internal-delivery-2026-12-05.md."
       },
       {
         "id": "domain_activation",

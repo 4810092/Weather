@@ -10,9 +10,9 @@ Candidate status as of December 5, 2026.
 <!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
 <!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=3d39722402d4f03c6aa793a5c5e207640254326613af3cc6c924b75a49242832 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=8bec6c2374e45b15386ebde97a7255e72453af45cf4c63477fd99021c8eb2aed -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9716c787c145fba382df04c06160f98a742b8422a02cb1bc432e39b5376db031 -->
 <!-- release-authority-current:end -->
 
 Build 15 corrects precipitation labels and preserves missing probabilities. Signing and independent verification passed. Distribution acceptance remains **BLOCKED**.
@@ -150,8 +150,8 @@ The historical build 15 matrix below records the previous device observations. T
 | Android phone | Play upgrade, current and cached forecast, widget, accessibility, background and crash inspection | **Passed on the Galaxy S22 Ultra.** The Play upgrade, live widget, share, cold launch, offline cache and online recovery passed. The scheduled worker completed and the bound widget received the cached forecast. At 200% text the forecast remained visible, and TalkBack focused consecutive hours. Device logs contained zero Nimbo crashes or ANRs during the 30-minute inspection. Play Vitals has no reportable rate yet. |
 | Android tablet and widget | Responsive layouts, resize, refresh, recovery and accessibility | **Blocked** pending distribution-device checks. |
 | Wear OS | Distribution install, launch and real paired data transfer | **Partial.** Version 1000016 is available to Play internal testers. A physical watch and paired transfer remain open. |
-| Apple app and widget | TestFlight small and medium widgets, physical legacy insets, share, background, crash and accessibility | **Partial.** The internal tester received TestFlight build 16. Small and medium widgets passed simulator checks. Physical build 16 installation and readback remain open. |
-| Apple Watch | Distribution companion install, forecast and paired handoff | **Partial.** TestFlight offers the signed build 16 companion. A physical paired install and handoff remain open. |
+| Apple app and widget | TestFlight small and medium widgets, physical legacy insets, share, background, crash and accessibility | **Partial.** Two physical iPhones reported the exact TestFlight build 16. The iPhone 8 Plus rendered both widget sizes with complete labels and measured corner clearance. Physical iPad acceptance and main-app background crash inspection remain open. |
+| Apple Watch | Distribution companion install, forecast and paired handoff | **Partial.** The owner installed the companion on Apple Watch Series 5. A connected simulator pair received a fresh forecast through WatchConnectivity. Physical handoff verification is pending. |
 
 ## Historical evidence — non-transferable
 
