@@ -1,3 +1,5 @@
 <resources>
-    <string name="hour_accessibility_full">%1$s. %2$d grados, %3$s. Sensación de %4$d grados. %5$d por ciento de probabilidad de precipitación. Viento %6$d %7$s.</string>
+    <string name="hour_accessibility_full">%1$s. %2$d grados, %3$s. Sensación de %4$d grados. %5$s. Viento %6$d %7$s.</string>
+    <string name="hour_precipitation_probability">%1$d por ciento de probabilidad de precipitación</string>
+    <string name="hour_precipitation_unknown">Probabilidad de precipitación no disponible</string>
 </resources>

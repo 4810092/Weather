@@ -1,3 +1,5 @@
 <resources>
-    <string name="hour_accessibility_full">%1$s. %2$d daraja, %3$s. Sezilishi %4$d daraja. Yog‘in ehtimoli %5$d foiz. Shamol %6$d %7$s.</string>
+    <string name="hour_accessibility_full">%1$s. %2$d daraja, %3$s. Sezilishi %4$d daraja. %5$s. Shamol %6$d %7$s.</string>
+    <string name="hour_precipitation_probability">Yog‘in ehtimoli %1$d foiz</string>
+    <string name="hour_precipitation_unknown">Yogʻingarchilik ehtimoli nomaʼlum</string>
 </resources>

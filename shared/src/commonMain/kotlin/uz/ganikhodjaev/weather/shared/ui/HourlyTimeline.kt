@@ -226,32 +226,34 @@ internal fun Timeline(
                     val time = times[index]
                     val newDay = index == 0 || dates[index - 1] != date
                     val showDate = newDay || isNow || index == scroll.firstVisibleItemIndex
-                    val rain = hour?.takeIf { it.hasField(WeatherHour.RAIN_PROBABILITY) }
-                        ?.precipitationProbability?.toString() ?: "—"
+                    val precipitation = hour?.takeIf { it.hasField(WeatherHour.RAIN_PROBABILITY) }
+                        ?.precipitationProbability
                     val missingLabel = stringResource(Res.string.hour_missing_data)
                     val description = if (hour == null) {
                         "$date, $time, $missingLabel"
                     } else {
-                        stringResource(
+                        val probabilityDescription = if (precipitation == null) {
+                            stringResource(Res.string.hour_precipitation_unknown)
+                        } else {
+                            stringResource(Res.string.hour_precipitation_probability, precipitation)
+                        }
+                        val weatherDescription = stringResource(
                             Res.string.hour_accessibility_full,
                             "$date, $time",
                             units.temperature(hour.temperatureC),
                             weatherCondition(hour.weatherCode).label(),
                             units.temperature(hour.apparentTemperatureC),
-                            rain,
+                            probabilityDescription,
                             units.wind(hour.windKph),
                             units.windSymbol
-                        ) +
-                            (if (isNow) ", ${stringResource(Res.string.now)}" else "") +
-                            (
-                                if (hour.missingFields !=
-                                    0
-                                ) {
-                                    ", $missingLabel"
-                                } else {
-                                    ""
-                                }
-                                )
+                        )
+                        val otherFieldsMissing = hour.missingFields != 0 &&
+                            hour.missingFields != WeatherHour.RAIN_PROBABILITY
+                        listOfNotNull(
+                            weatherDescription,
+                            if (isNow) stringResource(Res.string.now) else null,
+                            if (otherFieldsMissing) missingLabel else null
+                        ).joinToString(", ")
                     }
                     val selectedColor by animateColorAsState(
                         if (isSelected) {
@@ -373,11 +375,11 @@ internal fun Timeline(
                                 Modifier.height(16.dp).width(24.dp),
                                 contentAlignment = Alignment.BottomCenter
                             ) {
-                                if (hour != null && hour.hasField(WeatherHour.RAIN_PROBABILITY)) {
+                                if (precipitation != null) {
                                     Box(
                                         Modifier.fillMaxWidth().height(
                                             (
-                                                hour.precipitationProbability *
+                                                precipitation *
                                                     0.14f +
                                                     2
                                                 ).dp
@@ -390,13 +392,7 @@ internal fun Timeline(
                                 }
                             }
                             Text(
-                                if (rain ==
-                                    "—"
-                                ) {
-                                    rain
-                                } else {
-                                    "$rain%"
-                                },
+                                precipitation?.let { "$it%" } ?: "—",
                                 style = MaterialTheme.typography.labelMedium
                             )
                             Text(

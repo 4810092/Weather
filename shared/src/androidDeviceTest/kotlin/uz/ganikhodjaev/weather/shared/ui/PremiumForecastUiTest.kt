@@ -8,6 +8,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -24,11 +26,40 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import uz.ganikhodjaev.weather.shared.model.DailyForecast
 import uz.ganikhodjaev.weather.shared.model.ThemePreference
+import uz.ganikhodjaev.weather.shared.model.WeatherHour
 import uz.ganikhodjaev.weather.shared.presentation.UiMessage
 import uz.ganikhodjaev.weather.shared.presentation.WeatherUiState
 
 @OptIn(ExperimentalTestApi::class)
 class PremiumForecastUiTest {
+    @Test
+    fun hourlyAccessibilityDistinguishesMissingPrecipitationFromZero() = withTestLocale("ru-RU") {
+        runAndroidComposeUiTest<NimboLocaleTestActivity> {
+            val base = premiumState()
+            fun withProbability(missingFields: Int): WeatherUiState.Content {
+                val current = base.weather.current.copy(
+                    precipitationProbability = 0,
+                    missingFields = missingFields
+                )
+                return base.copy(
+                    weather = base.weather.copy(
+                        current = current,
+                        timeline = base.weather.timeline.map { hour ->
+                            if (hour.epochSeconds == current.epochSeconds) current else hour
+                        }
+                    )
+                )
+            }
+            var state by mutableStateOf(withProbability(WeatherHour.RAIN_PROBABILITY))
+            setContent { TestWeatherScreen(state) }
+            val unknown = hasContentDescription("Вероятность осадков неизвестна", substring = true)
+            onNode(isSelected() and unknown).assertIsDisplayed()
+            runOnIdle { state = withProbability(0) }
+            val zero = hasContentDescription("Вероятность осадков 0 процентов", substring = true)
+            onNode(isSelected() and zero).assertIsDisplayed()
+        }
+    }
+
     @Test
     fun cityPickerAndLoadingKeepForecastStateScopedToEachCity() = withTestLocale("en-US") {
         runAndroidComposeUiTest<NimboLocaleTestActivity> {
