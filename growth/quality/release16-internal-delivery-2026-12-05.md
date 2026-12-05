@@ -1,0 +1,27 @@
+# Nimbo 1.1.0 build 16 internal delivery
+
+The owner authorized release to the two Google Play internal tracks and internal TestFlight on December 5, 2026. All three files came from protected run 47535534862, attempt 1, for product revision `7682ea5c8e1baf70b7ade74260ec041415f1151d`. Each file matched its independently verified SHA-256 immediately before upload. Times below are in Istanbul. [Signing and verification record](signed-candidate-run-47535534862.md)
+
+| Destination | Version | Availability on December 5 |
+| --- | --- | --- |
+| Google Play Internal, phones and tablets | 1.1.0 (16) | At 18:57 Play Console reported availability to internal testers. All 12,703 phones and 6,951 tablets previously supported remained covered. [Play release](https://play.google.com/console/u/0/developers/5513021445726079938/app/4975846491997599461/tracks/4700083514281298386/releases/9/details) |
+| Google Play Internal, Wear OS | 1.1.0 (1000016) | At 18:58 Play Console reported availability to internal testers. Coverage remained at 82 wearable models. [Wear release](https://play.google.com/console/u/0/developers/5513021445726079938/app/4975846491997599461/tracks/4699242452771231163/releases/9/details) |
+| Internal TestFlight | 1.1.0 (16) | Transporter delivered the IPA at 18:59. Processing finished, and at 19:01:38 Apple notified the existing tester that the build was available for iOS and watchOS. The notification establishes access for that recipient. |
+
+Google Play accepted release notes in all 12 configured languages for both tracks. It recommended native debug symbols for the phone AAB and a deobfuscation file for the watch AAB if its code is obfuscated. Apple accepted the iOS 26.5 SDK build with warning ITMS-90725 about the iOS 27 SDK requirement for uploads from April 2027. No public review submission or rollout was performed.
+
+## Galaxy S22 Ultra
+
+The existing Play installation updated from 15 to 16 and retained its UID, original install time and selected city, Tashkent. PackageManager reported `com.android.vending` as installer. The installed base APK embedded the exact product revision above. Its SHA-256 was `a5c78218788e002afda7b69a264f3d3cd0a53e4ce15c57db70745594147082ff`. The source phone AAB had SHA-256 `afdee0578535658115cd87482b889a385fbefb7947b7000fa44191f2ed711f86`.
+
+The 3×2 widget from the Play installation showed 0°C, cloudy skies, 14% precipitation, AQI 71 and the update time. All visible fields stayed at least 62 pixels from the card edge. A tap opened Tashkent. Removing the test widget restored the original launcher widgets and all nine icon positions.
+
+A cold launch took 147 ms. The Russian share preview included Tashkent, 0°C, cloudy skies and 14% precipitation. With no active network, a cold launch retained the city and hourly forecast. Refresh displayed the saved-weather notice. Reconnecting and refreshing updated the forecast, and the phone’s original network settings and foreground task were restored. Device evidence and the widget-only image are in `build/release16-qa/samsung-play/`.
+
+## Apple devices
+
+The physical iPhone 8 Plus on iOS 16.7.16 was still on TestFlight 15 when Apple announced the new build. Physical acceptance of build 16 requires the TestFlight update and observation of its widgets. The Apple IPA has SHA-256 `ab98776dd29896bcf4aca37d101d74267d000f57f638a4a01584a8e9112d8f0b`. The signed companion is included. Paired Apple Watch and physical iPad results remain open.
+
+## Wear OS
+
+The Wear AAB has SHA-256 `af95dafc271a6133f19e55557199383e1cde5d87a2fd7f71a25ff91d207de2b3`. The watch emulator exercised the unpaired state and a controlled forecast derived from that AAB. A physical watch install and paired data transfer remain open. [Emulator and widget checks](release16-widget-source-2026-12-05.md)
