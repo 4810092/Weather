@@ -16,10 +16,20 @@ Google Play updated 16 to 17 at 23:12:24. The installed app reported the expecte
 
 At 23:36:52, WorkManager recorded success for an ordinary scheduled weather refresh. On a later foreground refresh the forecast timestamp advanced to 01:38 in Tashkent and survived a cold launch. The two observations do not establish which refresh supplied those values. During the 30 minutes following the Play update (23:12:24–23:42:25), 39 successful device-log reads returned no Nimbo crash or ANR entries.
 
-After delivery, Play Console showed no reportable 28-day user-perceived crash or ANR rates. A build-specific population rate is unavailable. Physical Android tablet and paired Wear transfer checks remain open.
+After delivery, Play Console showed no reportable 28-day user-perceived crash or ANR rates. A build-specific population rate is unavailable. The API 36 tablet emulator rendered the two-column forecast and home widget and opened the app from the widget. The owner permits source-matched simulator results for runtime checks. The Wear OS emulator rendered the unpaired prompt and a controlled forecast from an APK generated from the verified watch AAB. Fresh Data Layer transfer still requires a paired phone and watch. [Runtime QA policy](emulator-runtime-qa-2026-09-03.md) · [Android runtime checks](release17-widget-hour-2026-12-05.md#android-emulator-verification)
 
 ## Apple distribution devices
 
-The connected iPhone 14 Pro still reported 1.1.0 (16) just before Apple delivered 17. The iPhone 8 Plus widget and the paired Apple Watch require a build 17 check. The simulator results cover the same-hour selection and paired forecast transfer. [Build 17 widget and watch checks](release17-widget-hour-2026-12-05.md)
+The connected iPhone 14 Pro still reported 1.1.0 (16) just before Apple delivered 17. The iPhone 8 Plus widget and the paired Apple Watch require a build 17 check. The simulator results below cover the same-hour selection, iPad sharing and paired forecast transfer. The distribution build still needs a natural main-app background callback and a subsequent crash inspection.
 
 The delivery covered internal testing. Apple’s last recorded public review state for version 1.1.0 was build 12 pending developer release. Replacing it with build 17 requires a new review. [Public store readback](release16-internal-delivery-2026-12-05.md#public-releases-observed-on-december-5)
+
+## Source-matched Apple simulator checks
+
+On an iOS 18.5 iPhone simulator already running the build 17 app and widget, WidgetKit fetched a new Samarkand forecast on boot at 23:48:37. An app-process check found no active Nimbo host. The home widget showed 1°C, 0% precipitation and AQI 16. The following hour had 0°C and AQI 20. Tapping the widget opened the app, which consumed the pending download and agreed on all nine fields, including the fetch time. Replaying the same inputs through the production Swift store selected 1°C and AQI 16 in the last second of the hour, then 0°C and AQI 20 exactly on the next hour. The two hourly rows imported into the app database confirmed both values. Evidence is in `build/release17-qa/ios-widget-live/result.json`.
+
+The iPad mini simulator upgraded in place to the same build 17 revision. The native share popover preview showed Tashkent, −1°C, clouds and 4% precipitation, and UIKit confirmed that the sheet appeared. Tapping the home widget reopened Tashkent. A fresh forecast at 23:54 showed −1°C, 4% precipitation and AQI 81 in the widget. The simulator reported that main-app background scheduling was unavailable. Evidence is in `build/release17-qa/ipad/result.json`. A separate paired iPhone and Apple Watch simulator transferred a changed city and all nine forecast fields. [Build 17 paired-watch result](release17-widget-hour-2026-12-05.md)
+
+## Wear OS pairing
+
+The project phone image has Play services and lacks the phone companion. A stock API 37 phone emulator opened the official Pixel Watch listing in Google Play, which requested sign-in. The watch image has Play services. The phone and watch were never paired in this check. A signed-in QA phone with the official companion or a previously paired QA device can complete the transfer test. Local package checks are in `build/release17-qa/wear-pair/result.json`. [Android pairing instructions](https://developer.android.com/training/wearables/get-started/connect-phone)
