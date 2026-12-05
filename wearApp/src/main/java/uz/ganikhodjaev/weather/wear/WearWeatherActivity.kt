@@ -191,8 +191,7 @@ class WearWeatherActivity :
             val details = listOfNotNull(
                 model.rainChance?.let { chance ->
                     val locale = resources.configuration.locales[0]
-                    val locale = locale).format(chance / 100.0
-                    val percent = NumberFormat.getPercentInstance(locale)
+                    val percent = NumberFormat.getPercentInstance(locale).format(chance / 100.0)
                     getString(R.string.precipitation, percent)
                 },
                 model.airQuality?.let { getString(R.string.air_quality, it) }

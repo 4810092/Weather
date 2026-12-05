@@ -94,8 +94,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
             append(weatherSymbol(requireNotNull(model.weatherCode)))
             model.rainChance?.let { chance ->
                 val locale = context.resources.configuration.locales[0]
-                val locale = locale).format(chance / 100.0
-                val percent = NumberFormat.getPercentInstance(locale)
+                val percent = NumberFormat.getPercentInstance(locale).format(chance / 100.0)
                 append("  ·  ")
                 append(context.getString(R.string.widget_precipitation, percent))
             }
