@@ -2,7 +2,7 @@
 
 Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts passed protected signing and independent verification. [Build 15 source record](../growth/quality/release15-source-2026-12-05.md)
 
-Google Play Internal distributes builds 15 and 1000015. Google Play updated the physical Galaxy S22 Ultra from 12 to 15. App Store Connect accepted iOS 1.1.0 (15) on December 5 and completed processing. TestFlight notified the existing tester that build 15 was available to install on iOS and watchOS. [Internal delivery and runtime evidence](../growth/quality/release15-internal-delivery-2026-12-05.md)
+Google Play Internal distributes builds 15 and 1000015. Google Play updated the physical Galaxy S22 Ultra from 12 to 15. App Store Connect accepted iOS 1.1.0 (15) on December 5 and completed processing. TestFlight notified the existing tester that build 15 was available to install on iOS and watchOS. The installed build and source revision were verified on an iPhone 8 Plus running iOS 16.7.16, where Nimbo loaded Tashkent and retained the forecast through background return and cold relaunch. [Internal delivery and runtime evidence](../growth/quality/release15-internal-delivery-2026-12-05.md)
 
 ## Historical build 12 checkpoint
 
@@ -51,8 +51,8 @@ required before public release.
 <!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=e0578ae2a16732279fac5e00035ec9d67725a8cfa6763452761e0e86b94a8805 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=a1babe8ad8d5d820725bb6f69c185d23926077a8244a12ac8f7f3746e028ae5c -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=f86776e375d59df8c2771eeb736527a0599eaad4c77f486909e3df7b4ef87ea5 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=7daed49078a56fd738d6dcb0ba0340780be9b43dac5392f322b908a4c0917b5a -->
 <!-- release-authority-current:end -->
 
 ## Nimbo 1.1.0 build-10 background-refresh correction — 2026-09-04

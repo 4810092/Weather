@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 15 completed natural widget background downloads on iPhone and iPad simulators. Both unchanged-configuration host handoffs passed with identical timestamps; the iPad also discarded a pending payload after a unit change. A fresh distribution-device background and crash window is still required. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
+        "reason": "Build 15 completed natural widget background downloads on iPhone and iPad simulators. Both unchanged-configuration host handoffs passed with identical timestamps; the iPad also discarded a pending payload after a unit change. The physical iPhone scheduled a background refresh and retained the forecast on return. No new Nimbo-named report appeared in a ten-minute device check. A natural distribution-device background callback is still unverified. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -171,14 +171,14 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Google Play delivered phone 15 to a Galaxy S22 Ultra over 12, retaining Tashkent. Cold start, share, a launcher widget, 200% text and a 219-second crash/ANR inspection passed. Wear 1000015 is on Internal. Two naturally scheduled workers completed on the Samsung. The exact Play splits also passed cold offline/recovery and sampled English spoken TalkBack on an API 36 emulator. Real paired Wear transfer and physical offline/speech remain open. See growth/quality/release15-internal-delivery-2026-12-05.md."
+        "reason": "Google Play delivered phone 15 to a Galaxy S22 Ultra over 12, retaining Tashkent. Cold start, share, a launcher widget, 200% text and a 219-second crash/ANR inspection passed. Wear 1000015 is on Internal. Two naturally scheduled workers completed on the Samsung. The exact Play splits also passed cold offline/recovery and sampled English spoken TalkBack on an API 36 emulator. Physical Samsung cold offline, saved-weather warning and recovery passed. The offline cache time matched the minute of the second worker. Physical Samsung TalkBack focused two consecutive hourly columns and produced successful Russian TTS events for both. Physical tablet and paired Wear transfer remain open. See growth/quality/release15-internal-delivery-2026-12-05.md."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone and iPad widgets naturally refreshed. Both hosts consumed the exact refreshed snapshot on normal launch with unchanged settings. Changing the iPad region invalidated its preceding Fahrenheit payload. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Apple accepted and processed the signed IPA. Physical TestFlight acceptance is pending. See growth/quality/release15-internal-delivery-2026-12-05.md."
+        "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone and iPad widgets naturally refreshed. Both hosts consumed the exact refreshed snapshot on normal launch with unchanged settings. Changing the iPad region invalidated its preceding Fahrenheit payload. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Apple accepted and processed the signed IPA. On a physical iPhone 8 Plus running iOS 16.7.16, TestFlight build 15 matched the source revision and opened the Russian city picker. Accessibility inspection found the seven city buttons. Tashkent loaded at 0°C and 54% hourly precipitation. Background return and cold relaunch retained the source time. Arabic RTL and accessibility XXXL were also sampled. Physical widget and natural background execution are open. See growth/quality/release15-internal-delivery-2026-12-05.md."
       },
       {
         "id": "domain_activation",
