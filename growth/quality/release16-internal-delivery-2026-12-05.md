@@ -10,6 +10,12 @@ The owner authorized release to the two Google Play internal tracks and internal
 
 Google Play accepted release notes in all 12 configured languages for both tracks. It recommended native debug symbols for the phone AAB and a deobfuscation file for the watch AAB if its code is obfuscated. Apple accepted the iOS 26.5 SDK build with warning ITMS-90725 about the iOS 27 SDK requirement for uploads from April 2027. No public review submission or rollout was performed.
 
+## Public releases observed on December 5
+
+At 19:32 Istanbul, Google Play Console showed phone/tablet 13 and Wear OS 1000013, both 1.1.0, available in their production tracks after a full rollout to 178 markets on December 4. Managed publishing was enabled. The publishing overview showed an empty list of approved changes ready for publication. [Play publishing overview](https://play.google.com/console/u/0/developers/5513021445726079938/app/4975846491997599461/publishing)
+
+Apple’s Uzbekistan storefront listed version 1.0.1. Transporter showed 1.1.0 (12) pending developer release and 1.1.0 (16) ready for internal testing. Releasing the currently approved build would publish 12. To submit 16 for this same version, the operator must first remove the existing version from the review and release process, choose build 16 and submit it for a new review. That external change requires separate owner approval. [Uzbekistan storefront lookup](https://itunes.apple.com/lookup?id=6799886897&country=uz) · [Apple’s submission instructions](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/remove-a-submission-from-review/)
+
 ## Galaxy S22 Ultra
 
 The existing Play installation updated from 15 to 16 and retained its UID, original install time and selected city, Tashkent. PackageManager reported `com.android.vending` as installer. The installed base APK embedded the exact product revision above. Its SHA-256 was `a5c78218788e002afda7b69a264f3d3cd0a53e4ce15c57db70745594147082ff`. The source phone AAB had SHA-256 `afdee0578535658115cd87482b889a385fbefb7947b7000fa44191f2ed711f86`.
