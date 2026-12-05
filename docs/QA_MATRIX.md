@@ -1,6 +1,6 @@
 # Release QA matrix
 
-Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and independent byte verification passed for all three artifacts. Build 17 store delivery and distribution-device checks are pending. [Signing evidence](../growth/quality/signed-candidate-run-47553158137.md) Build 16 is the latest internally delivered set. [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
+Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and independent byte verification passed for all three artifacts. Build 17 is available through both Google Play Internal tracks and internal TestFlight. The Galaxy S22 Ultra updated through Google Play. [Internal delivery and physical checks](../growth/quality/release17-internal-delivery-2026-12-05.md) [Signing evidence](../growth/quality/signed-candidate-run-47553158137.md) [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
@@ -8,11 +8,11 @@ Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=b69a175fb44006b463cc5dc0a3a2e4f570131bb93575174439b0a7e423249280 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=d01bc888a0b286406dcb9c8c18c191c26c419c582356fefa180ff5fe5d808f8d -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=80ffe808ae95b037688391be4151a30a1f147b19994fa4cd9cbe6ffc2f9fca40 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bfd13696e52a880f8c22dbac2b6888ba1534feb6cf579be72071272f3e355551 -->
 <!-- release-authority-current:end -->
 
 Build 15 corrects precipitation labels and preserves missing probabilities. Signing and independent verification passed. Distribution acceptance remains **BLOCKED**.
@@ -147,10 +147,10 @@ The historical build 15 matrix below records the previous device observations. T
 
 | Surface | Build 17 acceptance | Status |
 | --- | --- | --- |
-| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Signed and independently verified. Play Internal delivery and physical checks are pending. |
-| Wear OS | Distribution install and paired forecast transfer | Signed and independently verified. Play Internal delivery and physical paired-watch checks are pending. |
-| iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | Nine fields matched after an in-place simulator upgrade using the same forecast. Internal TestFlight and physical checks are pending. |
-| Apple Watch | Companion install and paired forecast transfer | A paired simulator received and displayed the changed city. TestFlight delivery and physical handoff are pending. |
+| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Play installed 17 over 16 on the Galaxy S22 Ultra. The forecast, home widget and return to the app passed. Physical tablet acceptance remains open. |
+| Wear OS | Distribution install and paired forecast transfer | Play made 1000017 available to internal testers on 82 supported models. Physical paired transfer remains open. |
+| iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | Nine fields matched after an in-place simulator upgrade using the same forecast. TestFlight made 17 available to the existing tester. Physical widget, iPad and background checks remain open. |
+| Apple Watch | Companion install and paired forecast transfer | TestFlight confirmed that the build 17 companion is ready to install on watchOS. A paired simulator displayed the changed city. Physical handoff remains open. |
 
 ## Historical evidence — non-transferable
 

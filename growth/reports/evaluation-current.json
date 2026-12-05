@@ -171,14 +171,14 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "The Galaxy S22 Ultra passed the build 16 Play phone checks. Build 17 needs current distribution-device phone, tablet, paired Wear and available Vitals evidence. See growth/quality/release16-internal-delivery-2026-12-05.md."
+        "reason": "The Galaxy S22 Ultra updated to 17 from Google Play. It retained Tashkent and passed the widget and tap checks. Play reports no app-wide crash or ANR rate. Physical tablet and paired Wear checks remain open. See growth/quality/release17-internal-delivery-2026-12-05.md."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Build 16 fixed the physical widget insets on iPhone 8 Plus, but its autonomous widget selected the next hourly forecast after the half-hour. Build 17 corrects this locally and needs distribution-device parity, iPad and paired-watch acceptance. See growth/quality/release17-widget-hour-2026-12-05.md."
+        "reason": "TestFlight made build 17 available on iOS and watchOS. The current-hour correction matched all nine fields in simulator verification. Physical widget parity, iPad and paired-watch acceptance remain open. See growth/quality/release17-internal-delivery-2026-12-05.md."
       },
       {
         "id": "domain_activation",
