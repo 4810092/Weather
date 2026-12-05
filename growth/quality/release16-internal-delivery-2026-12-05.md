@@ -18,6 +18,10 @@ The 3×2 widget from the Play installation showed 0°C, cloudy skies, 14% precip
 
 A cold launch took 147 ms. The Russian share preview included Tashkent, 0°C, cloudy skies and 14% precipitation. With no active network, a cold launch retained the city and hourly forecast. Refresh displayed the saved-weather notice. Reconnecting and refreshing updated the forecast, and the phone’s original network settings and foreground task were restored. At 200% system font size the city, temperature and hourly forecast remained visible. With Samsung TalkBack enabled, keyboard focus advanced from the 19:00 forecast to 20:00. Samsung TTS reported 13 successful speech events during keyboard navigation. The original font scale and accessibility settings were restored. Device evidence and the widget-only image are in `build/release16-qa/samsung-play/`.
 
+At 19:29:30 the scheduled weather worker completed successfully on the Play installation. Android delivered its data-change broadcast to Nimbo’s widget provider. The same widget stayed bound throughout the observation and displayed the 19:05 forecast before and after the callback. This is the expected result for a forecast less than one hour old. The app was never opened during this check. All original home-screen icons, widget IDs and the foreground task were restored afterward.
+
+The device crash buffer and the Android crash and ANR event tags contained no matching Nimbo entries in the 30 minutes after the Play update (18:59:51–19:29:53). In Play Console, the app-wide Android Vitals overview displayed “Данные недоступны” for user-perceived crashes and ANRs over the previous 28 days. A version-specific rate is unavailable.
+
 ## Apple devices
 
 The physical iPhone 8 Plus on iOS 16.7.16 was still on TestFlight 15 when Apple announced the new build. Physical acceptance of build 16 requires the TestFlight update and observation of its widgets. The Apple IPA has SHA-256 `ab98776dd29896bcf4aca37d101d74267d000f57f638a4a01584a8e9112d8f0b`. The signed companion is included. Paired Apple Watch and physical iPad results remain open.

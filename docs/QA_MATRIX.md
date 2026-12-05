@@ -147,7 +147,7 @@ The historical build 15 matrix below records the previous device observations. T
 
 | Surface | Required current checks | Build 16 status |
 | --- | --- | --- |
-| Android phone | Play upgrade, current and cached forecast, widget, accessibility, background and crash inspection | **Partial.** Play upgrade, live widget, share, cold launch, offline cache and online recovery passed on a Galaxy S22 Ultra. |
+| Android phone | Play upgrade, current and cached forecast, widget, accessibility, background and crash inspection | **Passed on the Galaxy S22 Ultra.** The Play upgrade, live widget, share, cold launch, offline cache and online recovery passed. The scheduled worker completed and the bound widget received the cached forecast. At 200% text the forecast remained visible, and TalkBack focused consecutive hours. Device logs contained zero Nimbo crashes or ANRs during the 30-minute inspection. Play Vitals has no reportable rate yet. |
 | Android tablet and widget | Responsive layouts, resize, refresh, recovery and accessibility | **Blocked** pending distribution-device checks. |
 | Wear OS | Distribution install, launch and real paired data transfer | **Partial.** Version 1000016 is available to Play internal testers. A physical watch and paired transfer remain open. |
 | Apple app and widget | TestFlight small and medium widgets, physical legacy insets, share, background, crash and accessibility | **Partial.** The internal tester received TestFlight build 16. Small and medium widgets passed simulator checks. Physical build 16 installation and readback remain open. |
