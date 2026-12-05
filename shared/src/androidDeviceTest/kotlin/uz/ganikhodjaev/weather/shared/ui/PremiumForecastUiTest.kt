@@ -289,6 +289,7 @@ internal fun premiumState(
     return base.copy(
         weather = base.weather.copy(
             current = current,
+            observedAtEpochSeconds = now,
             fetchedAtEpochSeconds = now,
             timeline = (-24..24).map { offset ->
                 current.copy(

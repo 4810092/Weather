@@ -70,6 +70,7 @@ import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
 import uz.ganikhodjaev.weather.shared.layoutDirectionForLanguage
+import uz.ganikhodjaev.weather.shared.model.AirQualityHour
 import uz.ganikhodjaev.weather.shared.model.DailyForecast
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
@@ -419,6 +420,74 @@ class WeatherScreenAndroidUiTest {
             }
         }
     }
+
+    @Test
+    fun forecastUsesOneObservationForTemperatureCurrentHourAndAirQuality() =
+        withTestLocale("en-US") {
+            runAndroidComposeUiTest<NimboLocaleTestActivity> {
+                val base = contentState()
+                val boundary = TEST_EPOCH_SECONDS / 3_600 * 3_600
+                val previous = base.weather.current.copy(
+                    epochSeconds = boundary - 3_600,
+                    temperatureC = 1.0,
+                    weatherCode = 45
+                )
+                val next = previous.copy(
+                    epochSeconds = boundary,
+                    temperatureC = 0.0,
+                    weatherCode = 71
+                )
+                val previousAir =
+                    AirQualityHour(
+                        previous.epochSeconds,
+                        16,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        boundary - 600
+                    )
+                val nextAir = previousAir.copy(epochSeconds = boundary, usAqi = 20)
+                val first = base.weather.copy(
+                    observedAtEpochSeconds = boundary - 1,
+                    current = previous,
+                    timeline = listOf(previous, next),
+                    airQuality = listOf(previousAir, nextAir)
+                )
+                var snapshot by mutableStateOf(first)
+                var wallClock by mutableStateOf(boundary + 1)
+                setContent {
+                    TestWeatherScreen(
+                        state = base.copy(weather = snapshot),
+                        nowEpochSeconds = wallClock
+                    )
+                }
+
+                fun checkCurrent(temperature: String, condition: String, aqi: String) {
+                    onNodeWithTag(
+                        "current-temperature"
+                    ).performScrollTo().assertTextContains(temperature)
+                    onNodeWithTag("hourly-forecast").performScrollTo()
+                    onNode(
+                        hasContentDescription(", NOW", substring = true) and
+                            hasContentDescription(condition, substring = true) and hasClickAction()
+                    ).assertIsSelected()
+                    onNodeWithText(aqi).performScrollTo().assertIsDisplayed()
+                }
+
+                checkCurrent("1°", "Foggy", "16")
+                runOnIdle {
+                    wallClock = boundary - 1
+                    snapshot = first.copy(
+                        observedAtEpochSeconds = boundary + 1,
+                        current = next,
+                        airQuality = listOf(nextAir)
+                    )
+                }
+                checkCurrent("0°", "Snow", "20")
+            }
+        }
 
     @Test
     fun currentHourReturnsToScreenCenterIncludingTimelineEdges() = withTestLocale("en-US") {
@@ -1117,6 +1186,7 @@ internal fun contentState(
             location = TASHKENT,
             current = hour,
             timeline = listOf(hour),
+            observedAtEpochSeconds = TEST_EPOCH_SECONDS,
             fetchedAtEpochSeconds = TEST_EPOCH_SECONDS,
             isStale = isStale
         ),

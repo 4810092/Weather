@@ -57,7 +57,7 @@ enum WidgetWeatherClient {
         let decoded = try JSONDecoder().decode(ForecastResponse.self, from: forecast)
         let current = try decoded.hourly.current(at: now)
         let today = decoded.daily?.today(at: now, timezone: decoded.timezone)
-        let aqi = airQuality.flatMap { try? decodeAirQuality($0, nearestTo: current.time) }
+        let aqi = airQuality.flatMap { try? decodeAirQuality($0, at: now) }
         let temperature = try displayTemperature(current.temperature, unit: config.temperatureUnit)
         let dailyRange: (maximum: Int, minimum: Int)? = today.flatMap { day in
             guard let maximum = try? displayTemperature(day.maximum, unit: config.temperatureUnit),
@@ -108,11 +108,14 @@ enum WidgetWeatherClient {
         return Int(rounded)
     }
 
-    private static func decodeAirQuality(_ data: Data, nearestTo time: Int64) throws -> Int? {
+    private static func decodeAirQuality(_ data: Data, at now: Date) throws -> Int? {
         let response = try JSONDecoder().decode(AirQualityResponse.self, from: data)
-        guard let index = response.hourly.time.indices.min(by: {
-            abs(response.hourly.time[$0] - time) < abs(response.hourly.time[$1] - time)
-        }) else { return nil }
+        let times = response.hourly.time
+        let target = Int64(now.timeIntervalSince1970)
+        // Match the app's one-hour air quality observation window.
+        let observationWindow = (target - 3_600)...target
+        guard let index = times.indices.filter({ observationWindow.contains(times[$0]) })
+            .max(by: { times[$0] < times[$1] }) else { return nil }
         guard response.hourly.usAqi.indices.contains(index),
               let aqi = response.hourly.usAqi[index] else { return nil }
         guard (-1...1_000).contains(aqi) else { return nil }
@@ -180,7 +183,7 @@ private struct ForecastResponse: Decodable {
             humidity = try values.decode([Int].self, forKey: .humidity)
         }
 
-        func current(at now: Date) throws -> (time: Int64, temperature: Double, weatherCode: Int, precipitationProbability: Int?) {
+        func current(at now: Date) throws -> (temperature: Double, weatherCode: Int, precipitationProbability: Int?) {
             let requiredCount = [
                 time.count, temperature.count, apparentTemperature.count,
                 weatherCode.count, windSpeed.count, humidity.count
@@ -199,7 +202,7 @@ private struct ForecastResponse: Decodable {
                   chance.map({ (0...100).contains($0) }) ?? true else {
                 throw WidgetWeatherClient.Error.invalidForecast
             }
-            return (time[index], temperature[index], weatherCode[index], chance)
+            return (temperature[index], weatherCode[index], chance)
         }
     }
 

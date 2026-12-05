@@ -1097,6 +1097,9 @@ class WeatherStateHolderGrowthTest {
                 nowEpochSeconds = secondForecastId
             )
             val automaticRefresh = repository.nextRefresh()
+            val inFlight = holder.state.value as WeatherUiState.Content
+            assertTrue(inFlight.isRefreshing)
+            assertEquals(secondForecastId, inFlight.weather.observedAtEpochSeconds)
             assertEquals(2, repository.refreshCallCount)
             automaticRefresh.succeed(forecastId = secondForecastId)
             holder.state.filterIsInstance<WeatherUiState.Content>().first {
@@ -1904,6 +1907,7 @@ class WeatherStateHolderGrowthTest {
                 location = location,
                 current = hour,
                 timeline = listOf(hour),
+                observedAtEpochSeconds = fetchedAt,
                 fetchedAtEpochSeconds = fetchedAt,
                 isStale = false
             )

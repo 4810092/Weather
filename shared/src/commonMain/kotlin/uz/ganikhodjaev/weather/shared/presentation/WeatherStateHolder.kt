@@ -883,6 +883,7 @@ private fun WeatherSnapshot.advancedToNow(nowEpochSeconds: Long): WeatherSnapsho
     val hours = (recentHistory + timeline).distinctBy { it.epochSeconds }
     val currentHour = hours.weatherHourAt(nowEpochSeconds) ?: return this
     return copy(
+        observedAtEpochSeconds = nowEpochSeconds,
         current = currentHour,
         timeline = timelineWithinHours(hours, currentHour.epochSeconds, hours = 24) {
             it.epochSeconds

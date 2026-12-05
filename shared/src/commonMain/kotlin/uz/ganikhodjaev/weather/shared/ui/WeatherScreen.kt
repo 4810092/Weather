@@ -97,7 +97,6 @@ import uz.ganikhodjaev.weather.shared.domain.UpcomingInsight
 import uz.ganikhodjaev.weather.shared.domain.WeatherInsightEngine
 import uz.ganikhodjaev.weather.shared.domain.WeatherInsights
 import uz.ganikhodjaev.weather.shared.formatShareMessage
-import uz.ganikhodjaev.weather.shared.model.AirQualityHour
 import uz.ganikhodjaev.weather.shared.model.DailyForecast
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
@@ -105,6 +104,8 @@ import uz.ganikhodjaev.weather.shared.model.ThemePreference
 import uz.ganikhodjaev.weather.shared.model.UnitPreference
 import uz.ganikhodjaev.weather.shared.model.WeatherCondition
 import uz.ganikhodjaev.weather.shared.model.WeatherHour
+import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
+import uz.ganikhodjaev.weather.shared.model.latestAirQualityAt
 import uz.ganikhodjaev.weather.shared.model.weatherCondition
 import uz.ganikhodjaev.weather.shared.onboarding.UzbekistanQuickCity
 import uz.ganikhodjaev.weather.shared.onboarding.UzbekistanQuickLocation
@@ -714,9 +715,13 @@ private fun WeatherContent(
     val weather = state.weather
     var selectedEpoch by rememberSaveable(weather.location.id) { mutableStateOf<Long?>(null) }
     val now = rememberWeatherNow()
-    val selected = selectedForecastHour(weather.timeline, selectedEpoch, now) ?: weather.current
+    val selected =
+        selectedForecastHour(weather.timeline, selectedEpoch, weather.observedAtEpochSeconds)
+            ?: weather.current
     val condition = weatherCondition(weather.current.weatherCode)
-    val insights = remember(weather, now) { WeatherInsightEngine().evaluate(weather, now) }
+    val insights = remember(weather) {
+        WeatherInsightEngine().evaluate(weather, weather.observedAtEpochSeconds)
+    }
     val current = weather.current
     val shareConditions = if (current.hasField(WeatherHour.RAIN_PROBABILITY)) {
         stringResource(
@@ -784,7 +789,7 @@ private fun WeatherContent(
                         horizontalPadding,
                         onSelected = { selectedEpoch = it.epochSeconds },
                         onCurrent = { selectedEpoch = null },
-                        now = now
+                        now = weather.observedAtEpochSeconds
                     )
                     Spacer(Modifier.height(16.dp))
                     CenteredSection(horizontalPadding) {
@@ -1072,11 +1077,7 @@ private fun WeatherDetails(
 ) {
     val weather = state.weather
     CenteredSection(horizontalPadding) {
-        AirQualityCard(
-            latestAirQualityAt(weather.airQuality, now),
-            weather.location.timezone,
-            now
-        )
+        AirQualityCard(weather, now)
     }
     if (recentDays.isNotEmpty()) {
         Spacer(Modifier.height(18.dp))
@@ -1085,7 +1086,8 @@ private fun WeatherDetails(
 }
 
 @Composable
-private fun AirQualityCard(air: AirQualityHour?, timezone: String, now: Long) {
+private fun AirQualityCard(weather: WeatherSnapshot, now: Long) {
+    val air = latestAirQualityAt(weather.airQuality, weather.observedAtEpochSeconds)
     val aqi = air?.usAqi
     val label = when {
         aqi == null || aqi < 0 -> stringResource(Res.string.aqi_unavailable)
@@ -1109,12 +1111,16 @@ private fun AirQualityCard(air: AirQualityHour?, timezone: String, now: Long) {
         Text(label, color = MaterialTheme.colorScheme.secondary)
         if (air != null) {
             Text(
-                stringResource(Res.string.aqi_time, localDateTime(air.epochSeconds, timezone)),
+                stringResource(
+                    Res.string.aqi_time,
+                    localDateTime(air.epochSeconds, weather.location.timezone)
+                ),
                 style = MaterialTheme.typography.bodySmall
             )
             if (isAirQualityStale(
                     air,
-                    now
+                    now,
+                    weather.observedAtEpochSeconds
                 )
             ) {
                 Text(

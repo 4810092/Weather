@@ -1,5 +1,16 @@
 <resources>
-    <string name="hour_accessibility_full">%1$s. %3$s, %2$d°. Ощущается как %4$d°. %5$s. Ветер %6$d %7$s.</string>
-    <string name="hour_precipitation_probability">Вероятность осадков %1$d процентов</string>
+    <string name="hour_accessibility_full">%1$s. %3$s, %2$s. Ощущается как %4$s. %5$s. Ветер %6$d %7$s.</string>
+    <plurals name="hour_temperature_degrees">
+        <item quantity="one">%1$d градус</item>
+        <item quantity="few">%1$d градуса</item>
+        <item quantity="many">%1$d градусов</item>
+        <item quantity="other">%1$d градусов</item>
+    </plurals>
+    <plurals name="hour_precipitation_probability">
+        <item quantity="one">Вероятность осадков %1$d процент</item>
+        <item quantity="few">Вероятность осадков %1$d процента</item>
+        <item quantity="many">Вероятность осадков %1$d процентов</item>
+        <item quantity="other">Вероятность осадков %1$d процентов</item>
+    </plurals>
     <string name="hour_precipitation_unknown">Вероятность осадков неизвестна</string>
 </resources>

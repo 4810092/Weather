@@ -242,6 +242,7 @@ class WeatherSearchRegressionTest {
                 location,
                 hour,
                 listOf(hour),
+                observedAtEpochSeconds = 100L,
                 fetchedAtEpochSeconds = 100L,
                 isStale = false
             )

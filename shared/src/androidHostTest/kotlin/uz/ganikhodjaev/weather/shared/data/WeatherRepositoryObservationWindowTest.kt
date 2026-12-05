@@ -27,6 +27,7 @@ class WeatherRepositoryObservationWindowTest {
             val withinHour = withTimeout(OBSERVATION_TIMEOUT_MILLIS) {
                 fixture.repository.observe(fixture.location).filterNotNull().first()
             }
+            assertEquals(START + 37L * 60L, withinHour.observedAtEpochSeconds)
             assertEquals(START, withinHour.current.epochSeconds)
             assertTrue(withinHour.recentHistory.none { it.epochSeconds == START })
 
@@ -34,6 +35,7 @@ class WeatherRepositoryObservationWindowTest {
             val nextHour = withTimeout(OBSERVATION_TIMEOUT_MILLIS) {
                 fixture.repository.observe(fixture.location).filterNotNull().first()
             }
+            assertEquals(START + SECONDS_PER_HOUR, nextHour.observedAtEpochSeconds)
             assertEquals(START + SECONDS_PER_HOUR, nextHour.current.epochSeconds)
             assertEquals(START, nextHour.recentHistory.last().epochSeconds)
         } finally {

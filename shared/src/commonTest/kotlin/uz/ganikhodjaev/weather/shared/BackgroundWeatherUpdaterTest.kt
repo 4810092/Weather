@@ -926,6 +926,7 @@ class BackgroundWeatherUpdaterTest {
             location = LOCATION,
             current = HOUR,
             timeline = listOf(HOUR),
+            observedAtEpochSeconds = 100L,
             fetchedAtEpochSeconds = 100L,
             isStale = false
         )

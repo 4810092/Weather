@@ -1,6 +1,5 @@
 package uz.ganikhodjaev.weather.shared
 
-import kotlin.time.Clock
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -11,7 +10,6 @@ import platform.Foundation.NSUserDefaults
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
 import uz.ganikhodjaev.weather.shared.model.WeatherHour
-import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
 
 internal actual fun configureWidgetRefresh(
     platformContext: PlatformContext,
@@ -31,17 +29,11 @@ internal actual fun configureWidgetRefresh(
 
 internal actual fun publishWeatherSnapshot(
     platformContext: PlatformContext,
-    snapshot: WeatherSnapshot,
-    displayUnits: DisplayUnits
+    snapshot: SurfaceForecast
 ) {
     // A delayed observation must not reconfigure the selected widget city.
-    val now = Clock.System.now().epochSeconds
-    val airQuality = snapshot.airQuality.filter {
-        now - it.fetchedAtEpochSeconds in 0..(6 * 60 * 60L)
-    }.minByOrNull {
-        kotlin.math.abs(it.epochSeconds - snapshot.current.epochSeconds)
-    }
-    val today = snapshot.dailyForecast.firstOrNull()
+    val displayUnits = snapshot.displayUnits
+    val today = snapshot.today
     widgetExchange(
         buildJsonObject {
             put("op", "publish")
@@ -58,7 +50,7 @@ internal actual fun publishWeatherSnapshot(
                     } else {
                         put("has_precipitation_probability", false)
                     }
-                    put("aqi", airQuality?.usAqi ?: -1)
+                    put("aqi", snapshot.freshAqi ?: -1)
                     put("has_daily_range", today != null)
                     if (today != null) {
                         put("temperature_max", displayUnits.temperature(today.temperatureMaxC))

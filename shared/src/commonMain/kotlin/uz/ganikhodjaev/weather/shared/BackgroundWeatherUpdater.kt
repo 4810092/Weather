@@ -40,11 +40,7 @@ class BackgroundWeatherUpdater(platformContext: PlatformContext) {
             attemptStore = container.automaticRefreshAttemptStore
         ) { snapshot ->
             val units = repository.unitPreference().resolve(automaticUnitSystem())
-            publishWeatherSnapshot(
-                platformContext = context,
-                snapshot = snapshot,
-                displayUnits = units
-            )
+            publishWeatherSnapshot(context, snapshot.surfaceForecast(units))
         }
     }
 

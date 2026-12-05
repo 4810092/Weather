@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.WeatherCondition
@@ -72,6 +73,10 @@ import uz.ganikhodjaev.weather.shared.model.WeatherHour
 import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
 import uz.ganikhodjaev.weather.shared.model.weatherCondition
 import uz.ganikhodjaev.weather.shared.resources.*
+
+@Composable
+private fun spokenTemperature(temperature: Int): String =
+    pluralStringResource(Res.plurals.hour_temperature_degrees, abs(temperature), temperature)
 
 @Composable
 internal fun Timeline(
@@ -235,14 +240,18 @@ internal fun Timeline(
                         val probabilityDescription = if (precipitation == null) {
                             stringResource(Res.string.hour_precipitation_unknown)
                         } else {
-                            stringResource(Res.string.hour_precipitation_probability, precipitation)
+                            pluralStringResource(
+                                Res.plurals.hour_precipitation_probability,
+                                precipitation,
+                                precipitation
+                            )
                         }
                         val weatherDescription = stringResource(
                             Res.string.hour_accessibility_full,
                             "$date, $time",
-                            units.temperature(hour.temperatureC),
+                            spokenTemperature(units.temperature(hour.temperatureC)),
                             weatherCondition(hour.weatherCode).label(),
-                            units.temperature(hour.apparentTemperatureC),
+                            spokenTemperature(units.temperature(hour.apparentTemperatureC)),
                             probabilityDescription,
                             units.wind(hour.windKph),
                             units.windSymbol

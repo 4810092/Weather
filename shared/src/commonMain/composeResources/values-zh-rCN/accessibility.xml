@@ -1,5 +1,10 @@
 <resources>
-    <string name="hour_accessibility_full">%1$s。%2$d 度，%3$s。体感 %4$d 度。%5$s。风速 %6$d %7$s。</string>
-    <string name="hour_precipitation_probability">降水概率 %1$d%</string>
+    <string name="hour_accessibility_full">%1$s。%2$s，%3$s。体感 %4$s。%5$s。风速 %6$d %7$s。</string>
+    <plurals name="hour_temperature_degrees">
+        <item quantity="other">%1$d 度</item>
+    </plurals>
+    <plurals name="hour_precipitation_probability">
+        <item quantity="other">降水概率 %1$d%</item>
+    </plurals>
     <string name="hour_precipitation_unknown">暂无降水概率数据</string>
 </resources>

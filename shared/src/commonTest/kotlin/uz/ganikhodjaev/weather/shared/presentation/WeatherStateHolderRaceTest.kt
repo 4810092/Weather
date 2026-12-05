@@ -290,6 +290,7 @@ class WeatherStateHolderRaceTest {
                 location = location,
                 current = hour,
                 timeline = listOf(hour),
+                observedAtEpochSeconds = fetchedAt,
                 fetchedAtEpochSeconds = fetchedAt,
                 isStale = false
             )

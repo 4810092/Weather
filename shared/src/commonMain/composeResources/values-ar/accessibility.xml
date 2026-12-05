@@ -1,5 +1,10 @@
 <resources>
-    <string name="hour_accessibility_full">%1$s. %3$s، %2$d درجة. المحسوسة %4$d درجة. %5$s. الرياح %6$d %7$s.</string>
-    <string name="hour_precipitation_probability">احتمال هطول %1$d بالمئة</string>
+    <string name="hour_accessibility_full">%1$s. %3$s، %2$s. المحسوسة %4$s. %5$s. الرياح %6$d %7$s.</string>
+    <plurals name="hour_temperature_degrees">
+        <item quantity="other">%1$d درجة</item>
+    </plurals>
+    <plurals name="hour_precipitation_probability">
+        <item quantity="other">احتمال هطول %1$d بالمئة</item>
+    </plurals>
     <string name="hour_precipitation_unknown">احتمال هطول الأمطار أو الثلوج غير متاح</string>
 </resources>

@@ -6,18 +6,14 @@ import com.google.android.gms.wearable.Wearable
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
 import uz.ganikhodjaev.weather.shared.model.WeatherHour
-import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
 
 internal actual fun publishWeatherSnapshot(
     platformContext: PlatformContext,
-    snapshot: WeatherSnapshot,
-    displayUnits: DisplayUnits
+    snapshot: SurfaceForecast
 ) {
     val context = platformContext.applicationContext
-    val airQuality = snapshot.airQuality.minByOrNull {
-        kotlin.math.abs(it.epochSeconds - snapshot.current.epochSeconds)
-    }
-    val today = snapshot.dailyForecast.firstOrNull()
+    val displayUnits = snapshot.displayUnits
+    val today = snapshot.today
     val hasProbability = snapshot.current.hasField(WeatherHour.RAIN_PROBABILITY)
     val preferences = context.getSharedPreferences(PREFERENCES_NAME, 0)
     val editor = preferences.edit()
@@ -25,7 +21,7 @@ internal actual fun publishWeatherSnapshot(
         .putInt(KEY_TEMPERATURE, displayUnits.temperature(snapshot.current.temperatureC))
         .putString(KEY_TEMPERATURE_UNIT, displayUnits.temperatureSymbol)
         .putInt(KEY_WEATHER_CODE, snapshot.current.weatherCode)
-        .putInt(KEY_AQI, airQuality?.usAqi ?: -1)
+        .putInt(KEY_AQI, snapshot.cachedAqi ?: -1)
         .putBoolean(KEY_HAS_DAILY_RANGE, today != null)
         .putLong(KEY_UPDATED_AT, snapshot.fetchedAtEpochSeconds)
     if (hasProbability) {
@@ -56,7 +52,7 @@ internal actual fun publishWeatherSnapshot(
         } else {
             dataMap.putBoolean(KEY_HAS_PRECIPITATION_PROBABILITY, false)
         }
-        dataMap.putInt(KEY_AQI, airQuality?.usAqi ?: -1)
+        dataMap.putInt(KEY_AQI, snapshot.cachedAqi ?: -1)
         dataMap.putBoolean(KEY_HAS_DAILY_RANGE, today != null)
         if (today != null) {
             dataMap.putInt(KEY_TEMPERATURE_MAX, displayUnits.temperature(today.temperatureMaxC))

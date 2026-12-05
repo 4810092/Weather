@@ -206,6 +206,7 @@ internal class WeatherRepository(
                     recentHistory = allHours.filter { it.epochSeconds < current.epochSeconds },
                     dailyForecast = daily,
                     airQuality = airQuality,
+                    observedAtEpochSeconds = now,
                     fetchedAtEpochSeconds = fetchedAt,
                     isStale = now - fetchedAt > STALE_AFTER_SECONDS
                 )

@@ -126,6 +126,7 @@ class WeatherInsightEngineTest {
         location = Location("test", "Test", "Test", 0.0, 0.0, "UTC"),
         current = current,
         timeline = timeline,
+        observedAtEpochSeconds = current.epochSeconds,
         fetchedAtEpochSeconds = current.fetchedAtEpochSeconds,
         isStale = false
     )

@@ -23,6 +23,7 @@ class DaylightAndTimelineTest {
                 dawn, dusk, dawn
             )
         ),
+        observedAtEpochSeconds = dawn,
         fetchedAtEpochSeconds = dawn,
         isStale = false
     )

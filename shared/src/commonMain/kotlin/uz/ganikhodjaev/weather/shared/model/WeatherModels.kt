@@ -71,9 +71,13 @@ data class WeatherSnapshot(
     val recentHistory: List<WeatherHour> = emptyList(),
     val dailyForecast: List<DailyForecast> = emptyList(),
     val airQuality: List<AirQualityHour> = emptyList(),
+    val observedAtEpochSeconds: Long,
     val fetchedAtEpochSeconds: Long,
     val isStale: Boolean
 )
+
+internal fun latestAirQualityAt(hours: List<AirQualityHour>, now: Long): AirQualityHour? =
+    hours.filter { it.epochSeconds <= now }.maxByOrNull { it.epochSeconds }
 
 /** Hourly values apply from their timestamp, including across midnight and DST. */
 internal fun List<WeatherHour>.weatherHourAt(epochSeconds: Long): WeatherHour? =

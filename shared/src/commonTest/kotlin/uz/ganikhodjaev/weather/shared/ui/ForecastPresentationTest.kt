@@ -9,9 +9,13 @@ import kotlin.test.assertTrue
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import uz.ganikhodjaev.weather.shared.model.AirQualityHour
+import uz.ganikhodjaev.weather.shared.model.DisplayUnits
 import uz.ganikhodjaev.weather.shared.model.Location
+import uz.ganikhodjaev.weather.shared.model.UnitSystem
 import uz.ganikhodjaev.weather.shared.model.WeatherHour
 import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
+import uz.ganikhodjaev.weather.shared.model.latestAirQualityAt
+import uz.ganikhodjaev.weather.shared.surfaceForecast
 
 class ForecastPresentationTest {
     @Test
@@ -136,10 +140,38 @@ class ForecastPresentationTest {
     }
 
     @Test
+    fun surfacesPublishChangedValuesAndKeepTheCurrentObservationAcrossClockTicks() {
+        val start = 36_000L
+        val units = DisplayUnits(UnitSystem.Metric)
+        val next = air(start + 3_600, start).copy(usAqi = 20)
+        val weather = snapshot(hour(start), emptyList()).copy(
+            airQuality = listOf(next, air(start, start))
+        )
+        val first = weather.surfaceForecast(units, start)
+        assertEquals(50, first.cachedAqi)
+        assertEquals(
+            first,
+            weather.copy(observedAtEpochSeconds = start + 3_599).surfaceForecast(
+                units,
+                start + 3_599
+            )
+        )
+        assertNull(weather.copy(airQuality = listOf(next)).surfaceForecast(units, start).cachedAqi)
+        val advanced = weather.copy(observedAtEpochSeconds = next.epochSeconds)
+        assertEquals(20, advanced.surfaceForecast(units, next.epochSeconds).freshAqi)
+        val cached = advanced.surfaceForecast(units, start + 21_601)
+        assertEquals(20, cached.cachedAqi)
+        assertNull(cached.freshAqi)
+    }
+
+    @Test
     fun airQualityStalenessUsesFetchAgeCoverageAndFutureClockSkew() {
         val now = 100_000L
         val recent = air(now - 1_800, now - 100)
         assertFalse(isAirQualityStale(recent, now))
+        val next = air(now + 1, now - 100)
+        assertFalse(isAirQualityStale(next, now, now + 1))
+        assertTrue(isAirQualityStale(recent, recent.epochSeconds + 3_600, recent.epochSeconds))
         assertFalse(isAirQualityStale(recent.copy(fetchedAtEpochSeconds = now - 21_600), now))
         assertTrue(isAirQualityStale(recent.copy(fetchedAtEpochSeconds = now - 21_601), now))
         assertTrue(isAirQualityStale(recent.copy(epochSeconds = now - 3_601), now))
@@ -178,6 +210,7 @@ class ForecastPresentationTest {
         current = current,
         timeline = listOf(current),
         recentHistory = history,
+        observedAtEpochSeconds = current.epochSeconds,
         fetchedAtEpochSeconds = current.epochSeconds,
         isStale = false
     )

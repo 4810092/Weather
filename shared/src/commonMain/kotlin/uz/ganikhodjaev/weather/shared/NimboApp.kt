@@ -106,10 +106,11 @@ fun NimboApp(platformContext: PlatformContext) {
         }
     }
 
-    LaunchedEffect(state) {
-        (state as? WeatherUiState.Content)?.let { content ->
-            publishWeatherSnapshot(platformContext, content.weather, content.displayUnits)
-        }
+    val surfaceForecast = (state as? WeatherUiState.Content)?.let { content ->
+        content.weather.surfaceForecast(content.displayUnits)
+    }
+    LaunchedEffect(platformContext, surfaceForecast) {
+        surfaceForecast?.let { publishWeatherSnapshot(platformContext, it) }
     }
 
     val reviewEligibleForecastId = (state as? WeatherUiState.Content)

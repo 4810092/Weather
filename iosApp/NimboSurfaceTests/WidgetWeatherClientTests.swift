@@ -58,9 +58,24 @@ final class WidgetWeatherClientTests: XCTestCase {
             )
             let nextHour = offset == 3_600
             XCTAssertEqual(snapshot.temperature, nextHour ? 10 : 11, "offset \(offset)")
-            XCTAssertEqual(snapshot.airQuality, nextHour ? 48 : 47, "offset \(offset)")
+            let expectedAqi: Int? = offset < 0 ? nil : (nextHour ? 48 : 47)
+            XCTAssertEqual(snapshot.airQuality, expectedAqi, "offset \(offset)")
             XCTAssertEqual(snapshot.weatherCode, nextHour ? 3 : 2, "offset \(offset)")
             XCTAssertEqual(snapshot.rainChance, nextHour ? 25 : 0, "offset \(offset)")
+        }
+    }
+
+    func testAirQualityGapUsesOnlyReadingsInTheApplicationObservationWindow() throws {
+        let hour: Int64 = 1_780_002_000
+        let observation = Date(timeIntervalSince1970: TimeInterval(hour + 3_000))
+        let cases: [(Int64, Int?)] = [(hour - 600, 32), (hour - 601, nil)]
+        for (readingTime, expected) in cases {
+            let snapshot = try WidgetWeatherClient.snapshot(
+                forecast: forecastJSON(hourlyTimes: [hour]),
+                airQuality: airQualityJSON(times: [hour + 3_600, readingTime], values: [80, 32]),
+                config: configuration(), fetchedAt: observation, now: observation
+            )
+            XCTAssertEqual(snapshot.airQuality, expected)
         }
     }
 

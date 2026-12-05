@@ -1,5 +1,10 @@
 <resources>
-    <string name="hour_accessibility_full">%1$s। %2$d डिग्री, %3$s। महसूस %4$d डिग्री। %5$s। हवा %6$d %7$s।</string>
-    <string name="hour_precipitation_probability">वर्षा की %1$d प्रतिशत संभावना</string>
+    <string name="hour_accessibility_full">%1$s। %2$s, %3$s। महसूस %4$s। %5$s। हवा %6$d %7$s।</string>
+    <plurals name="hour_temperature_degrees">
+        <item quantity="other">%1$d डिग्री</item>
+    </plurals>
+    <plurals name="hour_precipitation_probability">
+        <item quantity="other">वर्षा की %1$d प्रतिशत संभावना</item>
+    </plurals>
     <string name="hour_precipitation_unknown">वर्षण की संभावना उपलब्ध नहीं है</string>
 </resources>
