@@ -43,7 +43,7 @@ At 20:32 both widgets updated automatically while Nimbo remained in the backgrou
 
 The autonomous widget selected the nearest hourly timestamp, counting 21:00 as current after 20:30. The app used the most recent hour already started. This mismatch also changed which hourly AQI the widget displayed. The fix and its failing-then-passing regression test are recorded for [build 17](release17-widget-hour-2026-12-05.md).
 
-The first post-install inspection found no Nimbo-named crash report. Cropped images and native-pixel measurements are in `build/release16-qa/iphone8-plus/`. The physical iPad check remains open.
+The last available crash inspection at 20:36:49 found zero Nimbo reports. The phone scheduled a main-app background refresh at 20:36:38, eligible from 21:36:38. The USB connection ended at 21:19:55. The phone stayed unavailable over USB and paired Wi-Fi through 21:50, leaving the callback and post-callback crash check unverified. The passive observation result is in `build/release16-qa/iphone8-plus/passive-bg-result.json`. Cropped images and native-pixel measurements are in `build/release16-qa/iphone8-plus/`. The physical iPad check remains open.
 
 The physical iPhone 14 Pro reported TestFlight 1.1.0 (16) and the same embedded product revision. The owner also installed Nimbo on Apple Watch Series 5. Xcode could launch Nimbo on the iPhone. Direct inspection of the physical watch from the Mac timed out.
 
