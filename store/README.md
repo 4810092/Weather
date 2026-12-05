@@ -1,6 +1,6 @@
 # Store release material
 
-Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
+Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts passed protected signing and independent byte verification. Distribution runtime QA is pending. [Signed build 14 evidence](../growth/quality/signed-candidate-run-47499128377.md)
 
 This directory contains version-controlled metadata, declarations, artwork,
 production-UI screenshots, and draft growth creatives for Nimbo. Store consoles

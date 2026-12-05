@@ -1,6 +1,6 @@
 # Nimbo Uzbekistan growth implementation
 
-Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
+Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts passed protected signing and independent byte verification. Distribution runtime QA is pending. [Signed build 14 evidence](../growth/quality/signed-candidate-run-47499128377.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
@@ -10,9 +10,9 @@ Current decision: **HOLD ACQUISITION**
 
 <!-- release-authority-current:start -->
 <!-- source_revision:474cf59159f04bb344bb584235ae0bbb8ae42001 -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=84e1d30e4a3edcd21af431f8ebf93c332037be9ef35ad4bab146a0fc9601aadb -->
 <!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=04b6a0be020c68bdb491633c163118edcaf5387d0f86c76c5dfd63439007111e -->
 <!-- release-authority-current:end -->

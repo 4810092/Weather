@@ -43,7 +43,6 @@
     "ios_crash_gate",
     "android_physical_smoke",
     "ios_physical_smoke",
-    "release_artifact_source_sync",
     "scale_status:hold",
     "public_release_unverified",
     "weekly_traffic_unknown",
@@ -65,7 +64,7 @@
         "Toshkent",
         "ob-havo"
       ],
-      "unchanged_fields_sha256": "ab79257f0836e9b53d2609b2b9f878e9289d04099f194a8477c03b1e74e476b5",
+      "unchanged_fields_sha256": "3b1b9e192275908344227eacc643f4f134d7c7abf775ae46a59e002ca173f1be",
       "scope_limit": "Apple en-GB is a global localization that can be visible in UZ; this is not a UZ-only metadata surface.",
       "claim_source_refs": [
         "store/metadata.json",
@@ -87,7 +86,7 @@
         "погода",
         "Ташкент"
       ],
-      "unchanged_fields_sha256": "04d026fcf4266c267c89b7f3f7de404028d6f6d643c40a18b3f9d0ffb2b9b48f",
+      "unchanged_fields_sha256": "a2a5382cc187f3dba7e678b9581e34d40589cc98f0552231596ffaba0656a91a",
       "scope_limit": "Apple ru-RU is a global localization that can be visible in UZ; this is not a UZ-only metadata surface.",
       "claim_source_refs": [
         "store/metadata.json",

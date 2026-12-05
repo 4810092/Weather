@@ -1,6 +1,6 @@
 # Release QA matrix
 
-Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
+Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts passed protected signing and independent byte verification. Distribution runtime QA is pending. [Signed build 14 evidence](../growth/quality/signed-candidate-run-47499128377.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
@@ -8,14 +8,14 @@ Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:474cf59159f04bb344bb584235ae0bbb8ae42001 -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=84e1d30e4a3edcd21af431f8ebf93c332037be9ef35ad4bab146a0fc9601aadb -->
 <!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=04b6a0be020c68bdb491633c163118edcaf5387d0f86c76c5dfd63439007111e -->
 <!-- release-authority-current:end -->
 
-The machine-validated block keeps the new source fail-closed. Historical build13 signing proof does not apply to these changes. Runtime/publication readiness remains **BLOCKED**.
+The verified AABs and IPA are ready for internal test distribution. Runtime acceptance and production publication remain **BLOCKED**.
 
 This document separates the exact `1.1.0` release candidate from historical
 store and device evidence. The current block below is checked against
@@ -34,9 +34,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (14)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000014)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (14)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (14)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000014)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (14)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -143,11 +143,11 @@ and its explicit external-build provenance boundary are recorded in
 
 | Surface | Required current checks | Current result |
 | --- | --- | --- |
-| Android phone | Source-synced upload-signed install/update, cold start, live and cached forecast, denied location/search, share, review policy, large text, TalkBack, background retry, and crash/ANR inspection on the required API range | **Blocked** — current-source vc11 is signed and independently byte-verified by final run `33859392482`, but its manifest physical evidence remains null; post-delivery UZ Vitals and production/public proof are also missing |
-| Android tablet and widget | Phone/tablet layouts, widget population/open path, refresh, offline cache, rotation, large text, and TalkBack on the source-synced signed candidate | **Blocked** — current-source vc11 is independently byte-verified, but retained vc11 runtime evidence belongs to the historical atomic source set and cannot fill the current physical-evidence field |
-| Wear OS | Play-compatible signed install, cold start, black launch surface, forecast render, phone handoff, and paired-device behavior | **Blocked** — current-source vc1000011 is independently byte-verified, but current-source runtime evidence, paired behavior, and post-delivery UZ Vitals remain missing |
-| Apple app and widget | Distribution-signed build 10 on iPhone and iPad, cold/live/cache/search/share/background/widget paths, Dynamic Type, RTL, VoiceOver, and bounded crash inspection | **Blocked** — corrected build 10 is processed and installed through TestFlight on the connected iPhone and iPad; bounded smoke is clean and the iPad widget render is visually confirmed. Remaining matrix paths include cache/search/share, Dynamic Type, RTL, and VoiceOver; critically, the natural OS-scheduled refresh and its fresh crash-log window are unproved. Historical build 9 crashes on that completion and cannot transfer |
-| Apple Watch | Build-10 signed companion install, launch, current forecast, localization, and paired handoff | **Blocked** — the build-10 signed companion is independently byte-verified but not installed or exercised; historical build-9 evidence cannot transfer |
+| Android phone | Source-synced upload-signed install/update, cold start, live and cached forecast, denied location/search, share, review policy, large text, TalkBack, background retry, and crash/ANR inspection on the required API range | **Blocked**. The locally signed Samsung QA build retained its city on upgrade. An API 36 emulator ran a QA-signed APK derived from the verified AAB, loaded Tashkent and displayed the correct snow forecast in the Android Sharesheet. The Play-delivered upgrade and remaining device checks are pending. |
+| Android tablet and widget | Phone/tablet layouts, widget population/open path, refresh, offline cache, rotation, large text, and TalkBack on the source-synced signed candidate | **Blocked**. The API 36 tablet displayed a two-column forecast. Its launcher widget showed Tashkent, temperature and AQI and opened the app. The build 14 widget incorrectly labeled the 94% snow precipitation probability “Rain”. The scheduled widget refresh and distribution accessibility checks are pending. |
+| Wear OS | Play-compatible signed install, cold start, black launch surface, forecast render, phone handoff, and paired-device behavior | **Blocked**. A QA-signed APK derived from AAB 1000014 launched on an API 36 Wear emulator and showed the unpaired-phone prompt. Store delivery and paired forecast transfer are pending. |
+| Apple app and widget | Distribution-signed build 14 on iPhone and iPad, cold/live/cache/search/share/background/widget paths, Dynamic Type, RTL, VoiceOver, and bounded crash inspection | **Blocked**. Build 14 Release simulators displayed the correct weather and units in the iPhone share sheet and the iPad popover. The simulator home-screen widget displayed Tashkent, 32°F and snow after installation from the iPad gallery. TestFlight device coverage, natural background refresh and a fresh crash window are pending. |
+| Apple Watch | Build-14 signed companion install, launch, current forecast, localization, and paired handoff | **Blocked**. Build 14 passed signature, provisioning, archive and dSYM verification. Launch and forecast handoff on a paired watch are pending. |
 
 ## Historical evidence — non-transferable
 

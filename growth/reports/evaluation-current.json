@@ -162,9 +162,9 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "blocked",
-        "status": "fail",
-        "reason": "Phone 14, Wear 1000014, and Apple build 14 at 474cf59159f04bb344bb584235ae0bbb8ae42001 await protected signing and independent byte verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 13 signing and delivery records are historical. See growth/quality/release14-source-2026-12-05.md."
+        "actual": "pass",
+        "status": "pass",
+        "reason": "Protected signing run 47499128377 and independent local verification confirmed phone 14, Wear 1000014 and Apple build 14 all embed 474cf59159f04bb344bb584235ae0bbb8ae42001. The atomic 3/3 artifact set is verified-current. Recomputed file hashes, certificates, Android mapping, and Apple archive and dSYMs match the signer receipt. See growth/quality/signed-candidate-run-47499128377.md."
       },
       {
         "id": "android_physical_smoke",
