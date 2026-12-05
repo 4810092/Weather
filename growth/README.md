@@ -1,14 +1,14 @@
 # Nimbo growth operations
 
-Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and distribution checks are pending. Build 16 is the latest internally delivered set. [Build 17 regression evidence](quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](quality/release16-internal-delivery-2026-12-05.md)
+Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and independent byte verification passed for all three artifacts. Build 17 store delivery and distribution-device checks are pending. [Signing evidence](quality/signed-candidate-run-47553158137.md) Build 16 is the latest internally delivered set. [Build 17 regression evidence](quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](quality/release16-internal-delivery-2026-12-05.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=b69a175fb44006b463cc5dc0a3a2e4f570131bb93575174439b0a7e423249280 -->
 <!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=d01bc888a0b286406dcb9c8c18c191c26c419c582356fefa180ff5fe5d808f8d -->
 <!-- release-authority-current:end -->

@@ -1,6 +1,6 @@
 # Release QA matrix
 
-Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and distribution checks are pending. Build 16 is the latest internally delivered set. [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
+Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and independent byte verification passed for all three artifacts. Build 17 store delivery and distribution-device checks are pending. [Signing evidence](../growth/quality/signed-candidate-run-47553158137.md) Build 16 is the latest internally delivered set. [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
@@ -8,9 +8,9 @@ Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=b69a175fb44006b463cc5dc0a3a2e4f570131bb93575174439b0a7e423249280 -->
 <!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=d01bc888a0b286406dcb9c8c18c191c26c419c582356fefa180ff5fe5d808f8d -->
 <!-- release-authority-current:end -->
@@ -34,9 +34,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (17)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000017)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (17)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (17)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000017)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (17)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -147,10 +147,10 @@ The historical build 15 matrix below records the previous device observations. T
 
 | Surface | Build 17 acceptance | Status |
 | --- | --- | --- |
-| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Pending signed candidate and distribution-device checks. |
-| Wear OS | Distribution install and paired forecast transfer | Pending signed candidate and paired hardware. |
-| iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | Regression covered locally. TestFlight and physical checks pending. |
-| Apple Watch | Companion install and paired forecast transfer | Pending signed candidate and paired hardware. |
+| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Signed and independently verified. Play Internal delivery and physical checks are pending. |
+| Wear OS | Distribution install and paired forecast transfer | Signed and independently verified. Play Internal delivery and physical paired-watch checks are pending. |
+| iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | Nine fields matched after an in-place simulator upgrade using the same forecast. Internal TestFlight and physical checks are pending. |
+| Apple Watch | Companion install and paired forecast transfer | A paired simulator received and displayed the changed city. TestFlight delivery and physical handoff are pending. |
 
 ## Historical evidence — non-transferable
 

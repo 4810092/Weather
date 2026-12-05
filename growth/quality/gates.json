@@ -23,10 +23,10 @@
       "reason": "Build 16 fixed the physical widget insets on iPhone 8 Plus, but its autonomous widget selected the next hourly forecast after the half-hour. Build 17 corrects this locally and needs distribution-device parity, iPad and paired-watch acceptance. See growth/quality/release17-widget-hour-2026-12-05.md."
     },
     "release_artifact_source_sync": {
-      "status": "blocked",
+      "status": "pass",
       "blocks_publication": true,
       "source_revision": "9122cee872c25befacbb1d48262e492f27db5077",
-      "reason": "Product revision 9122cee872c25befacbb1d48262e492f27db5077 defines phone 17, Wear 1000017 and Apple 17. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification of the complete set are pending. Build 16 files and device checks remain historical. See growth/quality/release17-widget-hour-2026-12-05.md."
+      "reason": "Protected signing run 47553158137 and independent local byte verification confirmed phone 17, Wear 1000017 and Apple build 17 from 9122cee872c25befacbb1d48262e492f27db5077. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47553158137.md."
     },
     "domain_activation": {
       "status": "pass",
@@ -40,5 +40,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Public acquisition remains on hold while build 17 awaits signing and distribution-device verification."
+  "scale_status_reason": "Build 17 passed signing and independent verification. Public acquisition remains on hold pending distribution-device checks."
 }
