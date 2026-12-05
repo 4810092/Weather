@@ -9,8 +9,8 @@ The earlier signing, validation and delivery narrative below is historical; it d
 <!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=5b1ca7241128a903b438cf2485e1d05e5802c2ef1dd2f0b2eb647e17c26622f0 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=cc665b2030f3dcb091f855efc5922e2473b83e6e8ee6e5ea88a9da73132b3be1 -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=e0578ae2a16732279fac5e00035ec9d67725a8cfa6763452761e0e86b94a8805 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=a1babe8ad8d5d820725bb6f69c185d23926077a8244a12ac8f7f3746e028ae5c -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the
