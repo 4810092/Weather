@@ -5,7 +5,7 @@
     "ios_crash_gate": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 15 completed a natural widget background download and foreground handoff on an iPhone simulator. The failed client identity from the earlier iPad simulator setup is documented. A fresh distribution-device background and crash window is still required. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
+      "reason": "Build 15 completed natural widget background downloads on iPhone and iPad simulators. The iPhone handoff passed. The iPad retried after a simulator identity error and discarded the pending data when the foreground configuration changed. A fresh distribution-device background and crash window is still required. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
     },
     "open_meteo_promotion_clearance": {
       "status": "pass",
@@ -20,7 +20,7 @@
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone home widget naturally refreshed and its host consumed the pending result. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Physical TestFlight device acceptance is pending. See growth/quality/release15-internal-delivery-2026-12-05.md."
+      "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone and iPad widgets naturally refreshed. The iPhone host consumed the new snapshot. The iPad host switched temperature units on launch and discarded the previous configuration’s pending data. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Physical TestFlight device acceptance is pending. See growth/quality/release15-internal-delivery-2026-12-05.md."
     },
     "release_artifact_source_sync": {
       "status": "pass",

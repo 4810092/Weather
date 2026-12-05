@@ -10,7 +10,7 @@ The earlier signing, validation and delivery narrative below is historical; it d
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=5b1ca7241128a903b438cf2485e1d05e5802c2ef1dd2f0b2eb647e17c26622f0 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=e4dd83354bb396e05ce149054445c85ddd79e0520ec85c05a56539bdeaae1eec -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=cc665b2030f3dcb091f855efc5922e2473b83e6e8ee6e5ea88a9da73132b3be1 -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the
