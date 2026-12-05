@@ -1,10 +1,10 @@
 # Build 14 source for Nimbo 1.1.0
 
-The December 5 candidate uses product commit `6b9469218242ffe9cd0abfcb57275ee6d7e893d7` for Android phone/tablet `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and iOS/iPadOS with its widget and watch app `1.1.0 (14)`.
+The December 5 candidate uses product commit `474cf59159f04bb344bb584235ae0bbb8ae42001` for Android phone/tablet `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and iOS/iPadOS with its widget and watch app `1.1.0 (14)`.
 
 The forecast now selects the most recent available AQI reading at or before the displayed time. When hourly data has a gap, the timeline opens on the latest available past hour, or the earliest available future hour if all hours are ahead. The forecast also localizes precipitation labels, measurement units, and measurement values.
 
-On iPad the Share action presents an anchored popover. On iPhone it opens the system share sheet.
+Shared forecasts include the temperature unit and describe the chance of precipitation for conditions such as rain or snow. On iPad the Share action presents an anchored popover. On iPhone it opens the system share sheet.
 
 All three artifact entries await protected signing and independent byte verification. Runtime QA must identify the signed candidate. The Apple publication gates also require naturally scheduled widget/background completion and inspection of a fresh crash window.
 
