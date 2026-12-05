@@ -124,8 +124,9 @@
     },
     {
       "id": "candidate_artifact_boundary",
-      "claim": "Source 7682ea5c8e1baf70b7ade74260ec041415f1151d defines phone 1.1.0 (16), Wear OS 1.1.0 (1000016), and Apple 1.1.0 (16). Protected distribution signing and independent verification passed for all three artifacts. Separate evidence covers emulator/simulator runtime QA, Google Play Internal delivery, App Store review, post-delivery Vitals, crash close-out, production release, public availability, and rank impact.",
+      "claim": "Source 7682ea5c8e1baf70b7ade74260ec041415f1151d defines phone 1.1.0 (16), Wear OS 1.1.0 (1000016), and Apple 1.1.0 (16). Protected distribution signing and independent verification passed for all three artifacts. Build 16 is available in Google Play Internal and internal TestFlight. The Galaxy S22 Ultra updated through Play. Separate evidence covers emulator/simulator runtime QA, Google Play Internal delivery, App Store review, post-delivery Vitals, crash close-out, production release, public availability, and rank impact.",
       "evidence": [
+        "growth/quality/release16-internal-delivery-2026-12-05.md",
         "growth/quality/signed-candidate-run-47535534862.md",
         "growth/quality/release16-signed-source-sync-2026-12-05.md",
         "growth/quality/release16-widget-source-2026-12-05.md",

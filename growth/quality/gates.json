@@ -15,12 +15,12 @@
     "android_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 16 home widgets were exercised locally. The physical Samsung offline, TalkBack and Play upgrade checks belong to build 15. Current Play-delivered phone, tablet and paired Wear evidence is pending. See growth/quality/release16-widget-source-2026-12-05.md."
+      "reason": "The Galaxy S22 Ultra received Play build 16, preserving Tashkent and the app identity. The live One UI widget, share preview, cold launch, offline cache and online recovery passed. Physical tablet use, paired Wear transfer and post-delivery Vitals remain open. See growth/quality/release16-internal-delivery-2026-12-05.md."
     },
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 16 small and medium WidgetKit layouts rendered on iOS and iPadOS simulators. Build 15 on the physical iPhone 8 Plus exposed legacy corner clipping. The new distribution build still needs physical device verification. See growth/quality/release16-widget-source-2026-12-05.md."
+      "reason": "TestFlight made build 16 available to its internal tester. The iPhone 8 Plus was on build 15 at the initial readback. Physical build 16 widget insets and iPhone/iPad distribution checks remain open. See growth/quality/release16-internal-delivery-2026-12-05.md."
     },
     "release_artifact_source_sync": {
       "status": "pass",
@@ -40,5 +40,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Public acquisition remains on hold. Candidate 16 passed protected signing and independent byte verification. Internal delivery and current physical checks are pending. Build 15 remains available to internal testers."
+  "scale_status_reason": "Public acquisition remains on hold. Build 16 is available through both Google Play Internal tracks and internal TestFlight. Distribution-device acceptance is incomplete."
 }

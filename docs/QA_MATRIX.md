@@ -1,6 +1,6 @@
 # Release QA matrix
 
-Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent byte verification passed for all three artifacts. Build 16 store delivery and distribution-device checks are pending. [Signing evidence](../growth/quality/signed-candidate-run-47535534862.md) [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
+Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent byte verification passed for all three artifacts. Both Google Play Internal tracks and internal TestFlight received build 16. The Galaxy S22 Ultra updated through Play. Distribution-device checks continue. [Internal delivery](../growth/quality/release16-internal-delivery-2026-12-05.md) [Signing evidence](../growth/quality/signed-candidate-run-47535534862.md) [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
@@ -8,11 +8,11 @@ Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=d5be6f9fd910c53a4e971bddbb0ba2457d89c6ffd830aa073725b2416bf43d6f -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=b58ece9acec38c8c0d7c11e782b71ab8238afe860700156ebbde7bb1c4d29b2a -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=3d39722402d4f03c6aa793a5c5e207640254326613af3cc6c924b75a49242832 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=8bec6c2374e45b15386ebde97a7255e72453af45cf4c63477fd99021c8eb2aed -->
 <!-- release-authority-current:end -->
 
 Build 15 corrects precipitation labels and preserves missing probabilities. Signing and independent verification passed. Distribution acceptance remains **BLOCKED**.
@@ -65,7 +65,7 @@ and its explicit external-build provenance boundary are recorded in
 
 ### Current evidence boundary
 
-Build 15 device observations are listed in the current matrix below. The [source record](../growth/quality/release15-source-2026-12-05.md) identifies the revision used for local tests. The two Google Play Internal tracks are active. [Internal delivery and runtime results](../growth/quality/release15-internal-delivery-2026-12-05.md)
+The historical build 15 matrix below records the previous device observations. The [source record](../growth/quality/release15-source-2026-12-05.md) identifies the revision used for local tests. Both Google Play Internal tracks received build 15. [Internal delivery and runtime results](../growth/quality/release15-internal-delivery-2026-12-05.md)
 
 ### Earlier evidence retained for investigation
 
@@ -147,11 +147,11 @@ Build 15 device observations are listed in the current matrix below. The [source
 
 | Surface | Required current checks | Build 16 status |
 | --- | --- | --- |
-| Android phone | Play upgrade, current and cached forecast, widget, accessibility, background and crash inspection | **Blocked** pending distribution build 16. |
+| Android phone | Play upgrade, current and cached forecast, widget, accessibility, background and crash inspection | **Partial.** Play upgrade, live widget, share, cold launch, offline cache and online recovery passed on a Galaxy S22 Ultra. |
 | Android tablet and widget | Responsive layouts, resize, refresh, recovery and accessibility | **Blocked** pending distribution-device checks. |
-| Wear OS | Distribution install, launch and real paired data transfer | **Blocked** pending build 1000016 and paired hardware. |
-| Apple app and widget | TestFlight small and medium widgets, physical legacy insets, share, background, crash and accessibility | **Blocked**. New layouts and stale states passed bounded simulator checks. Physical build 16 remains pending. |
-| Apple Watch | Distribution companion install, forecast and paired handoff | **Blocked** pending the new signed Apple companion. |
+| Wear OS | Distribution install, launch and real paired data transfer | **Partial.** Version 1000016 is available to Play internal testers. A physical watch and paired transfer remain open. |
+| Apple app and widget | TestFlight small and medium widgets, physical legacy insets, share, background, crash and accessibility | **Partial.** The internal tester received TestFlight build 16. Small and medium widgets passed simulator checks. Physical build 16 installation and readback remain open. |
+| Apple Watch | Distribution companion install, forecast and paired handoff | **Partial.** TestFlight offers the signed build 16 companion. A physical paired install and handoff remain open. |
 
 ## Historical evidence — non-transferable
 
