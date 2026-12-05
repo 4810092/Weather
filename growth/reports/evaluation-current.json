@@ -164,7 +164,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Product source f576036125913613f5ea53198cbdddcc5189cf6a defines Android phone 18, Wear 1000018 and Apple build 18. Protected signing and independent verification of all three artifacts are pending. See growth/quality/release18-forecast-hour-2026-12-06.md."
+        "reason": "Product source f576036125913613f5ea53198cbdddcc5189cf6a defines Android phone 18, Wear 1000018 and Apple build 18. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent verification of all three artifacts are pending. See growth/quality/release18-forecast-hour-2026-12-06.md."
       },
       {
         "id": "android_physical_smoke",
