@@ -16,7 +16,7 @@ The existing Play installation updated from 15 to 16 and retained its UID, origi
 
 The 3×2 widget from the Play installation showed 0°C, cloudy skies, 14% precipitation, AQI 71 and the update time. All visible fields stayed at least 62 pixels from the card edge. A tap opened Tashkent. Removing the test widget restored the original launcher widgets and all nine icon positions.
 
-A cold launch took 147 ms. The Russian share preview included Tashkent, 0°C, cloudy skies and 14% precipitation. With no active network, a cold launch retained the city and hourly forecast. Refresh displayed the saved-weather notice. Reconnecting and refreshing updated the forecast, and the phone’s original network settings and foreground task were restored. Device evidence and the widget-only image are in `build/release16-qa/samsung-play/`.
+A cold launch took 147 ms. The Russian share preview included Tashkent, 0°C, cloudy skies and 14% precipitation. With no active network, a cold launch retained the city and hourly forecast. Refresh displayed the saved-weather notice. Reconnecting and refreshing updated the forecast, and the phone’s original network settings and foreground task were restored. At 200% system font size the city, temperature and hourly forecast remained visible. With Samsung TalkBack enabled, keyboard focus advanced from the 19:00 forecast to 20:00. Samsung TTS reported 13 successful speech events during keyboard navigation. The original font scale and accessibility settings were restored. Device evidence and the widget-only image are in `build/release16-qa/samsung-play/`.
 
 ## Apple devices
 
