@@ -23,10 +23,10 @@
       "reason": "Build 16 small and medium WidgetKit layouts rendered on iOS and iPadOS simulators. Build 15 on the physical iPhone 8 Plus exposed legacy corner clipping. The new distribution build still needs physical device verification. See growth/quality/release16-widget-source-2026-12-05.md."
     },
     "release_artifact_source_sync": {
-      "status": "blocked",
+      "status": "pass",
       "blocks_publication": true,
       "source_revision": "7682ea5c8e1baf70b7ade74260ec041415f1151d",
-      "reason": "Product revision 7682ea5c8e1baf70b7ade74260ec041415f1151d defines phone 16, Wear 1000016 and Apple 16. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification are pending. Build 15 signed files remain historical. See growth/quality/release16-widget-source-2026-12-05.md."
+      "reason": "Protected signing run 47535534862 and independent local byte verification confirmed phone 16, Wear 1000016 and Apple build 16 from 7682ea5c8e1baf70b7ade74260ec041415f1151d. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. The upload manifest records all three verified files as one atomic 3/3 artifact set. See growth/quality/signed-candidate-run-47535534862.md."
     },
     "domain_activation": {
       "status": "pass",
@@ -40,5 +40,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Public acquisition remains on hold. Candidate 16 requires protected signing, internal delivery and current physical checks. Build 15 remains available to internal testers."
+  "scale_status_reason": "Public acquisition remains on hold. Candidate 16 passed protected signing and independent byte verification. Internal delivery and current physical checks are pending. Build 15 remains available to internal testers."
 }

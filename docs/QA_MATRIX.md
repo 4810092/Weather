@@ -1,6 +1,6 @@
 # Release QA matrix
 
-Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent verification are pending. [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
+Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent byte verification passed for all three artifacts. Build 16 store delivery and distribution-device checks are pending. [Signing evidence](../growth/quality/signed-candidate-run-47535534862.md) [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
@@ -8,9 +8,9 @@ Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=d5be6f9fd910c53a4e971bddbb0ba2457d89c6ffd830aa073725b2416bf43d6f -->
 <!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=b58ece9acec38c8c0d7c11e782b71ab8238afe860700156ebbde7bb1c4d29b2a -->
 <!-- release-authority-current:end -->
@@ -34,9 +34,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (16)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000016)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (16)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (16)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000016)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (16)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is

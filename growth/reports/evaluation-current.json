@@ -162,9 +162,9 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "blocked",
-        "status": "fail",
-        "reason": "Product revision 7682ea5c8e1baf70b7ade74260ec041415f1151d defines phone 16, Wear 1000016 and Apple 16. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification are pending. Build 15 signed files remain historical. See growth/quality/release16-widget-source-2026-12-05.md."
+        "actual": "pass",
+        "status": "pass",
+        "reason": "Protected signing run 47535534862 and independent local byte verification confirmed phone 16, Wear 1000016 and Apple build 16 from 7682ea5c8e1baf70b7ade74260ec041415f1151d. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. The upload manifest records all three verified files as one atomic 3/3 artifact set. See growth/quality/signed-candidate-run-47535534862.md."
       },
       {
         "id": "android_physical_smoke",
