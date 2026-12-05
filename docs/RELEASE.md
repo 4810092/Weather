@@ -1,6 +1,6 @@
 # Release process
 
-Candidate 14 uses source `474cf59159f04bb344bb584235ae0bbb8ae42001` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts passed protected signing and independent byte verification. Distribution runtime QA is pending. [Signed build 14 evidence](../growth/quality/signed-candidate-run-47499128377.md)
+Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts await protected signing and independent verification. [Build 15 source record](../growth/quality/release15-source-2026-12-05.md)
 
 ## Historical build 12 checkpoint
 
@@ -45,12 +45,12 @@ availability. Natural iPhone widget completion and a fresh crash window remain
 required before public release.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:474cf59159f04bb344bb584235ae0bbb8ae42001 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=84e1d30e4a3edcd21af431f8ebf93c332037be9ef35ad4bab146a0fc9601aadb -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=04b6a0be020c68bdb491633c163118edcaf5387d0f86c76c5dfd63439007111e -->
+<!-- source_revision:64b621eaa6c37d6eeebd123b833b3e50abf44381 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=d5f43aa1b17b9ca68717c547f43489655ee919ba3a6b46314a959bddfa1b1688 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bb2a39f3d2c758343bf9af6997c9cdfc4288b9fd28e438887bf9a5c60cf9a32c -->
 <!-- release-authority-current:end -->
 
 ## Nimbo 1.1.0 build-10 background-refresh correction — 2026-09-04

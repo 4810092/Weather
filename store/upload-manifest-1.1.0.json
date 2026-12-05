@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "release": "1.1.0",
-  "source_revision": "474cf59159f04bb344bb584235ae0bbb8ae42001",
+  "source_revision": "64b621eaa6c37d6eeebd123b833b3e50abf44381",
   "prepared_on": "2026-12-05",
   "status": "draft-blocked",
   "metadata": "store/metadata.json",
@@ -21,34 +21,55 @@
   },
   "artifacts": {
     "android_phone": {
-      "filename": "nimbo-phone-1.1.0-vc14.aab",
-      "version_code": 14,
-      "source_sync": "verified-current",
-      "sha256": "038409f61e06cfbbf854a1408bd4e39f071876b8e4034aca91878ac57e36482c",
-      "signing_evidence": "growth/quality/signed-candidate-run-47499128377.md",
+      "filename": "nimbo-phone-1.1.0-vc15.aab",
+      "version_code": 15,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release14-signed-source-sync-2026-12-05.md",
-      "historical_candidate": null
+      "source_sync_evidence": "growth/quality/release15-source-2026-12-05.md",
+      "historical_candidate": {
+        "filename": "nimbo-phone-1.1.0-vc14.aab",
+        "version_code": 14,
+        "sha256": "038409f61e06cfbbf854a1408bd4e39f071876b8e4034aca91878ac57e36482c",
+        "signing_evidence": "growth/quality/signed-candidate-run-47499128377.md",
+        "physical_qa_evidence": null,
+        "status": "historical-superseded"
+      }
     },
     "wear_os": {
-      "filename": "nimbo-wear-1.1.0-vc1000014.aab",
-      "version_code": 1000014,
-      "source_sync": "verified-current",
-      "sha256": "e456a75ef405203a4f4b55b64376de07d2e47f8055ef067261eef12cdf74029e",
-      "signing_evidence": "growth/quality/signed-candidate-run-47499128377.md",
+      "filename": "nimbo-wear-1.1.0-vc1000015.aab",
+      "version_code": 1000015,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release14-signed-source-sync-2026-12-05.md",
-      "historical_candidate": null
+      "source_sync_evidence": "growth/quality/release15-source-2026-12-05.md",
+      "historical_candidate": {
+        "filename": "nimbo-wear-1.1.0-vc1000014.aab",
+        "version_code": 1000014,
+        "sha256": "e456a75ef405203a4f4b55b64376de07d2e47f8055ef067261eef12cdf74029e",
+        "signing_evidence": "growth/quality/signed-candidate-run-47499128377.md",
+        "physical_qa_evidence": null,
+        "status": "historical-superseded"
+      }
     },
     "apple": {
       "filename": "Nimbo.ipa",
-      "build": 14,
-      "source_sync": "verified-current",
-      "sha256": "420c71874b76cc8e25d3c200fed6dc83fc256f35d6ae00d06ac7955e6274cf38",
-      "signing_evidence": "growth/quality/signed-candidate-run-47499128377.md",
+      "build": 15,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release14-signed-source-sync-2026-12-05.md",
-      "historical_candidate": null
+      "source_sync_evidence": "growth/quality/release15-source-2026-12-05.md",
+      "historical_candidate": {
+        "filename": "Nimbo.ipa",
+        "build": 14,
+        "sha256": "420c71874b76cc8e25d3c200fed6dc83fc256f35d6ae00d06ac7955e6274cf38",
+        "signing_evidence": "growth/quality/signed-candidate-run-47499128377.md",
+        "physical_qa_evidence": null,
+        "status": "historical-superseded"
+      }
     }
   },
   "listing_payloads": [

@@ -5,7 +5,7 @@
     "ios_crash_gate": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Apple build 14 requires natural widget/background completion and fresh crash-log inspection. Historical build 9 failed during scheduled background refresh."
+      "reason": "Apple build 15 requires natural widget/background completion and fresh crash-log inspection. Historical build 9 failed during scheduled background refresh."
     },
     "open_meteo_promotion_clearance": {
       "status": "pass",
@@ -15,18 +15,18 @@
     "android_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Phone 14 and Wear 1000014 from 474cf59159f04bb344bb584235ae0bbb8ae42001 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
+      "reason": "Phone 15 and Wear 1000015 from 64b621eaa6c37d6eeebd123b833b3e50abf44381 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
     },
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Apple 1.1.0 (14) from 474cf59159f04bb344bb584235ae0bbb8ae42001 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
+      "reason": "Apple 1.1.0 (15) from 64b621eaa6c37d6eeebd123b833b3e50abf44381 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
     },
     "release_artifact_source_sync": {
-      "status": "pass",
+      "status": "blocked",
       "blocks_publication": true,
-      "source_revision": "474cf59159f04bb344bb584235ae0bbb8ae42001",
-      "reason": "Protected signing run 47499128377 and independent local verification confirmed phone 14, Wear 1000014 and Apple build 14 all embed 474cf59159f04bb344bb584235ae0bbb8ae42001. The atomic 3/3 artifact set is verified-current. Recomputed file hashes, certificates, Android mapping, and Apple archive and dSYMs match the signer receipt. See growth/quality/signed-candidate-run-47499128377.md."
+      "source_revision": "64b621eaa6c37d6eeebd123b833b3e50abf44381",
+      "reason": "Phone 15, Wear 1000015 and Apple build 15 at 64b621eaa6c37d6eeebd123b833b3e50abf44381 await protected signing and independent verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 14 remains independently verified as a separate signed candidate. See growth/quality/release15-source-2026-12-05.md."
     },
     "domain_activation": {
       "status": "pass",
