@@ -85,15 +85,17 @@ private struct NimboWidgetView: View {
     }
 
     private var emptyHomeWidget: some View {
-        VStack {
-            Spacer(minLength: 0)
+        VStack(spacing: 8) {
+            Image(systemName: "cloud.sun")
+                .font(.title2)
+                .foregroundStyle(weatherTint)
+                .accessibilityHidden(true)
             Text(String(localized: "Open Nimbo"))
-                .font(.headline)
+                .font(.subheadline.weight(.semibold))
                 .multilineTextAlignment(.center)
-            Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .nimboWidgetBackground(widgetBackgroundColor)
+        .frame(maxWidth: .infinity, alignment: .center)
+        .nimboWidgetBackground(widgetBackgroundColor, compact: family == .systemSmall)
         .accessibilityElement(children: .combine)
     }
 
@@ -162,46 +164,112 @@ private struct NimboWidgetView: View {
         isStale: Bool
     ) -> some View {
         let compact = family == .systemSmall
-        return VStack(alignment: .leading, spacing: compact ? 2 : 4) {
+        return VStack(alignment: .leading, spacing: 0) {
             Text(snapshot.location)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
                 .lineLimit(1)
-            Spacer(minLength: 2)
-            HStack(alignment: .firstTextBaseline) {
-                Text(temperature(snapshot))
-                    .font(.system(size: compact ? 34 : 40, weight: .light, design: .rounded))
-                    .monospacedDigit()
-                Spacer()
-                Text(symbol(snapshot.weatherCode)).font(.title)
-            }
-            if snapshot.hasDailyRange {
-                Text(rangeText(snapshot))
-                    .font(.caption.weight(.semibold))
-                    .monospacedDigit()
-                    .accessibilityLabel(dailyRangeAccessibilityLabel(snapshot))
-            }
-            if !compact && (snapshot.rainChance != nil || snapshot.airQuality != nil) {
-                HStack(spacing: 6) {
-                    if let precipitation = snapshot.precipitationLabel {
-                        Text(precipitation)
+                .truncationMode(.tail)
+            Spacer(minLength: 3)
+            HStack(alignment: .center, spacing: compact ? 0 : 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(temperature(snapshot))
+                            .font(.system(size: compact ? 36 : 42, weight: .regular, design: .rounded))
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.65)
+                        Image(systemName: homeWeatherSymbol(snapshot.weatherCode))
+                            .font(.system(size: compact ? 21 : 27, weight: .medium))
+                            .symbolRenderingMode(.hierarchical)
+                            .foregroundStyle(weatherTint)
                     }
-                    if let airQuality = snapshot.airQuality {
-                        Text("AQI \(airQuality)")
+                    if snapshot.hasDailyRange {
+                        Text(rangeText(snapshot))
+                            .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .foregroundStyle(detailColor)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .accessibilityLabel(dailyRangeAccessibilityLabel(snapshot))
                     }
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                if !compact && (snapshot.rainChance != nil || snapshot.airQuality != nil) {
+                    Spacer(minLength: 0)
+                    VStack(alignment: .leading, spacing: 5) {
+                        if let precipitation = snapshot.precipitationLabel {
+                            Text(precipitation)
+                        }
+                        if let airQuality = snapshot.airQuality {
+                            Text("AQI \(airQuality)")
+                        }
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(detailColor)
+                    .monospacedDigit()
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.82)
+                }
             }
-            Text(updateLabel(snapshot.updatedAt, compact: compact))
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-            if isStale {
-                staleStatus
+            Spacer(minLength: 3)
+            HStack(spacing: 4) {
+                Image(systemName: "clock")
+                    .accessibilityHidden(true)
+                Text(homeUpdateTime(snapshot.updatedAt, compact: compact))
+                    .monospacedDigit()
+                if isStale {
+                    Text("·").accessibilityHidden(true)
+                    Text(String(localized: "Saved")).fontWeight(.semibold)
+                }
             }
+            .font(.caption2)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .foregroundStyle(detailColor)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(updateLabel(snapshot.updatedAt))
+            .accessibilityValue(isStale ? String(localized: "Saved weather · update needed") : "")
         }
-        .nimboWidgetBackground(widgetBackgroundColor)
+        .nimboWidgetBackground(widgetBackgroundColor, compact: compact)
+    }
+
+    private func homeUpdateTime(_ date: Date, compact: Bool) -> String {
+        let calendar = Calendar.autoupdatingCurrent
+        if calendar.isDateInToday(date) {
+            return date.formatted(date: .omitted, time: .shortened)
+        }
+        if compact {
+            let day = Date.FormatStyle.dateTime.month(.abbreviated).day()
+            let showYear = !calendar.isDate(date, equalTo: .now, toGranularity: .year)
+            return date.formatted(showYear ? day.year(.twoDigits) : day)
+        }
+        return date.formatted(date: .numeric, time: .shortened)
+    }
+
+    private func homeWeatherSymbol(_ code: Int) -> String {
+        switch code {
+        case 0: "sun.max.fill"
+        case 1, 2: "cloud.sun.fill"
+        case 3: "cloud.fill"
+        case 45, 48: "cloud.fog.fill"
+        case 51, 53, 55, 56, 57: "cloud.drizzle.fill"
+        case 61, 63, 65, 66, 67, 80, 81, 82: "cloud.rain.fill"
+        case 71, 73, 75, 77, 85, 86: "cloud.snow.fill"
+        case 95, 96, 99: "cloud.bolt.rain.fill"
+        default: "thermometer"
+        }
+    }
+
+    private var weatherTint: Color {
+        colorScheme == .dark
+            ? Color(red: 0.58, green: 0.78, blue: 0.92)
+            : Color(red: 0.22, green: 0.40, blue: 0.53)
+    }
+
+    private var detailColor: Color {
+        colorScheme == .dark
+            ? Color(red: 0.75, green: 0.81, blue: 0.86)
+            : Color(red: 0.28, green: 0.35, blue: 0.40)
     }
 
     private var staleStatus: some View {
@@ -334,13 +402,16 @@ private struct NimboWidgetViewPreviews: PreviewProvider {
 
 private extension View {
     @ViewBuilder
-    func nimboWidgetBackground(_ color: Color) -> some View {
+    func nimboWidgetBackground(_ color: Color, compact: Bool) -> some View {
         if #available(iOS 17.0, *) {
-            containerBackground(for: .widget) {
-                color
-            }
+            frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .containerBackground(for: .widget) { color }
         } else {
-            background(color)
+            // WidgetKit started supplying its own content margins in iOS 17.
+            padding(.horizontal, compact ? 14 : 17)
+                .padding(.vertical, compact ? 12 : 13)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .background(color)
         }
     }
 }
@@ -375,10 +446,10 @@ struct NimboWidget: Widget {
     }
 }
 
-private func updateLabel(_ date: Date, compact: Bool = false) -> String {
+private func updateLabel(_ date: Date) -> String {
     let formatter = DateFormatter()
     formatter.dateStyle = .short
     formatter.timeStyle = .short
     let formatted = formatter.string(from: date)
-    return compact ? formatted : String(format: String(localized: "Updated %@"), formatted)
+    return String(format: String(localized: "Updated %@"), formatted)
 }
