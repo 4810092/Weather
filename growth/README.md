@@ -1,16 +1,16 @@
 # Nimbo growth operations
 
-Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts await protected signing and independent verification. [Build 15 source record](quality/release15-source-2026-12-05.md)
+Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts passed protected signing and independent verification. [Build 15 source record](quality/release15-source-2026-12-05.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:64b621eaa6c37d6eeebd123b833b3e50abf44381 -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=d5f43aa1b17b9ca68717c547f43489655ee919ba3a6b46314a959bddfa1b1688 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bb2a39f3d2c758343bf9af6997c9cdfc4288b9fd28e438887bf9a5c60cf9a32c -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=5b1ca7241128a903b438cf2485e1d05e5802c2ef1dd2f0b2eb647e17c26622f0 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=e4dd83354bb396e05ce149054445c85ddd79e0520ec85c05a56539bdeaae1eec -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the

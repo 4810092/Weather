@@ -5,7 +5,7 @@
     "ios_crash_gate": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Apple build 15 requires natural widget/background completion and fresh crash-log inspection. Historical build 9 failed during scheduled background refresh."
+      "reason": "Build 15 completed a natural widget background download and foreground handoff on an iPhone simulator. The failed client identity from the earlier iPad simulator setup is documented. A fresh distribution-device background and crash window is still required. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
     },
     "open_meteo_promotion_clearance": {
       "status": "pass",
@@ -15,18 +15,18 @@
     "android_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Phone 15 and Wear 1000015 from 64b621eaa6c37d6eeebd123b833b3e50abf44381 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
+      "reason": "Google Play delivered phone 15 to a Galaxy S22 Ultra over 12, retaining Tashkent. Cold start, share, a launcher widget, 200% text and a 219-second crash/ANR inspection passed. Wear 1000015 is on Internal. Remaining distribution checks include real paired Wear transfer, spoken accessibility and offline/background coverage. See growth/quality/release15-internal-delivery-2026-12-05.md."
     },
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Apple 1.1.0 (15) from 64b621eaa6c37d6eeebd123b833b3e50abf44381 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
+      "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone home widget naturally refreshed and its host consumed the pending result. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Physical TestFlight device acceptance is pending. See growth/quality/release15-internal-delivery-2026-12-05.md."
     },
     "release_artifact_source_sync": {
-      "status": "blocked",
+      "status": "pass",
       "blocks_publication": true,
       "source_revision": "64b621eaa6c37d6eeebd123b833b3e50abf44381",
-      "reason": "Phone 15, Wear 1000015 and Apple build 15 at 64b621eaa6c37d6eeebd123b833b3e50abf44381 await protected signing and independent verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 14 remains independently verified as a separate signed candidate. See growth/quality/release15-source-2026-12-05.md."
+      "reason": "Protected signing run 47505549763 and independent verification confirmed phone 15, Wear 1000015 and Apple build 15 from 64b621eaa6c37d6eeebd123b833b3e50abf44381. The atomic 3/3 artifact set was verified together. The three signed file hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47505549763.md."
     },
     "domain_activation": {
       "status": "pass",
@@ -40,5 +40,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Public outreach and acquisition scaling remain HOLD. Candidate 14 awaits signing, runtime QA, and store verification."
+  "scale_status_reason": "Public outreach and acquisition scaling remain HOLD. Candidate 15 is signed. Both Android internal tracks are available. Distribution runtime QA and store clearance remain pending."
 }

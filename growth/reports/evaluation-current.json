@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Apple build 15 requires natural widget/background completion and fresh crash-log inspection. Historical build 9 failed during scheduled background refresh."
+        "reason": "Build 15 completed a natural widget background download and foreground handoff on an iPhone simulator. The failed client identity from the earlier iPad simulator setup is documented. A fresh distribution-device background and crash window is still required. Historical build 9 crashed during background refresh. See growth/quality/release15-internal-delivery-2026-12-05.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -162,37 +162,37 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "blocked",
-        "status": "fail",
-        "reason": "Phone 15, Wear 1000015 and Apple build 15 at 64b621eaa6c37d6eeebd123b833b3e50abf44381 await protected signing and independent verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 14 remains independently verified as a separate signed candidate. See growth/quality/release15-source-2026-12-05.md."
+        "actual": "pass",
+        "status": "pass",
+        "reason": "Protected signing run 47505549763 and independent verification confirmed phone 15, Wear 1000015 and Apple build 15 from 64b621eaa6c37d6eeebd123b833b3e50abf44381. The atomic 3/3 artifact set was verified together. The three signed file hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47505549763.md."
       },
       {
         "id": "android_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Phone 15 and Wear 1000015 from 64b621eaa6c37d6eeebd123b833b3e50abf44381 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
+        "reason": "Google Play delivered phone 15 to a Galaxy S22 Ultra over 12, retaining Tashkent. Cold start, share, a launcher widget, 200% text and a 219-second crash/ANR inspection passed. Wear 1000015 is on Internal. Remaining distribution checks include real paired Wear transfer, spoken accessibility and offline/background coverage. See growth/quality/release15-internal-delivery-2026-12-05.md."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "Apple 1.1.0 (15) from 64b621eaa6c37d6eeebd123b833b3e50abf44381 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
+        "reason": "Build 15 on iOS 18.5 Simulator passed share and widget rendering. The iPhone home widget naturally refreshed and its host consumed the pending result. A paired iOS/watchOS 27.2 simulator transferred live Tashkent and Samarkand forecasts. Physical TestFlight device acceptance is pending. See growth/quality/release15-internal-delivery-2026-12-05.md."
       },
       {
         "id": "domain_activation",
         "required": "pass",
         "actual": "pass",
         "status": "pass",
-        "reason": "At 2026-08-29 10:40\u201310:41 +05:00, authenticated GitHub Pages settings showed DNS check successful and Enforce HTTPS enabled. The Let's Encrypt certificate has CN nimbo.uz, SANs nimbo.uz/www.nimbo.uz, and validates for both hosts. WHOIS, .uz delegation, authoritative Cloudflare records, and independent 1.1.1.1/8.8.8.8 resolution pass. HTTPS returns 200 with verification result 0 for all 12 published UZ-root/RU/EN landing, press, privacy, and support routes plus growth, robots, sitemap, and the valid metadata schema. HTTP apex redirects to HTTPS; HTTP www reaches HTTPS apex in two redirects; HTTPS www redirects directly to HTTPS apex. All 12 localized HTML routes have the expected HTTPS canonical and language. Uzbek intentionally uses / rather than a separate /uz/ route."
+        "reason": "At 2026-08-29 10:40–10:41 +05:00, authenticated GitHub Pages settings showed DNS check successful and Enforce HTTPS enabled. The Let's Encrypt certificate has CN nimbo.uz, SANs nimbo.uz/www.nimbo.uz, and validates for both hosts. WHOIS, .uz delegation, authoritative Cloudflare records, and independent 1.1.1.1/8.8.8.8 resolution pass. HTTPS returns 200 with verification result 0 for all 12 published UZ-root/RU/EN landing, press, privacy, and support routes plus growth, robots, sitemap, and the valid metadata schema. HTTP apex redirects to HTTPS; HTTP www reaches HTTPS apex in two redirects; HTTPS www redirects directly to HTTPS apex. All 12 localized HTML routes have the expected HTTPS canonical and language. Uzbek intentionally uses / rather than a separate /uz/ route."
       },
       {
         "id": "store_policy_console_clearance",
         "required": "pass",
         "actual": "pass",
         "status": "pass",
-        "reason": "The 2026-08-28 App Store read-only check found no open review/compliance action. Google Play reported no policy issues at 2026-08-29 13:12 +05:00; production remained active at 1.0.2 (6), 100%. Authenticated read-only checks through 2026-09-01 05:05 Asia/Tashkent confirm that review request 14 contains only the Uzbekistan Custom Store Listing en-US and ru-RU store data and remains \u041d\u0430 \u0440\u0430\u0441\u0441\u043c\u043e\u0442\u0440\u0435\u043d\u0438\u0438. Managed publishing is off and the latest verified publication remains 2026-08-27. A fresh logged-out gl=UZ&hl=uz page still renders the old public title Nimbo, so approval and propagation are not claimed. This proves review submission, not approval, publication, propagation, or a later policy guarantee. See growth/quality/store-policy-console-2026-08-28.md, growth/quality/google-play-console-2026-08-29.md, growth/quality/google-play-console-2026-08-31.md, and growth/quality/store-release-recheck-2026-09-01.md."
+        "reason": "The 2026-08-28 App Store read-only check found no open review/compliance action. Google Play reported no policy issues at 2026-08-29 13:12 +05:00; production remained active at 1.0.2 (6), 100%. Authenticated read-only checks through 2026-09-01 05:05 Asia/Tashkent confirm that review request 14 contains only the Uzbekistan Custom Store Listing en-US and ru-RU store data and remains На рассмотрении. Managed publishing is off and the latest verified publication remains 2026-08-27. A fresh logged-out gl=UZ&hl=uz page still renders the old public title Nimbo, so approval and propagation are not claimed. This proves review submission, not approval, publication, propagation, or a later policy guarantee. See growth/quality/store-policy-console-2026-08-28.md, growth/quality/google-play-console-2026-08-29.md, growth/quality/google-play-console-2026-08-31.md, and growth/quality/store-release-recheck-2026-09-01.md."
       }
     ],
     "metric_guardrails": [

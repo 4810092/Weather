@@ -1,6 +1,6 @@
 # Release QA matrix
 
-Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts await protected signing and independent verification. [Build 15 source record](../growth/quality/release15-source-2026-12-05.md)
+Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts passed protected signing and independent verification. [Build 15 source record](../growth/quality/release15-source-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
@@ -8,14 +8,14 @@ Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:64b621eaa6c37d6eeebd123b833b3e50abf44381 -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=d5f43aa1b17b9ca68717c547f43489655ee919ba3a6b46314a959bddfa1b1688 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bb2a39f3d2c758343bf9af6997c9cdfc4288b9fd28e438887bf9a5c60cf9a32c -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=5b1ca7241128a903b438cf2485e1d05e5802c2ef1dd2f0b2eb647e17c26622f0 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=e4dd83354bb396e05ce149054445c85ddd79e0520ec85c05a56539bdeaae1eec -->
 <!-- release-authority-current:end -->
 
-Build 15 corrects precipitation labels and preserves missing probabilities. Signing and distribution acceptance remain **BLOCKED**.
+Build 15 corrects precipitation labels and preserves missing probabilities. Signing and independent verification passed. Distribution acceptance remains **BLOCKED**.
 
 This document separates the exact `1.1.0` release candidate from historical
 store and device evidence. The current block below is checked against
@@ -34,9 +34,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (15)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000015)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (15)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (15)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000015)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (15)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -65,7 +65,7 @@ and its explicit external-build provenance boundary are recorded in
 
 ### Current evidence boundary
 
-Build 15 device observations are listed in the current matrix below. The [source record](../growth/quality/release15-source-2026-12-05.md) identifies the revision used for local tests. Distribution tests require independently verified build 15 packages.
+Build 15 device observations are listed in the current matrix below. The [source record](../growth/quality/release15-source-2026-12-05.md) identifies the revision used for local tests. The two Google Play Internal tracks are active. [Internal delivery and runtime results](../growth/quality/release15-internal-delivery-2026-12-05.md)
 
 ### Earlier evidence retained for investigation
 
@@ -147,11 +147,11 @@ Build 15 device observations are listed in the current matrix below. The [source
 
 | Surface | Required current checks | Current result |
 | --- | --- | --- |
-| Android phone | Source-synced upload-signed install/update, cold start, live and cached forecast, denied location/search, share, review policy, large text, TalkBack, background retry, and crash/ANR inspection on the required API range | **Blocked**. On a physical Galaxy S22 Ultra (API 36), the locally signed optimized QA app retained Tashkent when upgraded from 14 to 15. Cold launch took 172 ms. Hourly selection, return to now, daily detail, settings, refresh and the Russian Android Sharesheet passed. The sheet displayed snow, 0°C and 94% precipitation. The Play-delivered upgrade and remaining distribution checks are pending. |
-| Android tablet and widget | Phone/tablet layouts, widget population/open path, refresh, offline cache, rotation, large text, and TalkBack on the source-synced signed candidate | **Blocked**. Build 15 debug on an API 36 tablet emulator loaded the two-column forecast for Tashkent. Its system launcher widget showed snow, “Precip. 94%” and AQI 55. Tapping it opened the same city. Scheduled refresh and distribution accessibility checks are pending. |
-| Wear OS | Play-compatible signed install, cold start, black launch surface, forecast render, phone handoff, and paired-device behavior | **Blocked**. Build 1000015 debug on an API 36 Wear emulator displayed “Precip. 94%” for a controlled snow forecast. With probability missing it retained AQI 55 and omitted the percentage. A reported zero displayed “Precip. 0%”. Store delivery and paired forecast transfer are pending. |
-| Apple app and widget | Distribution-signed build 15 on iPhone and iPad, cold/live/cache/search/share/background/widget paths, Dynamic Type, RTL, VoiceOver, and bounded crash inspection | **Blocked**. Build 15 Release on iOS 18.5 simulators preserved the cities and displayed the exact forecast in both share menus. iPhone showed Samarkand, 1°C, fog and 4% in Russian. iPad showed Tashkent, 32°F, snow and 94% in English. Its medium home-screen widget showed “Precip. 94%” and AQI 55. Tapping it opened Tashkent and the walking card showed “Precipitation possible · Cold”. TestFlight device coverage, natural background refresh and a fresh crash window are pending. |
-| Apple Watch | Build-15 signed companion install, launch, current forecast, localization, and paired handoff | **Blocked**. Build 15 compiled in Release for the watchOS simulator. The signed distribution companion, launch and paired handoff are pending. |
+| Android phone | Source-synced upload-signed install/update, cold start, live and cached forecast, denied location/search, share, review policy, large text, TalkBack, background retry, and crash/ANR inspection on the required API range | **Blocked**. On a physical Galaxy S22 Ultra (API 36), the locally signed optimized QA app retained Tashkent when upgraded from 14 to 15. Cold launch took 172 ms. Hourly selection, return to now, daily detail, settings, refresh and the Russian Android Sharesheet passed. The sheet displayed snow, 0°C and 94% precipitation. Google Play then updated the production package from 12 to 15 on the same device, preserving Tashkent and the original install time. The Play build cold-started in 261 ms, passed RU share, One UI widget/open and 200% text, with no crash or ANR in 219 seconds. Real TalkBack gestures, network isolation and long background observation remain open. |
+| Android tablet and widget | Phone/tablet layouts, widget population/open path, refresh, offline cache, rotation, large text, and TalkBack on the source-synced signed candidate | **Blocked**. Build 15 debug on an API 36 tablet emulator loaded the two-column forecast for Tashkent. Its system launcher widget showed snow, “Precip. 94%” and AQI 55. Tapping it opened the same city. An APK derived from the signed phone AAB also showed live snow at 90% and AQI 57 on the launcher and opened the correct city. Scheduled refresh and distribution accessibility checks are pending. |
+| Wear OS | Play-compatible signed install, cold start, black launch surface, forecast render, phone handoff, and paired-device behavior | **Blocked**. Build 1000015 debug on an API 36 Wear emulator displayed “Precip. 94%” for a controlled snow forecast. With probability missing it retained AQI 55 and omitted the percentage. A reported zero displayed “Precip. 0%”. Google Play Internal now distributes 1000015. An APK derived from the signed AAB passed the unpaired launch and controlled snow scenario. Physical paired-watch transfer remains pending. |
+| Apple app and widget | Distribution-signed build 15 on iPhone and iPad, cold/live/cache/search/share/background/widget paths, Dynamic Type, RTL, VoiceOver, and bounded crash inspection | **Blocked**. Build 15 Release on iOS 18.5 simulators preserved the cities and displayed the exact forecast in both share menus. iPhone showed Samarkand, 1°C, fog and 4% in Russian. iPad showed Tashkent, 32°F, snow and 94% in English. Its medium home-screen widget showed “Precip. 94%” and AQI 55. Tapping it opened Tashkent and the walking card showed “Precipitation possible · Cold”. The iPhone home-screen widget refreshed naturally at 10:34 UTC with the app closed, downloaded forecast and air quality and handed the data to the app on next open. The iPad retry, TestFlight device coverage and a fresh crash window remain pending. |
+| Apple Watch | Build-15 signed companion install, launch, current forecast, localization, and paired handoff | **Blocked**. The build-15 Release companion on a paired iOS/watchOS 27.2 simulator showed its empty state and then received two live forecasts. Tashkent showed snow, 90% and AQI 57. Samarkand showed 0% and AQI 21. Exact snapshot timestamps matched on both devices. Physical distribution-device acceptance remains open. |
 
 ## Historical evidence — non-transferable
 

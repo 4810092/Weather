@@ -8,4 +8,4 @@ On the physical Galaxy S22 Ultra, the optimized QA package retained Tashkent whe
 
 On an API 36 tablet emulator the live Tashkent launcher widget showed snow, “Precip. 94%” and AQI 55. Tapping the widget opened Tashkent. On a Wear emulator, controlled snow inputs produced 94%, an omitted percentage or 0% as appropriate while retaining the city, temperature and air quality.
 
-The [build 14 signing record](signed-candidate-run-47499128377.md) identifies the previous package. Build 15 requires its own signature, independent verification and distribution tests.
+The [build 14 signing record](signed-candidate-run-47499128377.md) identifies the previous package. Build 15 has its own [signing and independent verification record](signed-candidate-run-47505549763.md). Its distribution tests are tracked in the release matrix.
