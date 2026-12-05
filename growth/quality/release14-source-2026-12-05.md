@@ -1,6 +1,6 @@
 # Build 14 source for Nimbo 1.1.0
 
-The December 5 candidate uses product commit `6f1f533395cba7952350f75aec8177a69fdcca74` for Android phone/tablet `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and iOS/iPadOS with its widget and watch app `1.1.0 (14)`.
+The December 5 candidate uses product commit `82e360a16a0487d5b6ff1a2444a552b849bd8b77` for Android phone/tablet `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and iOS/iPadOS with its widget and watch app `1.1.0 (14)`.
 
 The forecast now selects the most recent available AQI reading at or before the displayed time. When hourly data has a gap, the timeline opens on the latest available past hour, or the earliest available future hour if all hours are ahead. The forecast also localizes precipitation labels, measurement units, and measurement values.
 
