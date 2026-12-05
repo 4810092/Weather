@@ -1,18 +1,18 @@
 # Release QA matrix
 
-Candidate 14 uses source `82e360a16a0487d5b6ff1a2444a552b849bd8b77` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
+Candidate 14 uses source `6b9469218242ffe9cd0abfcb57275ee6d7e893d7` for phone `1.1.0 (14)`, Wear OS `1.1.0 (1000014)`, and Apple `1.1.0 (14)`. All three artifacts await signing and independent verification. [December 5 source record](../growth/quality/release14-source-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
 Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:82e360a16a0487d5b6ff1a2444a552b849bd8b77 -->
+<!-- source_revision:6b9469218242ffe9cd0abfcb57275ee6d7e893d7 -->
 <!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
 <!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=f36fcd3106b25a265308b2b0d4b526882f080eababde241f207d60cf8f0cb157 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9da89fb12c641538a4170a999ec1386edd1343f96cc994feb438d19849fdd663 -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=0bb9a2a9a2606d02826947c5254aeda5615774dddd431b8481eaed0270eea0c8 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=84936f8811ae4ed86e95bafe73d2978e60e145d440406058e22190be92353eae -->
 <!-- release-authority-current:end -->
 
 The machine-validated block keeps the new source fail-closed. Historical build13 signing proof does not apply to these changes. Runtime/publication readiness remains **BLOCKED**.
