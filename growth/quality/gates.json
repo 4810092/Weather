@@ -15,18 +15,18 @@
     "android_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Phone 14 and Wear 1000014 from 6b9469218242ffe9cd0abfcb57275ee6d7e893d7 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
+      "reason": "Phone 14 and Wear 1000014 from 474cf59159f04bb344bb584235ae0bbb8ae42001 require source-bound runtime QA. The owner-approved policy permits emulator evidence for the covered paths. Distribution runtime evidence must identify the signed artifacts."
     },
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Apple 1.1.0 (14) from 6b9469218242ffe9cd0abfcb57275ee6d7e893d7 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
+      "reason": "Apple 1.1.0 (14) from 474cf59159f04bb344bb584235ae0bbb8ae42001 requires current iPhone/iPad, widget, and watch runtime evidence. Natural widget/background completion and a fresh crash window remain pending."
     },
     "release_artifact_source_sync": {
       "status": "blocked",
       "blocks_publication": true,
-      "source_revision": "6b9469218242ffe9cd0abfcb57275ee6d7e893d7",
-      "reason": "Phone 14, Wear 1000014, and Apple build 14 at 6b9469218242ffe9cd0abfcb57275ee6d7e893d7 await protected signing and independent byte verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 13 signing and delivery records are historical. See growth/quality/release14-source-2026-12-05.md."
+      "source_revision": "474cf59159f04bb344bb584235ae0bbb8ae42001",
+      "reason": "Phone 14, Wear 1000014, and Apple build 14 at 474cf59159f04bb344bb584235ae0bbb8ae42001 await protected signing and independent byte verification. The upload manifest atomically marks Apple, phone, and Wear artifacts blocked. Build 13 signing and delivery records are historical. See growth/quality/release14-source-2026-12-05.md."
     },
     "domain_activation": {
       "status": "pass",
