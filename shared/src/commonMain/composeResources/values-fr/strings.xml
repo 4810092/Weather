@@ -82,7 +82,11 @@
   <string name="not_enough_data">Pas encore assez de données horaires.</string>
   <string name="hour_accessibility">%1$s, %2$d degrés, %3$d pour cent de risque de précipitations</string>
   <string name="now">MAINTENANT</string>
-  <string name="detail_rain">Précipitations</string>
+  <string name="detail_rain">Probabilité de précipitations</string>
+  <string name="unit_kmh">km/h</string>
+  <string name="unit_mph">mi/h</string>
+  <string name="unit_mm">mm</string>
+  <string name="unit_inch">po</string>
   <string name="detail_feels_like">Ressenti</string>
   <string name="detail_wind">Vent</string>
   <string name="wind_value">%1$d %2$s</string>

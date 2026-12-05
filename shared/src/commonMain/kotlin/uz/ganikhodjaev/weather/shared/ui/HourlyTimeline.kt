@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -58,11 +59,11 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
-import kotlin.math.round
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
@@ -103,28 +104,27 @@ internal fun Timeline(
     val chartTop = (26 * scale).dp
     val chartRange = 52.dp
     val chartHeight = chartTop + chartRange + 12.dp
-    val rowText = slots.mapIndexed { index, slot ->
-        listOf(
-            ForecastCardText(
-                formatLocalDay(slot.epochSeconds, weather.location.timezone),
-                MaterialTheme.typography.labelSmall
-            ),
-            ForecastCardText(
-                if (index ==
-                    nowIndex
-                ) {
-                    stringResource(Res.string.now)
-                } else {
-                    formatLocalHour(slot.epochSeconds, weather.location.timezone)
-                },
-                MaterialTheme.typography.labelMedium
-            ),
-            ForecastCardText("100%", MaterialTheme.typography.labelMedium),
-            ForecastCardText(
-                "100.0 ${units.precipitationSymbol}",
-                MaterialTheme.typography.labelSmall
+    val timezone = weather.location.timezone
+    val locale = Locale.current
+    val dates = remember(slots, timezone, locale) {
+        slots.map { formatLocalDay(it.epochSeconds, timezone) }
+    }
+    val times = remember(slots, timezone, locale) {
+        slots.map { formatLocalHour(it.epochSeconds, timezone) }
+    }
+    val dateStyle = MaterialTheme.typography.labelSmall
+    val timeStyle = MaterialTheme.typography.labelMedium
+    val nowLabel = stringResource(Res.string.now)
+    val rainLabel = "100.00 ${units.precipitationSymbol}"
+    val rowText = remember(dates, times, nowIndex, nowLabel, rainLabel, dateStyle, timeStyle) {
+        slots.indices.map { index ->
+            listOf(
+                ForecastCardText(dates[index], dateStyle),
+                ForecastCardText(if (index == nowIndex) nowLabel else times[index], timeStyle),
+                ForecastCardText("100%", timeStyle),
+                ForecastCardText(rainLabel, dateStyle)
             )
-        )
+        }
     }
     val rowHeight =
         uniformForecastCardHeight(
@@ -222,12 +222,9 @@ internal fun Timeline(
                     val isSelected = slot.epochSeconds == selected.epochSeconds
                     val isNow = index == nowIndex
                     val isPast = slot.epochSeconds + 3_600 <= now
-                    val date = formatLocalDay(slot.epochSeconds, weather.location.timezone)
-                    val time = formatLocalHour(slot.epochSeconds, weather.location.timezone)
-                    val newDay =
-                        index == 0 ||
-                            weatherDate(slot.epochSeconds, weather.location.timezone) !=
-                            weatherDate(slots[index - 1].epochSeconds, weather.location.timezone)
+                    val date = dates[index]
+                    val time = times[index]
+                    val newDay = index == 0 || dates[index - 1] != date
                     val rain = hour?.takeIf { it.hasField(WeatherHour.RAIN_PROBABILITY) }
                         ?.precipitationProbability?.toString() ?: "—"
                     val missingLabel = stringResource(Res.string.hour_missing_data)
@@ -300,7 +297,9 @@ internal fun Timeline(
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = if (newDay) FontWeight.Bold else FontWeight.Normal,
                                 color = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.padding(top = 8.dp)
+                                modifier = Modifier.padding(top = 8.dp).alpha(
+                                    if (newDay || isNow || index == scroll.firstVisibleItemIndex) 1f else 0f
+                                )
                             )
                             Text(
                                 if (isNow) stringResource(Res.string.now) else "\u2066$time\u2069",
@@ -401,9 +400,7 @@ internal fun Timeline(
                             )
                             Text(
                                 hour?.takeIf { it.hasField(WeatherHour.RAIN_AMOUNT) }?.let {
-                                    "${round(
-                                        units.precipitation(it.precipitationMm) * 100
-                                    ) / 100} ${units.precipitationSymbol}"
+                                    units.precipitationText(it.precipitationMm)
                                 } ?: "—",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary

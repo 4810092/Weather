@@ -80,7 +80,11 @@
     <string name="not_enough_data">Not enough hourly data yet.</string>
     <string name="hour_accessibility">%1$s, %2$d degrees, %3$d percent chance of precipitation</string>
     <string name="now">NOW</string>
-    <string name="detail_rain">Rain</string>
+    <string name="detail_rain">Chance of precipitation</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_mph">mph</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">in</string>
     <string name="detail_feels_like">Feels like</string>
     <string name="detail_wind">Wind</string>
     <string name="wind_value">%1$d %2$s</string>

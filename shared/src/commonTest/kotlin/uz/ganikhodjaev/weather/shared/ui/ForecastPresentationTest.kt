@@ -92,12 +92,14 @@ class ForecastPresentationTest {
     }
 
     @Test
-    fun missingSelectedTimestampFallsBackToCurrentSlotThenFirstAvailableHour() {
+    fun selectionUsesLatestAvailablePastHourOrEarliestFutureHour() {
         val hours = listOf(hour(3_600), hour(7_200))
         assertEquals(hours[0], selectedForecastHour(hours, 3_600, 7_500))
         assertEquals(hours[1], selectedForecastHour(hours, 999, 7_500))
         assertEquals(hours[1], selectedForecastHour(hours, null, 7_500))
-        assertEquals(hours[0], selectedForecastHour(hours, 999, 20_000))
+        assertEquals(hours[1], selectedForecastHour(hours, 999, 20_000))
+        assertEquals(hours[0], selectedForecastHour(hours.reversed(), null, 500))
+        assertEquals(hours[1], selectedForecastHour(hours + hour(18_000), null, 15_000))
         assertNull(selectedForecastHour(emptyList(), 999, 7_500))
     }
 
@@ -121,6 +123,19 @@ class ForecastPresentationTest {
     }
 
     @Test
+    fun airQualityUsesTheHourInEffectAndRetainsOlderReadingsAcrossGaps() {
+        val ten = air(36_000, 36_000)
+        val eleven = air(39_600, 36_000)
+        val hours = listOf(eleven, ten)
+        assertEquals(ten, latestAirQualityAt(hours, 38_700))
+        assertEquals(eleven, latestAirQualityAt(hours, 39_600))
+        assertEquals(eleven, latestAirQualityAt(hours, 46_800))
+        assertTrue(isAirQualityStale(ten, 39_600))
+        assertNull(latestAirQualityAt(hours, 35_999))
+        assertNull(latestAirQualityAt(emptyList(), 36_000))
+    }
+
+    @Test
     fun airQualityStalenessUsesFetchAgeCoverageAndFutureClockSkew() {
         val now = 100_000L
         val recent = air(now - 1_800, now - 100)
@@ -131,6 +146,14 @@ class ForecastPresentationTest {
         assertTrue(isAirQualityStale(recent.copy(epochSeconds = now + 1), now))
         assertFalse(isAirQualityStale(recent.copy(fetchedAtEpochSeconds = now + 300), now))
         assertTrue(isAirQualityStale(recent.copy(fetchedAtEpochSeconds = now + 301), now))
+    }
+
+    @Test
+    fun decimalMeasurementsUseTheDisplayLocaleAndOmitTrailingZeroes() {
+        val russian = decimalFormatter("ru-RU")
+        assertEquals("4,25", russian(4.25))
+        assertEquals("4", russian(4.0))
+        assertEquals("0.17", decimalFormatter("en-US")(0.1673))
     }
 
     @Test

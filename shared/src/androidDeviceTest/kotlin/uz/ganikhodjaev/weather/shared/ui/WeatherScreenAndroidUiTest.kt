@@ -879,7 +879,7 @@ class WeatherScreenAndroidUiTest {
                 )
             }
             onNodeWithContentDescription("الإعدادات").performClick()
-            listOf("°C · km/h", "°F · mph").forEach { label ->
+            listOf("°C · كم/س", "°F · ميل/س").forEach { label ->
                 onNodeWithText(label, useUnmergedTree = true)
                     .performScrollTo().assertIsDisplayed().assertUnitGlyphOrder(label.take(2))
             }

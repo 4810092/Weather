@@ -80,7 +80,11 @@
   <string name="not_enough_data">時間ごとのデータがまだ十分ではありません。</string>
   <string name="hour_accessibility">%1$s、%2$d度、降水確率%3$dパーセント</string>
   <string name="now">現在</string>
-  <string name="detail_rain">降水</string>
+  <string name="detail_rain">降水確率</string>
+  <string name="unit_kmh">km/h</string>
+  <string name="unit_mph">mph</string>
+  <string name="unit_mm">mm</string>
+  <string name="unit_inch">インチ</string>
   <string name="detail_feels_like">体感</string>
   <string name="detail_wind">風</string>
   <string name="wind_value">%1$d %2$s</string>

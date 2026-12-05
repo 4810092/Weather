@@ -81,7 +81,11 @@
   <string name="not_enough_data">Hali yetarli soatlik ma’lumot yo‘q.</string>
   <string name="hour_accessibility">%1$s, %2$d daraja, yog‘in ehtimoli %3$d foiz</string>
   <string name="now">HOZIR</string>
-  <string name="detail_rain">Yog‘in</string>
+  <string name="detail_rain">Yog‘in ehtimoli</string>
+  <string name="unit_kmh">km/soat</string>
+  <string name="unit_mph">mil/soat</string>
+  <string name="unit_mm">mm</string>
+  <string name="unit_inch">dyuym</string>
   <string name="detail_feels_like">His qilinishi</string>
   <string name="detail_wind">Shamol</string>
   <string name="wind_value">%1$d %2$s</string>

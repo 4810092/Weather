@@ -87,7 +87,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.abs
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -798,7 +797,20 @@ private fun WeatherContent(
                             }
                         } else {
                             SelectedHour(selected, weather.location.timezone, state.displayUnits)
-                            Spacer(Modifier.height(16.dp))
+                        }
+                    }
+                    if (weather.dailyForecast.isNotEmpty()) {
+                        Spacer(Modifier.height(18.dp))
+                        TenDayForecast(
+                            days = weather.dailyForecast,
+                            timezone = weather.location.timezone,
+                            units = state.displayUnits,
+                            contentPadding = horizontalPadding
+                        )
+                    }
+                    if (!wideLayout) {
+                        Spacer(Modifier.height(16.dp))
+                        CenteredSection(horizontalPadding) {
                             OutsideCard(outside, weather.location.timezone, state.displayUnits)
                         }
                     }
@@ -1051,18 +1063,9 @@ private fun WeatherDetails(
     val weather = state.weather
     CenteredSection(horizontalPadding) {
         AirQualityCard(
-            weather.airQuality.minByOrNull { abs(it.epochSeconds - now) },
+            latestAirQualityAt(weather.airQuality, now),
             weather.location.timezone,
             now
-        )
-    }
-    if (weather.dailyForecast.isNotEmpty()) {
-        Spacer(Modifier.height(18.dp))
-        TenDayForecast(
-            days = weather.dailyForecast,
-            timezone = weather.location.timezone,
-            units = state.displayUnits,
-            contentPadding = horizontalPadding
         )
     }
     if (recentDays.isNotEmpty()) {
@@ -1242,9 +1245,7 @@ private fun TenDayForecast(
                         selected.precipitationMm?.let {
                             Detail(
                                 stringResource(Res.string.detail_precipitation),
-                                "${kotlin.math.round(
-                                    units.precipitation(it) * 100
-                                ) / 100} ${units.precipitationSymbol}"
+                                units.precipitationText(it)
                             )
                         }
                         Detail(
@@ -1258,7 +1259,7 @@ private fun TenDayForecast(
                             )
                         }
                         selected.uvIndexMax?.let {
-                            Detail(stringResource(Res.string.detail_uv), it.toString())
+                            Detail(stringResource(Res.string.detail_uv), formatWeatherNumber(it))
                         }
                         selected.sunriseEpochSeconds.takeIf {
                             it > 0
@@ -1430,7 +1431,7 @@ private fun UnitsCard(
 }
 
 private fun isolatedUnitSymbol(symbol: String, direction: LayoutDirection): String =
-    if (direction == LayoutDirection.Rtl) "\u2066$symbol\u2069" else symbol
+    if (direction == LayoutDirection.Rtl) "\u2068$symbol\u2069" else symbol
 
 @Composable
 private fun ThemeCard(preference: ThemePreference, onPreferenceChanged: (ThemePreference) -> Unit) {
@@ -1515,8 +1516,8 @@ private fun UnitButton(
         Text(
             when (option) {
                 UnitPreference.Automatic -> stringResource(Res.string.unit_auto)
-                UnitPreference.Metric -> "°C · km/h"
-                UnitPreference.Imperial -> "°F · mph"
+                UnitPreference.Metric -> "°C · ${stringResource(Res.string.unit_kmh)}"
+                UnitPreference.Imperial -> "°F · ${stringResource(Res.string.unit_mph)}"
             },
             style = MaterialTheme.typography.labelLarge.copy(
                 textDirection = if (option == UnitPreference.Automatic) {

@@ -83,7 +83,11 @@
   <string name="not_enough_data">Почасовых данных пока недостаточно.</string>
   <string name="hour_accessibility">%1$s, %2$d градусов, вероятность осадков %3$d процентов</string>
   <string name="now">СЕЙЧАС</string>
-  <string name="detail_rain">Осадки</string>
+  <string name="detail_rain">Вероятность осадков</string>
+  <string name="unit_kmh">км/ч</string>
+  <string name="unit_mph">миль/ч</string>
+  <string name="unit_mm">мм</string>
+  <string name="unit_inch">дюйм.</string>
   <string name="detail_feels_like">Ощущается</string>
   <string name="detail_wind">Ветер</string>
   <string name="wind_value">%1$d %2$s</string>

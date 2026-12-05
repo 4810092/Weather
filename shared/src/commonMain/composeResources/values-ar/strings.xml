@@ -85,7 +85,11 @@
   <string name="not_enough_data">لا تتوفر بيانات كافية لكل ساعة بعد.</string>
   <string name="hour_accessibility">%1$s، %2$d درجة، احتمال هطول %3$d بالمئة</string>
   <string name="now">الآن</string>
-  <string name="detail_rain">الهطول</string>
+  <string name="detail_rain">احتمال الهطول</string>
+  <string name="unit_kmh">كم/س</string>
+  <string name="unit_mph">ميل/س</string>
+  <string name="unit_mm">مم</string>
+  <string name="unit_inch">بوصة</string>
   <string name="detail_feels_like">المحسوسة</string>
   <string name="detail_wind">الرياح</string>
   <string name="wind_value">⁦%1$d %2$s⁩</string>

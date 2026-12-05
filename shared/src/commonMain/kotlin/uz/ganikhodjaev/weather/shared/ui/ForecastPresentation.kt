@@ -53,11 +53,15 @@ internal fun selectedForecastHour(
     now: Long
 ): WeatherHour? = hours.firstOrNull { it.epochSeconds == selected }
     ?: currentHourIndex(hours, now)?.let(hours::get)
-    ?: hours.firstOrNull()
+    ?: hours.filter { it.epochSeconds <= now }.maxByOrNull { it.epochSeconds }
+    ?: hours.minByOrNull { it.epochSeconds }
+
+internal fun latestAirQualityAt(hours: List<AirQualityHour>, now: Long): AirQualityHour? =
+    hours.filter { it.epochSeconds <= now }.maxByOrNull { it.epochSeconds }
 
 internal fun isAirQualityStale(air: AirQualityHour, now: Long): Boolean =
     now - air.fetchedAtEpochSeconds > 6 * 3_600 ||
-        now !in air.epochSeconds..(air.epochSeconds + 3_600) ||
+        now !in air.epochSeconds until (air.epochSeconds + 3_600) ||
         air.fetchedAtEpochSeconds > now + 300
 
 internal fun servicePageUrl(language: String, page: String = ""): String {

@@ -82,7 +82,11 @@
   <string name="not_enough_data">Ainda não há dados horários suficientes.</string>
   <string name="hour_accessibility">%1$s, %2$d graus, %3$d por cento de probabilidade de precipitação</string>
   <string name="now">AGORA</string>
-  <string name="detail_rain">Precipitação</string>
+  <string name="detail_rain">Probabilidade de precipitação</string>
+  <string name="unit_kmh">km/h</string>
+  <string name="unit_mph">mi/h</string>
+  <string name="unit_mm">mm</string>
+  <string name="unit_inch">pol</string>
   <string name="detail_feels_like">Sensação</string>
   <string name="detail_wind">Vento</string>
   <string name="wind_value">%1$d %2$s</string>

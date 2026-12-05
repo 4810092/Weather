@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlin.math.round
 import org.jetbrains.compose.resources.stringResource
 import uz.ganikhodjaev.weather.shared.domain.OutsideCaveat
 import uz.ganikhodjaev.weather.shared.domain.OutsideHazard
@@ -86,9 +85,7 @@ internal fun OutsideCard(
                 Text(recommendation.caveats.joinToString(" · ") { caveatLabels.getValue(it) })
                 if (OutsideCaveat.Rain in recommendation.caveats) {
                     Text(
-                        "${recommendation.maxRainProbability}% · ${round(
-                            units.precipitation(recommendation.maxRainMm) * 100
-                        ) / 100} ${units.precipitationSymbol}",
+                        "${recommendation.maxRainProbability}% · ${units.precipitationText(recommendation.maxRainMm)}",
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

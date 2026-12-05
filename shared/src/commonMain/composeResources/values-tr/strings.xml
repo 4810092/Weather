@@ -81,7 +81,11 @@
   <string name="not_enough_data">Henüz yeterli saatlik veri yok.</string>
   <string name="hour_accessibility">%1$s, %2$d derece, yüzde %3$d yağış olasılığı</string>
   <string name="now">ŞİMDİ</string>
-  <string name="detail_rain">Yağış</string>
+  <string name="detail_rain">Yağış olasılığı</string>
+  <string name="unit_kmh">km/sa</string>
+  <string name="unit_mph">mil/sa</string>
+  <string name="unit_mm">mm</string>
+  <string name="unit_inch">inç</string>
   <string name="detail_feels_like">Hissedilen</string>
   <string name="detail_wind">Rüzgâr</string>
   <string name="wind_value">%1$d %2$s</string>

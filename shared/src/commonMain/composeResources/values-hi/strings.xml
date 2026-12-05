@@ -81,7 +81,11 @@
   <string name="not_enough_data">अभी पर्याप्त प्रति घंटे का डेटा नहीं है।</string>
   <string name="hour_accessibility">%1$s, %2$d डिग्री, वर्षा की %3$d प्रतिशत संभावना</string>
   <string name="now">अभी</string>
-  <string name="detail_rain">वर्षा</string>
+  <string name="detail_rain">वर्षा की संभावना</string>
+  <string name="unit_kmh">किमी/घं</string>
+  <string name="unit_mph">मील/घं</string>
+  <string name="unit_mm">मिमी</string>
+  <string name="unit_inch">इंच</string>
   <string name="detail_feels_like">महसूस</string>
   <string name="detail_wind">हवा</string>
   <string name="wind_value">%1$d %2$s</string>
