@@ -409,6 +409,10 @@ class WeatherScreenAndroidUiTest {
                 assertEquals(1, refreshes)
                 assertEquals(1, changes)
                 assertEquals(1, shares)
+                assertEquals(
+                    "Tashkent · 24°C · Clear, 10% chance of precipitation — Nimbo",
+                    sharedText.lineSequence().first()
+                )
                 assertEquals("https://nimbo.uz/en/", sharedText.lines().last())
                 assertEquals(1, addLocationTips)
                 assertEquals(1, dismissedTips)

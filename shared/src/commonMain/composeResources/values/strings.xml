@@ -29,7 +29,8 @@
     <string name="refresh">Refresh</string>
     <string name="change_place">Change place</string>
     <string name="share_weather">Share weather</string>
-    <string name="share_weather_text">%1$s: %2$d°, %3$s%% chance of rain — Nimbo</string>
+    <string name="share_weather_text">%1$s · %2$s · %3$s — Nimbo</string>
+    <string name="share_condition_with_precipitation">%1$s, %2$d%% chance of precipitation</string>
     <string name="share_store_cta">Get Nimbo for your next walk:</string>
     <string name="theme">Theme</string>
     <string name="theme_description">Follow the device appearance or choose one.</string>

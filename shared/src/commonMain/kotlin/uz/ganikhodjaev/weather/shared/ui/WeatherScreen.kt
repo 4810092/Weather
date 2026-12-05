@@ -717,12 +717,22 @@ private fun WeatherContent(
     val selected = selectedForecastHour(weather.timeline, selectedEpoch, now) ?: weather.current
     val condition = weatherCondition(weather.current.weatherCode)
     val insights = remember(weather, now) { WeatherInsightEngine().evaluate(weather, now) }
+    val current = weather.current
+    val shareConditions = if (current.hasField(WeatherHour.RAIN_PROBABILITY)) {
+        stringResource(
+            Res.string.share_condition_with_precipitation,
+            condition.label(),
+            current.precipitationProbability
+        )
+    } else {
+        condition.label()
+    }
+    val shareTemperature = state.displayUnits.temperature(current.temperatureC)
     val weatherShareSummary = stringResource(
         Res.string.share_weather_text,
         weather.location.name.ifBlank { stringResource(Res.string.current_location) },
-        state.displayUnits.temperature(weather.current.temperatureC),
-        weather.current.takeIf { it.hasField(WeatherHour.RAIN_PROBABILITY) }
-            ?.precipitationProbability?.toString() ?: "—"
+        "$shareTemperature${state.displayUnits.temperatureSymbol}",
+        shareConditions
     )
     val shareMessage = formatShareMessage(
         weatherSummary = weatherShareSummary,

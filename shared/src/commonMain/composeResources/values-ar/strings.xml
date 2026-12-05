@@ -30,7 +30,8 @@
   <string name="refresh">تحديث</string>
   <string name="change_place">تغيير المكان</string>
   <string name="share_weather">مشاركة الطقس</string>
-  <string name="share_weather_text">%1$s: %2$d°، احتمال المطر %3$s%% — Nimbo</string>
+  <string name="share_weather_text">%1$s · %2$s · %3$s — Nimbo</string>
+  <string name="share_condition_with_precipitation">%1$s، احتمال الهطول %2$d%%</string>
   <string name="share_store_cta">حمّل Nimbo لنزهتك القادمة:</string>
   <string name="theme">المظهر</string>
   <string name="theme_description">استخدم مظهر الجهاز أو اختر مظهرًا.</string>

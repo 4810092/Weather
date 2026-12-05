@@ -30,7 +30,8 @@
   <string name="refresh">Actualizar</string>
   <string name="change_place">Cambiar lugar</string>
   <string name="share_weather">Compartir el tiempo</string>
-  <string name="share_weather_text">%1$s: %2$d°, %3$s%% de probabilidad de lluvia — Nimbo</string>
+  <string name="share_weather_text">%1$s · %2$s · %3$s — Nimbo</string>
+  <string name="share_condition_with_precipitation">%1$s, %2$d%% de probabilidad de precipitación</string>
   <string name="share_store_cta">Descarga Nimbo para tu próximo paseo:</string>
   <string name="theme">Tema</string>
   <string name="theme_description">Usa el tema del dispositivo o elige uno.</string>

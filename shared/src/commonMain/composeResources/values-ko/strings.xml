@@ -30,7 +30,8 @@
   <string name="refresh">새로고침</string>
   <string name="change_place">장소 변경</string>
   <string name="share_weather">날씨 공유</string>
-  <string name="share_weather_text">%1$s: %2$d°, 비 올 확률 %3$s%% — Nimbo</string>
+  <string name="share_weather_text">%1$s · %2$s · %3$s — Nimbo</string>
+  <string name="share_condition_with_precipitation">%1$s, 강수 확률 %2$d%%</string>
   <string name="share_store_cta">다음 산책을 위해 Nimbo를 받아보세요:</string>
   <string name="theme">테마</string>
   <string name="theme_description">기기 화면 모드를 따르거나 직접 선택하세요.</string>
