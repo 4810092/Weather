@@ -36,7 +36,7 @@
       "source_sync": "verified-current",
       "sha256": "de6e85018cf1654ad389115e58fbce620f61fd39ea4e9d7890b259c8e8bf9cf8",
       "signing_evidence": "growth/quality/signed-candidate-run-47553158137.md",
-      "physical_qa_evidence": null,
+      "physical_qa_evidence": "growth/quality/release17-internal-delivery-2026-12-05.md",
       "source_sync_evidence": "growth/quality/release17-signed-source-sync-2026-12-05.md",
       "historical_candidate": null
     },
@@ -46,7 +46,7 @@
       "source_sync": "verified-current",
       "sha256": "7e72b05ff2a84a6e82794eb45cce488f27b733e55606a8126096371444c61cc4",
       "signing_evidence": "growth/quality/signed-candidate-run-47553158137.md",
-      "physical_qa_evidence": null,
+      "physical_qa_evidence": "growth/quality/release17-internal-delivery-2026-12-05.md",
       "source_sync_evidence": "growth/quality/release17-signed-source-sync-2026-12-05.md",
       "historical_candidate": null
     }

@@ -7,10 +7,10 @@ The earlier signing, validation and delivery narrative below is historical; it d
 <!-- release-authority-current:start -->
 <!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
 <!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=80ffe808ae95b037688391be4151a30a1f147b19994fa4cd9cbe6ffc2f9fca40 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bfd13696e52a880f8c22dbac2b6888ba1534feb6cf579be72071272f3e355551 -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release17-internal-delivery-2026-12-05.md -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=89e7253682fc7f4967325efceb4112209dab86d9c46ad917d657e8eb89fc84c5 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=846d293cf128e69803dff34ff00807d1c9565a1d98f6a989cd115faaf9c5e548 -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the
