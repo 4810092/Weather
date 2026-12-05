@@ -30,7 +30,16 @@ The device crash buffer and the Android crash and ANR event tags contained no ma
 
 ## Apple devices
 
-The physical iPhone 8 Plus on iOS 16.7.16 was still on TestFlight 15 when Apple announced the new build. Physical acceptance of build 16 requires the TestFlight update and observation of its widgets. The Apple IPA has SHA-256 `ab98776dd29896bcf4aca37d101d74267d000f57f638a4a01584a8e9112d8f0b`. The signed companion is included. Paired Apple Watch and physical iPad results remain open.
+The iPhone 8 Plus running iOS 16.7.16 updated from TestFlight 15 to 1.1.0 (16). The installed app reported the expected revision `7682ea5c8e1baf70b7ade74260ec041415f1151d`. The Apple IPA has SHA-256 `ab98776dd29896bcf4aca37d101d74267d000f57f638a4a01584a8e9112d8f0b`.
+
+Both home-screen widgets showed Konyaaltı, 11°C, a partly cloudy symbol, a high of 17°, a low of 9° and an update time of 19:32. The medium card also showed 0% precipitation and AQI 47. In build 15 the rounded corners clipped the city name and timestamp. At 20:15 Istanbul, the first and last letters and the full time were visible on both build 16 cards. Foreground margins in native screenshot pixels, estimated to within 2 px, were as follows.
+
+| Widget | Width × height | Left | Top | Right | Bottom |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Small | 471 × 471 | 45 | 45 | 66 | 39 |
+| Medium | 1044 × 471 | 54 | 48 | 54 | 43 |
+
+The first post-install inspection found no Nimbo-named crash report. Cropped images and native-pixel measurements are in `build/release16-qa/iphone8-plus/`. The physical iPad and paired Apple Watch checks remain open.
 
 ## Wear OS
 
