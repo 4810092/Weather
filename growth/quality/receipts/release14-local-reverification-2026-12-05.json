@@ -1,0 +1,13 @@
+{
+  "execution": "local-independent-reverification",
+  "performed_on": "2026-12-05",
+  "hosted_candidate_run": 47499128377,
+  "command": "scripts/verify_signed_candidate.py",
+  "exit_code": 0,
+  "artifact_sha256": {
+    "android_phone": "038409f61e06cfbbf854a1408bd4e39f071876b8e4034aca91878ac57e36482c",
+    "apple": "420c71874b76cc8e25d3c200fed6dc83fc256f35d6ae00d06ac7955e6274cf38",
+    "wear_os": "e456a75ef405203a4f4b55b64376de07d2e47f8055ef067261eef12cdf74029e"
+  },
+  "candidate_tree_sha256": "baef9e21cde1f2eb9960e44e260edac9893d99e464441df29f8748e7fac91349"
+}
