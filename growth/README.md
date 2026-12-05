@@ -6,7 +6,7 @@ The earlier signing, validation and delivery narrative below is historical; it d
 
 <!-- release-authority-current:start -->
 <!-- source_revision:64b621eaa6c37d6eeebd123b833b3e50abf44381 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release15-internal-delivery-2026-12-05.md -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=f86776e375d59df8c2771eeb736527a0599eaad4c77f486909e3df7b4ef87ea5 -->

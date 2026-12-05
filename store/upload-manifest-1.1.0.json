@@ -26,7 +26,7 @@
       "source_sync": "verified-current",
       "sha256": "6f41af43df0fd544f37af9d3e7368044b4d526ec994cb54593fc9f81e9d7745d",
       "signing_evidence": "growth/quality/signed-candidate-run-47505549763.md",
-      "physical_qa_evidence": null,
+      "physical_qa_evidence": "growth/quality/release15-internal-delivery-2026-12-05.md",
       "source_sync_evidence": "growth/quality/release15-signed-source-sync-2026-12-05.md",
       "historical_candidate": null
     },
