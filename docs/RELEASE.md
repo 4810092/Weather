@@ -2,7 +2,7 @@
 
 Candidate 15 uses source `64b621eaa6c37d6eeebd123b833b3e50abf44381` for phone `1.1.0 (15)`, Wear OS `1.1.0 (1000015)`, and Apple `1.1.0 (15)`. All three artifacts passed protected signing and independent verification. [Build 15 source record](../growth/quality/release15-source-2026-12-05.md)
 
-Google Play Internal distributes builds 15 and 1000015. Google Play updated the physical Galaxy S22 Ultra from 12 to 15. Internal TestFlight delivery awaits Transporter authentication. [Internal delivery and runtime evidence](../growth/quality/release15-internal-delivery-2026-12-05.md)
+Google Play Internal distributes builds 15 and 1000015. Google Play updated the physical Galaxy S22 Ultra from 12 to 15. App Store Connect accepted iOS 1.1.0 (15) on December 5 and completed processing. TestFlight notified the existing tester that build 15 was available to install on iOS and watchOS. [Internal delivery and runtime evidence](../growth/quality/release15-internal-delivery-2026-12-05.md)
 
 ## Historical build 12 checkpoint
 
