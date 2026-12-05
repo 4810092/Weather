@@ -1,18 +1,18 @@
 # Release QA matrix
 
-Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent byte verification passed for all three artifacts. Both Google Play Internal tracks and internal TestFlight received build 16. The Galaxy S22 Ultra updated through Play. Distribution-device checks continue. [Internal delivery](../growth/quality/release16-internal-delivery-2026-12-05.md) [Signing evidence](../growth/quality/signed-candidate-run-47535534862.md) [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
+Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and distribution checks are pending. Build 16 is the latest internally delivered set. [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
 
 Candidate status as of December 5, 2026.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=3d39722402d4f03c6aa793a5c5e207640254326613af3cc6c924b75a49242832 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9716c787c145fba382df04c06160f98a742b8422a02cb1bc432e39b5376db031 -->
+<!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=b69a175fb44006b463cc5dc0a3a2e4f570131bb93575174439b0a7e423249280 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=d01bc888a0b286406dcb9c8c18c191c26c419c582356fefa180ff5fe5d808f8d -->
 <!-- release-authority-current:end -->
 
 Build 15 corrects precipitation labels and preserves missing probabilities. Signing and independent verification passed. Distribution acceptance remains **BLOCKED**.
@@ -34,9 +34,9 @@ remain exact.
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (16)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Wear OS | `1.1.0 (1000016)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: blocked` | **BLOCKED** |
-| Apple app/widget/watch | `1.1.0 (16)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: blocked` | **BLOCKED** |
+| Android phone/tablet | `1.1.0 (17)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.1.0 (1000017)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.1.0 (17)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -145,6 +145,17 @@ The historical build 15 matrix below records the previous device observations. T
 
 ### Required current physical matrix
 
+| Surface | Build 17 acceptance | Status |
+| --- | --- | --- |
+| Android phone and tablet | Play distribution install, forecast, widget, accessibility and background health | Pending signed candidate and distribution-device checks. |
+| Wear OS | Distribution install and paired forecast transfer | Pending signed candidate and paired hardware. |
+| iPhone and iPad | Home widget and app select the same hour after half past and at the hour boundary, plus background refresh and crash inspection | Regression covered locally. TestFlight and physical checks pending. |
+| Apple Watch | Companion install and paired forecast transfer | Pending signed candidate and paired hardware. |
+
+## Historical evidence — non-transferable
+
+### Build 16 internal device matrix
+
 | Surface | Required current checks | Build 16 status |
 | --- | --- | --- |
 | Android phone | Play upgrade, current and cached forecast, widget, accessibility, background and crash inspection | **Passed on the Galaxy S22 Ultra.** The Play upgrade, live widget, share, cold launch, offline cache and online recovery passed. The scheduled worker completed and the bound widget received the cached forecast. At 200% text the forecast remained visible, and TalkBack focused consecutive hours. Device logs contained zero Nimbo crashes or ANRs during the 30-minute inspection. Play Vitals has no reportable rate yet. |
@@ -153,7 +164,6 @@ The historical build 15 matrix below records the previous device observations. T
 | Apple app and widget | TestFlight small and medium widgets, physical legacy insets, share, background, crash and accessibility | **Partial.** Two physical iPhones reported the exact TestFlight build 16. The iPhone 8 Plus rendered both widget sizes with complete labels and measured corner clearance. Physical iPad acceptance and main-app background crash inspection remain open. |
 | Apple Watch | Distribution companion install, forecast and paired handoff | **Partial.** The owner installed the companion on Apple Watch Series 5. A connected simulator pair received a fresh forecast through WatchConnectivity. Physical handoff verification is pending. |
 
-## Historical evidence — non-transferable
 
 ### Build 15 internal device matrix
 

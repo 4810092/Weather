@@ -1,6 +1,6 @@
 # Nimbo Uzbekistan growth implementation
 
-Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent byte verification passed for all three artifacts. Both Google Play Internal tracks and internal TestFlight received build 16. The Galaxy S22 Ultra updated through Play. Distribution-device checks continue. [Internal delivery](../growth/quality/release16-internal-delivery-2026-12-05.md) [Signing evidence](../growth/quality/signed-candidate-run-47535534862.md) [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
+Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and distribution checks are pending. Build 16 is the latest internally delivered set. [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
@@ -9,12 +9,12 @@ Target checkpoint: February 28, 2027
 Current decision: **HOLD ACQUISITION**
 
 <!-- release-authority-current:start -->
-<!-- source_revision:7682ea5c8e1baf70b7ade74260ec041415f1151d -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release16-internal-delivery-2026-12-05.md -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=3d39722402d4f03c6aa793a5c5e207640254326613af3cc6c924b75a49242832 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=9716c787c145fba382df04c06160f98a742b8422a02cb1bc432e39b5376db031 -->
+<!-- source_revision:9122cee872c25befacbb1d48262e492f27db5077 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=b69a175fb44006b463cc5dc0a3a2e4f570131bb93575174439b0a7e423249280 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=d01bc888a0b286406dcb9c8c18c191c26c419c582356fefa180ff5fe5d808f8d -->
 <!-- release-authority-current:end -->
 
 The historical September 28 checkpoint bound source

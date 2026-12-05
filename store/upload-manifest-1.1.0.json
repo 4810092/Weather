@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "release": "1.1.0",
-  "source_revision": "7682ea5c8e1baf70b7ade74260ec041415f1151d",
+  "source_revision": "9122cee872c25befacbb1d48262e492f27db5077",
   "prepared_on": "2026-12-05",
   "status": "draft-blocked",
   "metadata": "store/metadata.json",
@@ -21,34 +21,55 @@
   },
   "artifacts": {
     "android_phone": {
-      "filename": "nimbo-phone-1.1.0-vc16.aab",
-      "version_code": 16,
-      "source_sync": "verified-current",
-      "sha256": "afdee0578535658115cd87482b889a385fbefb7947b7000fa44191f2ed711f86",
-      "signing_evidence": "growth/quality/signed-candidate-run-47535534862.md",
-      "physical_qa_evidence": "growth/quality/release16-internal-delivery-2026-12-05.md",
-      "source_sync_evidence": "growth/quality/release16-signed-source-sync-2026-12-05.md",
-      "historical_candidate": null
+      "filename": "nimbo-phone-1.1.0-vc17.aab",
+      "version_code": 17,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
+      "physical_qa_evidence": null,
+      "source_sync_evidence": "growth/quality/release17-widget-hour-2026-12-05.md",
+      "historical_candidate": {
+        "filename": "nimbo-phone-1.1.0-vc16.aab",
+        "version_code": 16,
+        "sha256": "afdee0578535658115cd87482b889a385fbefb7947b7000fa44191f2ed711f86",
+        "signing_evidence": "growth/quality/signed-candidate-run-47535534862.md",
+        "physical_qa_evidence": "growth/quality/release16-internal-delivery-2026-12-05.md",
+        "status": "historical-superseded"
+      }
     },
     "wear_os": {
-      "filename": "nimbo-wear-1.1.0-vc1000016.aab",
-      "version_code": 1000016,
-      "source_sync": "verified-current",
-      "sha256": "af95dafc271a6133f19e55557199383e1cde5d87a2fd7f71a25ff91d207de2b3",
-      "signing_evidence": "growth/quality/signed-candidate-run-47535534862.md",
+      "filename": "nimbo-wear-1.1.0-vc1000017.aab",
+      "version_code": 1000017,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release16-signed-source-sync-2026-12-05.md",
-      "historical_candidate": null
+      "source_sync_evidence": "growth/quality/release17-widget-hour-2026-12-05.md",
+      "historical_candidate": {
+        "filename": "nimbo-wear-1.1.0-vc1000016.aab",
+        "version_code": 1000016,
+        "sha256": "af95dafc271a6133f19e55557199383e1cde5d87a2fd7f71a25ff91d207de2b3",
+        "signing_evidence": "growth/quality/signed-candidate-run-47535534862.md",
+        "physical_qa_evidence": null,
+        "status": "historical-superseded"
+      }
     },
     "apple": {
       "filename": "Nimbo.ipa",
-      "build": 16,
-      "source_sync": "verified-current",
-      "sha256": "ab98776dd29896bcf4aca37d101d74267d000f57f638a4a01584a8e9112d8f0b",
-      "signing_evidence": "growth/quality/signed-candidate-run-47535534862.md",
-      "physical_qa_evidence": "growth/quality/release16-internal-delivery-2026-12-05.md",
-      "source_sync_evidence": "growth/quality/release16-signed-source-sync-2026-12-05.md",
-      "historical_candidate": null
+      "build": 17,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
+      "physical_qa_evidence": null,
+      "source_sync_evidence": "growth/quality/release17-widget-hour-2026-12-05.md",
+      "historical_candidate": {
+        "filename": "Nimbo.ipa",
+        "build": 16,
+        "sha256": "ab98776dd29896bcf4aca37d101d74267d000f57f638a4a01584a8e9112d8f0b",
+        "signing_evidence": "growth/quality/signed-candidate-run-47535534862.md",
+        "physical_qa_evidence": "growth/quality/release16-internal-delivery-2026-12-05.md",
+        "status": "historical-superseded"
+      }
     }
   },
   "listing_payloads": [
@@ -145,8 +166,9 @@
     }
   ],
   "blocking_gates": [
+    "Protected signing and independent byte verification of all three build 17 artifacts",
     "Current-source Android phone, tablet and Wear runtime checks and post-delivery Vitals before production",
-    "Apple 1.1.0 (16) distribution widget, background refresh and crash checks before publication",
+    "Apple 1.1.0 (17) distribution widget, background refresh and crash checks before publication",
     "App Store base 1.1.0 keyword approval before CPP keyword assignment"
   ],
   "boundary": "This manifest resolves local inputs only. It is not proof of upload, review, publication, or public availability."

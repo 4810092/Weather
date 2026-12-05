@@ -1,6 +1,6 @@
 # Store release material
 
-Candidate 16 uses source `7682ea5c8e1baf70b7ade74260ec041415f1151d` for phone `1.1.0 (16)`, Wear OS `1.1.0 (1000016)`, and Apple `1.1.0 (16)`. Protected signing and independent byte verification passed for all three artifacts. Both Google Play Internal tracks and internal TestFlight received build 16. The Galaxy S22 Ultra updated through Play. Distribution-device checks continue. [Internal delivery](../growth/quality/release16-internal-delivery-2026-12-05.md) [Signing evidence](../growth/quality/signed-candidate-run-47535534862.md) [Build 16 widget checks](../growth/quality/release16-widget-source-2026-12-05.md)
+Candidate 17 uses source `9122cee872c25befacbb1d48262e492f27db5077` for phone `1.1.0 (17)`, Wear OS `1.1.0 (1000017)`, and Apple `1.1.0 (17)`. Its iOS widget uses the forecast for the current hour through the final minute. Protected signing and distribution checks are pending. Build 16 is the latest internally delivered set. [Build 17 regression evidence](../growth/quality/release17-widget-hour-2026-12-05.md) · [Build 16 device checks](../growth/quality/release16-internal-delivery-2026-12-05.md)
 
 This directory contains version-controlled metadata, declarations, artwork,
 production-UI screenshots, and draft growth creatives for Nimbo. Store consoles

@@ -5,7 +5,7 @@
     "ios_crash_gate": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "The iPhone 8 Plus on TestFlight 16 had no Nimbo-named report at its initial post-install inspection. A physical main-app background refresh callback and follow-up crash inspection remain open. Build 9 previously crashed in background refresh. See growth/quality/release16-internal-delivery-2026-12-05.md."
+      "reason": "Build 16 scheduled a main-app background refresh and passed a bounded physical crash inspection. Build 17 needs a distribution-device main-app callback and crash follow-up. Historical build 9 crashed during background refresh. See growth/quality/release16-internal-delivery-2026-12-05.md."
     },
     "open_meteo_promotion_clearance": {
       "status": "pass",
@@ -15,18 +15,18 @@
     "android_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "The Galaxy S22 Ultra received Play build 16, preserving Tashkent and the app identity. The live One UI widget, share preview, cold launch, offline cache and online recovery passed. Physical tablet use, paired Wear transfer and post-delivery Vitals remain open. See growth/quality/release16-internal-delivery-2026-12-05.md."
+      "reason": "The Galaxy S22 Ultra passed the build 16 Play phone checks. Build 17 needs current distribution-device phone, tablet, paired Wear and available Vitals evidence. See growth/quality/release16-internal-delivery-2026-12-05.md."
     },
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "TestFlight 16 and the product revision were confirmed on iPhone 8 Plus and iPhone 14 Pro. Both legacy widgets passed physical inset checks. The iPad and paired-watch acceptance remains incomplete. See growth/quality/release16-internal-delivery-2026-12-05.md."
+      "reason": "Build 16 fixed the physical widget insets on iPhone 8 Plus, but its autonomous widget selected the next hourly forecast after the half-hour. Build 17 corrects this locally and needs distribution-device parity, iPad and paired-watch acceptance. See growth/quality/release17-widget-hour-2026-12-05.md."
     },
     "release_artifact_source_sync": {
-      "status": "pass",
+      "status": "blocked",
       "blocks_publication": true,
-      "source_revision": "7682ea5c8e1baf70b7ade74260ec041415f1151d",
-      "reason": "Protected signing run 47535534862 and independent local byte verification confirmed phone 16, Wear 1000016 and Apple build 16 from 7682ea5c8e1baf70b7ade74260ec041415f1151d. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. The upload manifest records all three verified files as one atomic 3/3 artifact set. See growth/quality/signed-candidate-run-47535534862.md."
+      "source_revision": "9122cee872c25befacbb1d48262e492f27db5077",
+      "reason": "Product revision 9122cee872c25befacbb1d48262e492f27db5077 defines phone 17, Wear 1000017 and Apple 17. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification of the complete set are pending. Build 16 files and device checks remain historical. See growth/quality/release17-widget-hour-2026-12-05.md."
     },
     "domain_activation": {
       "status": "pass",
@@ -40,5 +40,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Public acquisition remains on hold. Build 16 is available through both Google Play Internal tracks and internal TestFlight. Distribution-device acceptance is incomplete."
+  "scale_status_reason": "Public acquisition remains on hold while build 17 awaits signing and distribution-device verification."
 }
