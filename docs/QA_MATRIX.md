@@ -145,10 +145,10 @@ The historical build 15 matrix below records the previous device observations. T
 
 | Surface | Build 19 acceptance | Status |
 | --- | --- | --- |
-| Android phone and tablet | Upgrade, current forecast and AQI at the hour change, spoken units, widget, sharing and background health | Awaiting signed artifacts and candidate runtime observations. |
-| Wear OS | Distribution install and fresh forecast transfer over a paired Data Layer | Awaiting the signed candidate and paired transfer. |
-| iPhone and iPad | Hour transition in the app, home widget, sharing, natural main-app refresh and crash inspection | Awaiting the signed candidate and distribution follow-up. |
-| Apple Watch | Companion install and fresh paired forecast handoff | Awaiting the signed candidate and paired transfer. |
+| Android phone and tablet | Upgrade, current forecast and AQI at the hour change, spoken units, widget, sharing and background health | The offline API 24 upgrade retained Tashkent and its cached forecast. API 36 emulators passed the signed-bundle share, tablet layout, widget and tap checks. Physical-device and post-delivery Vitals checks are open. |
+| Wear OS | Distribution install and fresh forecast transfer over a paired Data Layer | A watch emulator launched the signed-bundle APK with its own test certificate and rendered the unpaired prompt and precipitation fixture. A fresh paired transfer from the distributed phone is open. |
+| iPhone and iPad | Hour transition in the app, home widget, sharing, natural main-app refresh and crash inspection | The source-matched iPhone and iPad simulator upgrades retained their cities. The iPad share preview and home widget matched the app, and tapping the widget opened the saved city. Distribution-device background and crash checks are open. |
+| Apple Watch | Companion install and fresh paired forecast handoff | On the paired simulators the watch initially received Tashkent without AQI. An ordinary refresh delivered all nine fields including AQI 113 within 11 seconds. The return to Samarkand transferred all fields. Physical companion acceptance is open. |
 
 ## Historical evidence — non-transferable
 
