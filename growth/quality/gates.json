@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "gates": {
     "ios_crash_gate": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 19 removes the shared file lock identified in two iPhone 8 Plus widget terminations. The corrected distribution build needs a natural background run and subsequent crash inspection. See growth/quality/release19-widget-suspension-2026-12-06.md."
+      "reason": "The corrected iPhone 8 Plus widget committed a natural background forecast. Subsequent device inspection found zero build-19 reports and four retained build-16 reports. The separate main-app background path and follow-up crash check remain open. See growth/quality/release19-widget-suspension-2026-12-06.md."
     },
     "open_meteo_promotion_clearance": {
       "status": "pass",
@@ -15,12 +15,12 @@
     "android_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 19 requires source-matched phone, tablet and Wear verification and post-delivery Vitals. Its Android application change from 18 is the package version code. See growth/quality/release19-widget-suspension-2026-12-06.md."
+      "reason": "Build 19 passed source-matched phone, tablet and Wear runtime checks, including the Galaxy S22 Ultra’s scheduled refresh and delivery to Wear OS before the next phone launch. The complete post-delivery UZ crash and ANR measurements remain pending. See growth/quality/release19-widget-suspension-2026-12-06.md."
     },
     "ios_physical_smoke": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "Build 19 requires acceptance of the shared forecast, widget, share sheet and watch handoff. See growth/quality/release19-widget-suspension-2026-12-06.md."
+      "reason": "Both physical iPhones confirmed TestFlight 19. The iPhone 8 Plus widgets refreshed naturally and the physical Apple Watch forecast matched the paired phone. The iPad simulator passed share and widget checks. The distribution main app still needs an OS-scheduled refresh and a subsequent crash inspection. See growth/quality/release19-widget-suspension-2026-12-06.md."
     },
     "release_artifact_source_sync": {
       "status": "pass",
@@ -40,5 +40,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Build 19 passed signing and independent verification. Public acquisition remains on hold pending distribution-device checks."
+  "scale_status_reason": "Public acquisition remains on hold while the Apple main-app background check and Google post-delivery UZ Vitals are pending."
 }
