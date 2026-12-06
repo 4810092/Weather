@@ -162,9 +162,9 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "blocked",
-        "status": "fail",
-        "reason": "Product source 1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 defines phone 19, Wear 1000019 and Apple 19. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification are pending. See growth/quality/release19-widget-suspension-2026-12-06.md."
+        "actual": "pass",
+        "status": "pass",
+        "reason": "Protected signing run 47679595698 and independent local byte verification confirmed the atomic 3/3 artifact set for phone 19, Wear 1000019 and Apple build 19 from 1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47679595698.md."
       },
       {
         "id": "android_physical_smoke",

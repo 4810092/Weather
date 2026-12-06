@@ -124,8 +124,10 @@
     },
     {
       "id": "candidate_artifact_boundary",
-      "claim": "Source 1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 defines phone 1.1.0 (19), Wear OS 1.1.0 (1000019), and Apple 1.1.0 (19). Protected signing and independent byte verification are pending. Previous signing records cover build 18. Separate evidence covers emulator/simulator runtime QA, Google Play Internal delivery, App Store review, post-delivery Vitals, crash close-out, production release, public availability, and rank impact.",
+      "claim": "Source 1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 defines phone 1.1.0 (19), Wear OS 1.1.0 (1000019), and Apple 1.1.0 (19). Protected distribution signing and independent verification passed for all three artifacts. Previous signing records cover build 18. Separate evidence covers emulator/simulator runtime QA, Google Play Internal delivery, App Store review, post-delivery Vitals, crash close-out, production release, public availability, and rank impact.",
       "evidence": [
+        "growth/quality/signed-candidate-run-47679595698.md",
+        "growth/quality/release19-signed-source-sync-2026-12-06.md",
         "growth/quality/release19-widget-suspension-2026-12-06.md",
         "growth/quality/signed-candidate-run-47612374405.md",
         "growth/quality/release18-signed-source-sync-2026-12-06.md",
@@ -166,12 +168,6 @@
     }
   ],
   "blockers": [
-    {
-      "id": "release_artifact_source_sync",
-      "blocker_type": "operational_gate",
-      "status": "blocked",
-      "evidence": "growth/quality/gates.json"
-    },
     {
       "id": "ios_crash_gate",
       "blocker_type": "operational_gate",
