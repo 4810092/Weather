@@ -23,53 +23,32 @@
     "android_phone": {
       "filename": "nimbo-phone-1.1.0-vc18.aab",
       "version_code": 18,
-      "source_sync": "blocked",
-      "sha256": null,
-      "signing_evidence": null,
+      "source_sync": "verified-current",
+      "sha256": "4347d0ca3adb84d9e095d749447380b464c284137669e223784d03743757feb0",
+      "signing_evidence": "growth/quality/signed-candidate-run-47612374405.md",
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release18-forecast-hour-2026-12-06.md",
-      "historical_candidate": {
-        "filename": "nimbo-phone-1.1.0-vc17.aab",
-        "version_code": 17,
-        "sha256": "921d400cf5a76577d1c8118ca3a7f9c7e540c234c9f498a53ca2c2d4f67f91ce",
-        "signing_evidence": "growth/quality/signed-candidate-run-47553158137.md",
-        "physical_qa_evidence": "growth/quality/release17-internal-delivery-2026-12-05.md",
-        "status": "historical-superseded"
-      }
+      "source_sync_evidence": "growth/quality/release18-signed-source-sync-2026-12-06.md",
+      "historical_candidate": null
     },
     "wear_os": {
       "filename": "nimbo-wear-1.1.0-vc1000018.aab",
       "version_code": 1000018,
-      "source_sync": "blocked",
-      "sha256": null,
-      "signing_evidence": null,
+      "source_sync": "verified-current",
+      "sha256": "6880d5db97942c1080959d2227fd541b51885b0fe612da7e33596c86eddd237d",
+      "signing_evidence": "growth/quality/signed-candidate-run-47612374405.md",
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release18-forecast-hour-2026-12-06.md",
-      "historical_candidate": {
-        "filename": "nimbo-wear-1.1.0-vc1000017.aab",
-        "version_code": 1000017,
-        "sha256": "de6e85018cf1654ad389115e58fbce620f61fd39ea4e9d7890b259c8e8bf9cf8",
-        "signing_evidence": "growth/quality/signed-candidate-run-47553158137.md",
-        "physical_qa_evidence": "growth/quality/release17-internal-delivery-2026-12-05.md",
-        "status": "historical-superseded"
-      }
+      "source_sync_evidence": "growth/quality/release18-signed-source-sync-2026-12-06.md",
+      "historical_candidate": null
     },
     "apple": {
       "filename": "Nimbo.ipa",
       "build": 18,
-      "source_sync": "blocked",
-      "sha256": null,
-      "signing_evidence": null,
+      "source_sync": "verified-current",
+      "sha256": "348b7ad64b0610a798ccfed2ae7d42a4aee3b40e6f0c1982ce5258e7d3e9a951",
+      "signing_evidence": "growth/quality/signed-candidate-run-47612374405.md",
       "physical_qa_evidence": null,
-      "source_sync_evidence": "growth/quality/release18-forecast-hour-2026-12-06.md",
-      "historical_candidate": {
-        "filename": "Nimbo.ipa",
-        "build": 17,
-        "sha256": "7e72b05ff2a84a6e82794eb45cce488f27b733e55606a8126096371444c61cc4",
-        "signing_evidence": "growth/quality/signed-candidate-run-47553158137.md",
-        "physical_qa_evidence": "growth/quality/release17-internal-delivery-2026-12-05.md",
-        "status": "historical-superseded"
-      }
+      "source_sync_evidence": "growth/quality/release18-signed-source-sync-2026-12-06.md",
+      "historical_candidate": null
     }
   },
   "listing_payloads": [
@@ -166,7 +145,6 @@
     }
   ],
   "blocking_gates": [
-    "Protected signing and independent byte verification of all three build 18 artifacts",
     "Current-source Android phone, tablet and Wear runtime checks and post-delivery Vitals before production",
     "Apple 1.1.0 (18) distribution widget, background refresh and crash checks before publication",
     "App Store base 1.1.0 keyword approval before CPP keyword assignment"

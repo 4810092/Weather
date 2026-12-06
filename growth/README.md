@@ -1,14 +1,14 @@
 # Nimbo growth operations
 
-Candidate 18 uses source `f576036125913613f5ea53198cbdddcc5189cf6a` for phone `1.1.0 (18)`, Wear OS `1.1.0 (1000018)`, and Apple `1.1.0 (18)`. The current hour and air quality use one forecast observation time. Hourly accessibility labels follow the quantity in the selected language. Build 18 awaits signing and distribution checks. Build 17 is available on Google Play Internal and internal TestFlight. [Build 18 source](quality/release18-forecast-hour-2026-12-06.md) [Build 17 internal delivery](quality/release17-internal-delivery-2026-12-05.md)
+Candidate 18 uses source `f576036125913613f5ea53198cbdddcc5189cf6a` for phone `1.1.0 (18)`, Wear OS `1.1.0 (1000018)`, and Apple `1.1.0 (18)`. The current hour and air quality use one forecast observation time. Hourly accessibility labels follow the quantity in the selected language. Protected signing and independent byte verification passed for all three artifacts. Build 18 store delivery and distribution-device checks are pending. [Signing evidence](quality/signed-candidate-run-47612374405.md) Build 17 is available on Google Play Internal and internal TestFlight. [Build 18 source](quality/release18-forecast-hour-2026-12-06.md) [Build 17 internal delivery](quality/release17-internal-delivery-2026-12-05.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:f576036125913613f5ea53198cbdddcc5189cf6a -->
-<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=677a5e2cc69fe741879b269d50e36082894387db5605f18408f661065b3f3890 -->
 <!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=725a6b43e501c1c0806f538b429f179a1028f32b973d6ffe4818a5ce4e3dd634 -->
 <!-- release-authority-current:end -->
