@@ -16,6 +16,10 @@ Separate API 36 phone, tablet and Wear emulators used APKs generated from the in
 
 The release iPhone and iPad simulators upgraded in place. On iPad, the widget showed Tashkent, 1°C, 0% precipitation and AQI 113. Opening it returned to the saved city, and the system share preview matched the app. On a separate paired simulator the watch initially received Tashkent without its AQI. A normal phone refresh then delivered the complete nine-field forecast to the watch within 11 seconds. Switching back to Samarkand transferred the full forecast with AQI 59. The simulator results and timestamps are in `build/release19-qa/`.
 
+At 21:30 Istanbul, the iPhone simulator’s home widget received its background URL session callback and committed an updated Samarkand forecast. It showed 1°C, precipitation 0% and AQI 59 without opening Nimbo. The final shared snapshot and the rendered widget agreed. The prior forecast had last updated at 20:30.
+
+At the local midnight transition in Uzbekistan, the Play-signed phone APK on API 36 advanced the Tashkent forecast from December 6 at 23:00 to December 7 at 00:00. The AQI reading changed from 114 to 115. Temperature stayed at 33°F in both the main reading and the selected hour. The 2,204-second observation window contained no Nimbo crash or ANR in the device logs. On the source-matched iPhone simulator, all six Samarkand samples used the same hour for the main temperature, hourly forecast and AQI. Both dates matched the corresponding local database rows. These checks are recorded under `build/release19-qa/play-phone/`, `iphone-hour/` and `ios/`.
+
 ## Store delivery and review on December 6
 
 Times below are local to Istanbul. Apple Transporter delivered 1.1.0 (19) at 21:08. TestFlight confirmed availability for iOS and watchOS at 21:17. Apple Developer Relations confirmed successful delivery and warned that the iOS 27 SDK will be required from April 2027. Build 19 uses the iOS 26.5 SDK.
