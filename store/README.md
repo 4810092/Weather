@@ -1,6 +1,6 @@
 # Store release material
 
-Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Protected signing and independent byte verification passed for all three artifacts. Build 19 store delivery and distribution-device checks are pending. [Signing evidence](../growth/quality/signed-candidate-run-47679595698.md) [Build 19 source](../growth/quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](../growth/quality/signed-candidate-run-47612374405.md)
+Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Protected signing and independent byte verification passed for all three artifacts. Build 19 is available in Google Play Internal and internal TestFlight. Apple and Google received the production review submissions on December 6. Distribution health checks and public release are pending. [Signing evidence](../growth/quality/signed-candidate-run-47679595698.md) [Build 19 source](../growth/quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](../growth/quality/signed-candidate-run-47612374405.md)
 
 This directory contains version-controlled metadata, declarations, artwork,
 production-UI screenshots, and draft growth creatives for Nimbo. Store consoles
