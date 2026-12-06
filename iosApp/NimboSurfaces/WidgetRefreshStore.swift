@@ -84,8 +84,7 @@ private struct WidgetDiskState: Codable {
     var lastEventAt: Int64?
 }
 
-/// All host/extension reads, claims and commits share this lock and one atomic file.
-/// Never hold the lock across a network request or a Kotlin callback.
+/// The host and widget coordinate changes to the same atomically replaced file.
 final class WidgetRefreshStore: @unchecked Sendable {
     static let appGroup = "group.uz.ganikhodjaev.weather"
     static let shared = WidgetRefreshStore(
@@ -95,7 +94,6 @@ final class WidgetRefreshStore: @unchecked Sendable {
         legacyDefaults: UserDefaults(suiteName: appGroup)
     )
     static let refreshInterval: TimeInterval = 60 * 60
-    private static let processLock = NSRecursiveLock()
     private let directory: URL?
     private let legacyDefaults: UserDefaults?
     private let currentDate: @Sendable () -> Date
@@ -112,8 +110,8 @@ final class WidgetRefreshStore: @unchecked Sendable {
 
     func readState(now: Date = .now, legacyDefaults: UserDefaults? = nil) -> SurfaceWeatherState {
         do {
-            return try access { state, exists in
-                if exists && state.hasConfigured {
+            return try access { state in
+                if state.hasConfigured {
                     return SurfaceWeatherStateReader.state(for: state.snapshot, now: now)
                 }
                 return SurfaceWeatherStateReader.read(
@@ -127,7 +125,7 @@ final class WidgetRefreshStore: @unchecked Sendable {
     }
 
     func nextRefreshDate(now: Date = .now) -> Date {
-        (try? access { state, _ in
+        (try? access { state in
             let attemptedAt = state.config.flatMap { state.attempts[$0.attemptKey]?.attemptedAt }
             let last = max(TimeInterval(attemptedAt ?? 0), state.snapshot?.updatedAt.timeIntervalSince1970 ?? 0)
             let next = last + Self.refreshInterval
@@ -360,7 +358,7 @@ final class WidgetRefreshStore: @unchecked Sendable {
     }
 
     private func mutate<T>(_ block: (inout WidgetDiskState) throws -> T) throws -> T {
-        try locked { url in
+        try coordinateWrite { url in
             var state = try read(url)
             let result = try block(&state)
             let encoder = JSONEncoder()
@@ -377,8 +375,10 @@ final class WidgetRefreshStore: @unchecked Sendable {
         }
     }
 
-    private func access<T>(_ block: (WidgetDiskState, Bool) throws -> T) throws -> T {
-        try locked { url in try block(read(url), FileManager.default.fileExists(atPath: url.path)) }
+    private func access<T>(_ block: (WidgetDiskState) throws -> T) throws -> T {
+        guard let directory else { throw StoreError.unavailable }
+        // Writers replace this file atomically. A reader gets one complete version.
+        return try block(read(directory.appendingPathComponent("weather-refresh-v1.json")))
     }
 
     private func read(_ url: URL) throws -> WidgetDiskState {
@@ -392,18 +392,21 @@ final class WidgetRefreshStore: @unchecked Sendable {
         return state
     }
 
-    private func locked<T>(_ body: (URL) throws -> T) throws -> T {
-        Self.processLock.lock()
-        defer { Self.processLock.unlock() }
+    private func coordinateWrite<T>(_ body: (URL) throws -> T) throws -> T {
         guard let directory else { throw StoreError.unavailable }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let lockURL = directory.appendingPathComponent("weather-refresh-v1.lock")
-        let descriptor = open(lockURL.path, O_CREAT | O_RDWR, S_IRUSR | S_IWUSR)
-        guard descriptor >= 0 else { throw StoreError.unavailable }
-        defer { close(descriptor) }
-        guard flock(descriptor, LOCK_EX) == 0 else { throw StoreError.unavailable }
-        defer { flock(descriptor, LOCK_UN) }
-        return try body(directory.appendingPathComponent("weather-refresh-v1.json"))
+        let url = directory.appendingPathComponent("weather-refresh-v1.json")
+        let coordinator = NSFileCoordinator(filePresenter: nil)
+        var coordinationError: NSError?
+        var result: Result<T, Error>?
+        // WidgetKit can suspend the extension even during a background URLSession callback.
+        // File coordination serializes host and widget commits without an app-owned file lock.
+        coordinator.coordinate(writingItemAt: url, options: .forReplacing, error: &coordinationError) { url in
+            result = Result { try body(url) }
+        }
+        if let coordinationError { throw coordinationError }
+        guard let result else { throw StoreError.unavailable }
+        return try result.get()
     }
 
     private enum StoreError: Error { case invalid, unavailable }

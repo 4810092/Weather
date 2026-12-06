@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import WidgetKit
 
 /// Owns the background URLSession used by the widget extension.  A background
@@ -12,6 +13,7 @@ final class WidgetBackgroundSession: NSObject, URLSessionDownloadDelegate, @unch
     static let appGroup = "group.uz.ganikhodjaev.weather"
     static let maximumResponseBytes = 2 * 1024 * 1024
 
+    private let logger = Logger(subsystem: "uz.ganikhodjaev.weather", category: "WidgetRefresh")
     private let store = WidgetRefreshStore.shared
     private let lock = NSLock()
     private let delegateQueue: OperationQueue = {
@@ -52,6 +54,7 @@ final class WidgetBackgroundSession: NSObject, URLSessionDownloadDelegate, @unch
             DispatchQueue.main.async(execute: DispatchWorkItem(block: completion))
             return
         }
+        logger.info("Widget background URL session events received")
         lock.lock()
         backgroundEventsCompletion = completion
         lock.unlock()
@@ -132,6 +135,7 @@ final class WidgetBackgroundSession: NSObject, URLSessionDownloadDelegate, @unch
         lock.unlock()
         guard inserted else { return }
         if store.recordDownload(ticket: metadata.ticket, kind: metadata.kind, data: data) {
+            logger.info("Widget forecast committed")
             WidgetCenter.shared.reloadTimelines(ofKind: "NimboWeather")
         }
     }

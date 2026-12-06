@@ -28,6 +28,18 @@ final class WidgetRefreshStoreTests: XCTestCase {
         XCTAssertGreaterThan(store.nextRefreshDate(now: now), now)
     }
 
+    func testRefreshSurvivesAnUnavailableLegacyLockFile() throws {
+        // Previous versions needed to open this path for every read and write.
+        let legacyLock = directory.appendingPathComponent("weather-refresh-v1.lock")
+        try FileManager.default.createDirectory(at: legacyLock, withIntermediateDirectories: true)
+        try configure()
+        let ticket = try XCTUnwrap(store.beginRefresh(now: now))
+        XCTAssertTrue(store.recordDownload(ticket: ticket, kind: .forecast, data: forecast(), now: now))
+        let reopened = WidgetRefreshStore(directory: directory)
+        XCTAssertEqual(reopened.readState(now: now).snapshot?.temperature, 24)
+        XCTAssertNil(reopened.beginRefresh(now: now))
+    }
+
     func testConcurrentHostAndWidgetShareOneDurableClaim() throws {
         try configure()
         let stores = (0..<20).map { _ in WidgetRefreshStore(directory: directory) }
