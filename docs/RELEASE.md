@@ -1,6 +1,6 @@
 # Release process
 
-Candidate 18 uses source `f576036125913613f5ea53198cbdddcc5189cf6a` for phone `1.1.0 (18)`, Wear OS `1.1.0 (1000018)`, and Apple `1.1.0 (18)`. The current hour and air quality use one forecast observation time. Hourly accessibility labels follow the quantity in the selected language. Protected signing and independent byte verification passed for all three artifacts. Build 18 store delivery and distribution-device checks are pending. [Signing evidence](../growth/quality/signed-candidate-run-47612374405.md) Build 17 is available on Google Play Internal and internal TestFlight. [Build 18 source](../growth/quality/release18-forecast-hour-2026-12-06.md) [Build 17 internal delivery](../growth/quality/release17-internal-delivery-2026-12-05.md)
+Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Build 19 awaits signing and distribution checks. [Build 19 source](../growth/quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](../growth/quality/signed-candidate-run-47612374405.md)
 
 The previous Google Play Internal releases were 15 and 1000015. Google Play updated the physical Galaxy S22 Ultra from 12 to 15. App Store Connect accepted iOS 1.1.0 (15) on December 5 and completed processing. TestFlight notified the existing tester that build 15 was available to install on iOS and watchOS. The installed build and source revision were verified on an iPhone 8 Plus running iOS 16.7.16, where Nimbo loaded Tashkent and retained the forecast through background return and cold relaunch. [Internal delivery and runtime evidence](../growth/quality/release15-internal-delivery-2026-12-05.md)
 
@@ -47,12 +47,12 @@ availability. Natural iPhone widget completion and a fresh crash window remain
 required before public release.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:f576036125913613f5ea53198cbdddcc5189cf6a -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=677a5e2cc69fe741879b269d50e36082894387db5605f18408f661065b3f3890 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=725a6b43e501c1c0806f538b429f179a1028f32b973d6ffe4818a5ce4e3dd634 -->
+<!-- source_revision:1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=4c3b24afc951666a8fe76fd90a0dee740f11bcdc63bfe624bf1160e7b8b90b09 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=5bc4473474eac5fd1fc4617212a59bb3c7ba8c4d6f74f77aa6367af82178f408 -->
 <!-- release-authority-current:end -->
 
 ## Nimbo 1.1.0 build-10 background-refresh correction — 2026-09-04

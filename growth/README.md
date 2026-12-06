@@ -1,16 +1,16 @@
 # Nimbo growth operations
 
-Candidate 18 uses source `f576036125913613f5ea53198cbdddcc5189cf6a` for phone `1.1.0 (18)`, Wear OS `1.1.0 (1000018)`, and Apple `1.1.0 (18)`. The current hour and air quality use one forecast observation time. Hourly accessibility labels follow the quantity in the selected language. Protected signing and independent byte verification passed for all three artifacts. Build 18 store delivery and distribution-device checks are pending. [Signing evidence](quality/signed-candidate-run-47612374405.md) Build 17 is available on Google Play Internal and internal TestFlight. [Build 18 source](quality/release18-forecast-hour-2026-12-06.md) [Build 17 internal delivery](quality/release17-internal-delivery-2026-12-05.md)
+Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Build 19 awaits signing and distribution checks. [Build 19 source](quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](quality/signed-candidate-run-47612374405.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
 <!-- release-authority-current:start -->
-<!-- source_revision:f576036125913613f5ea53198cbdddcc5189cf6a -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=677a5e2cc69fe741879b269d50e36082894387db5605f18408f661065b3f3890 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=725a6b43e501c1c0806f538b429f179a1028f32b973d6ffe4818a5ce4e3dd634 -->
+<!-- source_revision:1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=4c3b24afc951666a8fe76fd90a0dee740f11bcdc63bfe624bf1160e7b8b90b09 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=5bc4473474eac5fd1fc4617212a59bb3c7ba8c4d6f74f77aa6367af82178f408 -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the
