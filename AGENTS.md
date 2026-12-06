@@ -14,6 +14,7 @@
   canonical rank writer.
 
 - Run `scripts/auth-doctor.sh` before store, signing, GitHub Actions, or console work.
+- For browser work, use only the isolated Codex in-app browser. Complete any required manual sign-in there.
 - Use `scripts/store-api-status.sh` for credential preflight and add `--online` only for read-only App Store Connect/Google Play visibility checks.
 - Use `scripts/workflow-status.sh` for routine hosted release/signing status; it must never dispatch a workflow or read logs.
 - Prefer the protected hosted signing workflow and authenticated `gh`/store APIs. Do not use the local login Keychain when hosted signing can perform the same operation.
