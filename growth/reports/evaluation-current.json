@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "The corrected iPhone 8 Plus widget committed a natural background forecast. Subsequent device inspection found zero build-19 reports and four retained build-16 reports. The separate main-app background path and follow-up crash check remain open. See growth/quality/release19-widget-suspension-2026-12-06.md."
+        "reason": "The build-19 distribution widget and main-app background checks passed. The post-event iPhone 8 Plus scan found four historical build-16 widget reports and zero build-19 reports. The growth stability gate still requires the historical production diagnostics and source-defined post-rollout stability evidence. See growth/quality/release19-widget-suspension-2026-12-06.md and growth/quality/ios-crash-gate.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -176,9 +176,9 @@
       {
         "id": "ios_physical_smoke",
         "required": "pass",
-        "actual": "blocked",
-        "status": "fail",
-        "reason": "Both physical iPhones confirmed TestFlight 19. The iPhone 8 Plus widgets refreshed naturally and the physical Apple Watch forecast matched the paired phone. The iPad simulator passed share and widget checks. The distribution main app still needs an OS-scheduled refresh and a subsequent crash inspection. See growth/quality/release19-widget-suspension-2026-12-06.md."
+        "actual": "pass",
+        "status": "pass",
+        "reason": "Both physical iPhones confirmed TestFlight 19. The iPhone 8 Plus widgets refreshed naturally, then iOS invoked the Nimbo host at 07:34:25 Istanbul on December 7. The post-event scan found zero build-19 reports. The paired Apple Watch matched the phone forecast, and iPad simulator share and widget checks passed. See growth/quality/release19-widget-suspension-2026-12-06.md."
       },
       {
         "id": "domain_activation",

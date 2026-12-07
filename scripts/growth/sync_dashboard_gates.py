@@ -375,7 +375,11 @@ def sync(
         old_reason = row.get("evidence")
         old_next = row.get("next_action")
         new_next = old_next
-        if gate_id == "ios_crash_gate":
+        if gate_id == "ios_crash_gate" and gates["ios_physical_smoke"]["status"] == "pass":
+            row["decision"] = f"{status.upper()} · production iOS stability"
+            new_next = "Review production crash clusters and the source-defined crash-free-session percentage"
+        elif gate_id == "ios_crash_gate":
+            row["decision"] = f"{status.upper()} · distribution crash inspection"
             new_next = (
                 "Keep failed build 9 detached and unreleased; validate the current candidate's "
                 "runtime on iPhone and iPad, observe a natural OS-scheduled refresh, "

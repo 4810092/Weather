@@ -70,12 +70,24 @@ class FeaturingCandidateFreshnessTest(unittest.TestCase):
         )
 
     def test_blocker_status_must_match_canonical_gate(self) -> None:
-        gates = copy.deepcopy(self.gates)
-        gates["gates"]["ios_physical_smoke"]["status"] = "pass"
-        self.assert_rejected(
-            self.validate(gates=gates),
-            "blocker ios_physical_smoke differs",
-        )
+        gate_id = "ios_physical_smoke"
+        for status in ("pass", "blocked"):
+            with self.subTest(status=status):
+                gates = copy.deepcopy(self.gates)
+                gates["gates"][gate_id]["status"] = status
+                manifest = copy.deepcopy(self.manifest)
+                blockers = [item for item in manifest["blockers"] if item["id"] != gate_id]
+                if status == "pass":
+                    blockers.append({
+                        "id": gate_id,
+                        "status": "blocked",
+                        "evidence": "growth/quality/gates.json",
+                    })
+                manifest["blockers"] = blockers
+                self.assert_rejected(
+                    self.validate(gates=gates, manifest=manifest),
+                    f"blocker {gate_id} differs",
+                )
 
     def test_internal_delivery_cannot_be_erased(self) -> None:
         manifest = copy.deepcopy(self.manifest)

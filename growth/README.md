@@ -1,6 +1,6 @@
 # Nimbo growth operations
 
-Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Protected signing and independent byte verification passed for all three artifacts. Build 19 is available in Google Play Internal and internal TestFlight. Apple and Google received the production review submissions on December 6. Distribution health checks and public release are pending. [Signing evidence](quality/signed-candidate-run-47679595698.md) [Build 19 source](quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](quality/signed-candidate-run-47612374405.md)
+Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Protected signing and independent byte verification passed for all three artifacts. Build 19 is available in Google Play Internal and internal TestFlight. Apple and Google received the production review submissions on December 6. The Apple distribution runtime checks passed and Apple approved the submission on December 7. The Android review, post-delivery Vitals and public release remain pending. [Signing evidence](quality/signed-candidate-run-47679595698.md) [Build 19 source](quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](quality/signed-candidate-run-47612374405.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
@@ -8,9 +8,9 @@ The earlier signing, validation and delivery narrative below is historical; it d
 <!-- source_revision:1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 -->
 <!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
 <!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
 <!-- physical_gate:android_physical_smoke=blocked;reason_sha256=29dddebfb3b7b70a01633883ff84d6bb6151b646c6c9c81eaad97ddc81d07856 -->
-<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=557fca4bb552395999186b9a040bb1df87675386cfe8e8f5fd41afb590d0597d -->
+<!-- physical_gate:ios_physical_smoke=pass;reason_sha256=6240e7b2e2e25556a6c6a080b1ceb90420f230f7558d98e92abd2fad11fa5f84 -->
 <!-- release-authority-current:end -->
 
 The September 28 source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` advanced the

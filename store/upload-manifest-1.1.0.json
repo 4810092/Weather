@@ -46,7 +46,7 @@
       "source_sync": "verified-current",
       "sha256": "c35720306de30c527411f0f2af6f06e5f3f4420987f2fe19dcd45b78db56732d",
       "signing_evidence": "growth/quality/signed-candidate-run-47679595698.md",
-      "physical_qa_evidence": null,
+      "physical_qa_evidence": "growth/quality/release19-widget-suspension-2026-12-06.md",
       "source_sync_evidence": "growth/quality/release19-signed-source-sync-2026-12-06.md",
       "historical_candidate": null
     }
@@ -146,7 +146,6 @@
   ],
   "blocking_gates": [
     "Current-source Android phone, tablet and Wear runtime checks and post-delivery Vitals before production",
-    "Apple 1.1.0 (19) distribution widget, background refresh and crash checks before publication",
     "App Store base 1.1.0 keyword approval before CPP keyword assignment"
   ],
   "boundary": "This manifest resolves local inputs only. It is not proof of upload, review, publication, or public availability."

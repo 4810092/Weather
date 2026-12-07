@@ -165,12 +165,13 @@ class SyncDashboardGatesTest(unittest.TestCase):
                 "required Android runtime QA is incomplete",
                 rows["android_physical_smoke"]["decision"],
             )
+            ios_runtime_passed = canonical_gates["ios_physical_smoke"]["status"] == "pass"
             self.assertIn(
-                "natural background completion is unproved",
+                "source-current iPad Share" if ios_runtime_passed else "natural background completion is unproved",
                 rows["ios_physical_smoke"]["decision"],
             )
             self.assertIn(
-                "observe a natural OS-scheduled refresh",
+                "Review production crash clusters" if ios_runtime_passed else "observe a natural OS-scheduled refresh",
                 rows["ios_crash_gate"]["next_action"],
             )
             source_sync_status = canonical_gates[
