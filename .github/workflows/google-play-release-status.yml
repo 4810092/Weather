@@ -1,0 +1,49 @@
+name: Google Play release status
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: google-play-release-status-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.repository == '4810092/Weather' && github.ref == 'refs/heads/master' && vars.NIMBO_GOOGLE_WIF_PROVIDER != '' && vars.NIMBO_GOOGLE_WIF_SERVICE_ACCOUNT != ''
+    environment: store-readonly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [androidpublisher, playdeveloperreporting]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          workload_identity_provider: ${{ vars.NIMBO_GOOGLE_WIF_PROVIDER }}
+          service_account: ${{ vars.NIMBO_GOOGLE_WIF_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 600s
+          access_token_scopes: https://www.googleapis.com/auth/${{ matrix.scope }}
+          create_credentials_file: false
+      - name: Read Nimbo production status or aggregate tester metrics
+        env:
+          NIMBO_PLAY_STATUS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          NIMBO_PLAY_STATUS_SCOPE: ${{ matrix.scope }}
+        run: python3 -I scripts/google_play_release_status.py > "$RUNNER_TEMP/status.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nimbo-status-${{ matrix.scope }}
+          path: ${{ runner.temp }}/status.json
+          if-no-files-found: error
+          retention-days: 7

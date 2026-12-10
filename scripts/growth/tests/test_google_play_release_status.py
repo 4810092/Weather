@@ -1,0 +1,109 @@
+import contextlib
+import io
+import json
+import os
+import unittest
+import urllib.error
+from datetime import date
+from unittest.mock import MagicMock, patch
+
+from scripts import google_play_release_status as status
+
+
+def release(track, version, state):
+    return {
+        "track": track,
+        "releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_" + state,
+        "activeArtifacts": [{"versionCode": version}],
+    }
+
+
+def report_row():
+    return {
+        "aggregationPeriod": "DAILY",
+        "startTime": status.boundary(date(2026, 12, 7)),
+        "dimensions": [
+            {"dimension": "deviceType", "stringValue": "PHONE"},
+            {"dimension": "versionCode", "int64Value": "19"},
+            {"dimension": "countryCode", "stringValue": "UZ"},
+        ],
+        "metrics": [{"metric": "userPerceivedCrashRate", "decimalValue": {"value": "0"}}],
+    }
+
+
+class GooglePlayReleaseStatusTest(unittest.TestCase):
+    def setUp(self):
+        self.fresh = {"freshnessInfo": {"freshnesses": [{
+            "aggregationPeriod": "DAILY",
+            "latestEndTime": status.boundary(date(2026, 12, 9)),
+        }]}}
+
+    def test_review_state_is_bound_to_track_and_active_artifact(self):
+        previous = release("production", 13, "PUBLISHED")
+        phone = release("production", 19, "APPROVED_NOT_PUBLISHED")
+        watch = release("wear:production", 1000019, "IN_REVIEW")
+        with patch.object(status, "read_google", side_effect=[
+            {"releases": [previous, phone]}, {"releases": [watch]},
+        ]) as read:
+            result = status.production_status()
+        self.assertEqual([call.args for call in read.call_args_list], [
+            (status.PUBLISHER + "/tracks/production/releases",),
+            (status.PUBLISHER + "/tracks/wear:production/releases",),
+        ])
+        self.assertEqual(result["production"]["state"], "APPROVED_NOT_PUBLISHED")
+        self.assertEqual(result["wear:production"]["state"], "IN_REVIEW")
+        with patch.object(status, "read_google", return_value={"releases": [phone, phone]}):
+            self.assertTrue(all(item["state"] is None for item in status.production_status().values()))
+
+    def test_zero_and_missing_coverage_are_distinct(self):
+        with patch.object(status, "read_google", side_effect=[
+            self.fresh, {"rows": [report_row()]}, {},
+        ]) as read:
+            result = status.tester_rates("crashRateMetricSet", date(2026, 12, 10))
+        self.assertEqual(result["dailyPercent"], {"19": {"2026-12-07": 0.0}, "1000019": {}})
+        for call, (code, device) in zip(read.call_args_list[1:], status.TARGETS.values(), strict=True):
+            url, query = call.args
+            self.assertEqual(url, status.REPORTING + "/crashRateMetricSet:query")
+            self.assertEqual(query["userCohort"], "APP_TESTERS")
+            self.assertEqual(query["metrics"], ["userPerceivedCrashRate"])
+            self.assertEqual(query["filter"], f'countryCode = "UZ" AND versionCode = {code} AND deviceType = "{device}"')
+            self.assertEqual(query["timelineSpec"]["startTime"], status.boundary(date(2026, 12, 7)))
+            self.assertEqual(query["timelineSpec"]["endTime"], status.boundary(date(2026, 12, 9)))
+
+    def test_rejects_mixed_populations_and_partial_or_ambiguous_rows(self):
+        foreign = report_row()
+        foreign["dimensions"][-1]["stringValue"] = "TR"
+        for response in (
+            {"rows": [foreign]}, {"rows": [report_row(), report_row()]},
+            {"nextPageToken": "remaining"}, {"rows": [{**report_row(), "metrics": []}]},
+        ):
+            with self.subTest(response=response), patch.object(
+                status, "read_google", side_effect=[self.fresh, response],
+            ), self.assertRaises(ValueError):
+                status.tester_rates("crashRateMetricSet", date(2026, 12, 10))
+
+    def test_no_partial_day_or_pre_delivery_data(self):
+        with patch.object(status, "read_google", return_value=self.fresh) as read:
+            result = status.tester_rates("anrRateMetricSet", date(2026, 12, 7))
+        read.assert_called_once_with(status.REPORTING + "/anrRateMetricSet")
+        self.assertEqual(result["dailyPercent"], {"19": {}, "1000019": {}})
+
+    @patch.dict(os.environ, NIMBO_PLAY_STATUS_SCOPE="androidpublisher", NIMBO_PLAY_STATUS_TOKEN="dummy")
+    @patch("urllib.request.build_opener")
+    def test_restricts_token_destinations_and_redacts_http_errors(self, opener):
+        url = status.PUBLISHER + "/tracks/production/releases"
+        for target, body in ((url, {}), (url + "?key=bad", None), ("https://example.org", None),
+                             (status.REPORTING + "/anrRateMetricSet", None)):
+            with self.assertRaises(ValueError):
+                status.read_google(target, body)
+        opener.assert_not_called()
+        response = MagicMock(status=200)
+        response.read.return_value = json.dumps({"releases": []}).encode()
+        opener.return_value.open.return_value.__enter__.return_value = response
+        self.assertEqual(status.read_google(url), {"releases": []})
+        self.assertEqual(opener.return_value.open.call_args.args[0].get_method(), "GET")
+        self.assertIsNone(opener.call_args.args[0]().redirect_request(None, None, 302, "", {}, url))
+        opener.return_value.open.side_effect = urllib.error.HTTPError(url, 403, "dummy", {}, None)
+        with contextlib.redirect_stderr(io.StringIO()) as error:
+            self.assertEqual(status.main(), 1)
+        self.assertEqual(error.getvalue(), "Google Play status unavailable: HTTP 403\n")

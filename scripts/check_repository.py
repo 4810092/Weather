@@ -380,6 +380,14 @@ for workflow_failure in validate_google_play_vitals_workflow(
 ):
     fail(f"Google Play vitals workflow: {workflow_failure}")
 
+# The OIDC status job is manual, has no operator-supplied inputs and uses
+# separate short-lived tokens for production state and daily tester metrics.
+play_status_workflow = ROOT / ".github/workflows/google-play-release-status.yml"
+if hashlib.sha256(play_status_workflow.read_bytes()).hexdigest() != (
+    "fc368dcfc987f3d0e83d64a07cb8a20e5d9f3e4a1e6ae78678352dfa13085e4e"
+):
+    fail("Review the Google Play release status workflow before updating its digest")
+
 gradle_wrapper_properties = (
     ROOT / "gradle/wrapper/gradle-wrapper.properties"
 ).read_text(encoding="utf-8")
