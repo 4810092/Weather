@@ -34,6 +34,12 @@ At 22:12, Google Play updated the Galaxy S22 Ultra from 17 to 19 in place. All s
 
 Two ordinary phone refreshes sent fresh forecasts through the paired Wear OS Data Layer. The existing watch emulator running Play-signed 1000019 received both updates within five seconds. City, 0°C, 0% precipitation, AQI 115 and both update minutes matched after accounting for each surface’s time zone. For the 30 minutes after the update, the phone and watch logs showed no Nimbo crash or ANR. On December 7 at 00:00:01 Istanbul the system ran WeatherRefreshWorker and recorded SUCCESS. Within the same minute the watch displayed the new 00:00 forecast while Nimbo remained in the background on the phone. When the phone next opened at 02:01 Tashkent time, it showed the 02:00 forecast from that worker. Google’s post-delivery UZ Vitals are still pending. Device receipts are in `build/release19-qa/samsung-play/` and `build/release19-qa/wear-pair/`.
 
+## Google Play release decision on December 10
+
+At 19:01 Istanbul, Google Play reported `IN_REVIEW` for production code 19 and Wear production code 1000019. Android Vitals had processed December 7 and 8 Pacific time. Neither candidate had a reportable daily user-perceived crash or foreground ANR rate for testers in Uzbekistan. All four measurements are unknown. [Google Play status and tester reports](https://github.com/4810092/Weather/actions/runs/48587272956)
+
+For 1.1.0 the owner accepted the risk of missing regional measurements and approved publishing both releases as soon as Google approves them. The Galaxy S22 Ultra, tablet emulator and paired Wear OS emulator checks above satisfy runtime acceptance for the two signed bundles. Check production Vitals for both versions in Uzbekistan after rollout. Keep public acquisition on hold pending stability evidence.
+
 ## Store delivery and review on December 6
 
 Times below are local to Istanbul. Apple Transporter delivered 1.1.0 (19) at 21:08. TestFlight confirmed availability for iOS and watchOS at 21:17. Apple Developer Relations confirmed successful delivery and warned that the iOS 27 SDK will be required from April 2027. Build 19 uses the iOS 26.5 SDK.
