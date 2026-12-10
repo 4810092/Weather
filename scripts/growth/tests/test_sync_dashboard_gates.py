@@ -161,8 +161,10 @@ class SyncDashboardGatesTest(unittest.TestCase):
             for gate_id, gate in canonical_gates.items():
                 self.assertEqual(rows[gate_id]["status"], gate["status"])
                 self.assertEqual(rows[gate_id]["evidence"], gate["reason"])
+            android_passed = canonical_gates["android_physical_smoke"]["status"] == "pass"
             self.assertIn(
-                "required Android runtime QA is incomplete",
+                "source-bound Android phone, tablet, widget, and Wear" if android_passed
+                else "required Android runtime QA is incomplete",
                 rows["android_physical_smoke"]["decision"],
             )
             ios_runtime_passed = canonical_gates["ios_physical_smoke"]["status"] == "pass"
@@ -211,7 +213,8 @@ class SyncDashboardGatesTest(unittest.TestCase):
                 rows["release_artifact_source_sync"]["next_action"],
             )
             self.assertIn(
-                "Complete the source-bound Android runtime QA matrix",
+                "after the 1.1.0 rollout and before scaling acquisition" if android_passed
+                else "Complete the source-bound Android runtime QA matrix",
                 rows["android_physical_smoke"]["next_action"],
             )
             self.assertNotIn(

@@ -169,9 +169,9 @@
       {
         "id": "android_physical_smoke",
         "required": "pass",
-        "actual": "blocked",
-        "status": "fail",
-        "reason": "Build 19 passed source-matched phone, tablet and Wear runtime checks, including the Galaxy S22 Ultra’s scheduled refresh and delivery to Wear OS before the next phone launch. The complete post-delivery UZ crash and ANR measurements remain pending. See growth/quality/release19-widget-suspension-2026-12-06.md."
+        "actual": "pass",
+        "status": "pass",
+        "reason": "Phone 19 and Wear 1000019 passed the Galaxy S22 Ultra, tablet emulator and paired Wear OS emulator checks. A scheduled phone refresh reached the watch before the phone app reopened. On December 10 the owner moved the UZ crash and ANR check for 1.1.0 to after rollout. Both rates remain unknown. See growth/quality/release19-widget-suspension-2026-12-06.md."
       },
       {
         "id": "ios_physical_smoke",

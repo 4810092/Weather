@@ -26,7 +26,7 @@
       "source_sync": "verified-current",
       "sha256": "d38c26ac9f2a60282f2d366d7fa4feff93bd7b421c0cf0fb2436976a135b8d9d",
       "signing_evidence": "growth/quality/signed-candidate-run-47679595698.md",
-      "physical_qa_evidence": null,
+      "physical_qa_evidence": "growth/quality/release19-widget-suspension-2026-12-06.md",
       "source_sync_evidence": "growth/quality/release19-signed-source-sync-2026-12-06.md",
       "historical_candidate": null
     },
@@ -36,7 +36,7 @@
       "source_sync": "verified-current",
       "sha256": "e06c9020a939e829e7bdf9a7ba59ac791009e44c334dc4fb3d29a3696f7bcfae",
       "signing_evidence": "growth/quality/signed-candidate-run-47679595698.md",
-      "physical_qa_evidence": null,
+      "physical_qa_evidence": "growth/quality/release19-widget-suspension-2026-12-06.md",
       "source_sync_evidence": "growth/quality/release19-signed-source-sync-2026-12-06.md",
       "historical_candidate": null
     },
@@ -145,8 +145,11 @@
     }
   ],
   "blocking_gates": [
-    "Current-source Android phone, tablet and Wear runtime checks and post-delivery Vitals before production",
+    "Google Play approval of both production releases in submission 18",
     "App Store base 1.1.0 keyword approval before CPP keyword assignment"
+  ],
+  "post_release_checks": [
+    "Check user-perceived crashes and foreground ANRs in Uzbekistan for production versions 19 and 1000019 after rollout"
   ],
   "boundary": "This manifest resolves local inputs only. It is not proof of upload, review, publication, or public availability."
 }

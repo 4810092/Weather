@@ -1,15 +1,15 @@
 # Nimbo growth operations
 
-Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Protected signing and independent byte verification passed for all three artifacts. Build 19 is available in Google Play Internal and internal TestFlight. Apple and Google received the production review submissions on December 6. App Store Connect marked iOS 1.1.0 (19) Ready for Distribution on December 8 after manual release to 175 territories, including Uzbekistan. The Uzbekistan App Store lists version 1.1.0 for iPhone, iPad and Apple Watch. Automatic updates use the existing seven-day phased release. Google is reviewing both production releases. Post-delivery Android Vitals are pending. [Signing evidence](quality/signed-candidate-run-47679595698.md) [Build 19 source](quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](quality/signed-candidate-run-47612374405.md)
+Candidate 19 uses source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0` for phone `1.1.0 (19)`, Wear OS `1.1.0 (1000019)`, and Apple `1.1.0 (19)`. The widget now coordinates shared forecast updates across the host app and extension. Protected signing and independent byte verification passed for all three artifacts. Build 19 is available in Google Play Internal and internal TestFlight. Apple and Google received the production review submissions on December 6. App Store Connect marked iOS 1.1.0 (19) Ready for Distribution on December 8 after manual release to 175 territories, including Uzbekistan. The Uzbekistan App Store lists version 1.1.0 for iPhone, iPad and Apple Watch. Automatic updates use the existing seven-day phased release. The Android phone, tablet and paired Wear OS runtime checks passed. For 1.1.0 the owner approved publishing both Google Play releases as soon as Google approves them. Check crash and ANR rates in Uzbekistan after rollout. [Signing evidence](quality/signed-candidate-run-47679595698.md) [Build 19 source](quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](quality/signed-candidate-run-47612374405.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
 
 <!-- release-authority-current:start -->
 <!-- source_revision:1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=none -->
+<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
+<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
 <!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=29dddebfb3b7b70a01633883ff84d6bb6151b646c6c9c81eaad97ddc81d07856 -->
+<!-- physical_gate:android_physical_smoke=pass;reason_sha256=4083288dcf868f0d8bdae4d607626877e9d3bcd5e46ebbdaad635029b0f02149 -->
 <!-- physical_gate:ios_physical_smoke=pass;reason_sha256=6240e7b2e2e25556a6c6a080b1ceb90420f230f7558d98e92abd2fad11fa5f84 -->
 <!-- release-authority-current:end -->
 

@@ -410,9 +410,10 @@ def sync(
                     "PASS · source-bound Android phone, tablet, widget, and Wear "
                     "runtime QA satisfies the owner-approved emulator policy"
                 )
-                new_next = (
+                new_next = gate.get(
+                    "next_action",
                     "Preserve runtime and Internal-delivery evidence; collect a complete "
-                    "post-delivery UZ Vitals window before any production decision"
+                    "post-delivery UZ Vitals window before any production decision",
                 )
             else:
                 row["decision"] = "BLOCKED · required Android runtime QA is incomplete"
