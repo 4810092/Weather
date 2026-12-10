@@ -56,19 +56,33 @@ class GooglePlayReleaseStatusTest(unittest.TestCase):
             self.assertTrue(all(item["state"] is None for item in status.production_status().values()))
 
     def test_zero_and_missing_coverage_are_distinct(self):
+        old = report_row()
+        old["dimensions"][1]["int64Value"] = "13"
+        tablet = report_row()
+        tablet["dimensions"][0]["stringValue"] = "TABLET"
         with patch.object(status, "read_google", side_effect=[
-            self.fresh, {"rows": [report_row()]}, {},
+            self.fresh, {"rows": [old, report_row(), tablet]},
         ]) as read:
             result = status.tester_rates("crashRateMetricSet", date(2026, 12, 10))
         self.assertEqual(result["dailyPercent"], {"19": {"2026-12-07": 0.0}, "1000019": {}})
-        for call, (code, device) in zip(read.call_args_list[1:], status.TARGETS.values(), strict=True):
-            url, query = call.args
-            self.assertEqual(url, status.REPORTING + "/crashRateMetricSet:query")
-            self.assertEqual(query["userCohort"], "APP_TESTERS")
-            self.assertEqual(query["metrics"], ["userPerceivedCrashRate"])
-            self.assertEqual(query["filter"], f'countryCode = "UZ" AND versionCode = {code} AND deviceType = "{device}"')
-            self.assertEqual(query["timelineSpec"]["startTime"], status.boundary(date(2026, 12, 7)))
-            self.assertEqual(query["timelineSpec"]["endTime"], status.boundary(date(2026, 12, 9)))
+        self.assertEqual(read.call_count, 2)
+        url, query = read.call_args.args
+        self.assertEqual(url, status.REPORTING + "/crashRateMetricSet:query")
+        self.assertEqual(query["userCohort"], "APP_TESTERS")
+        self.assertEqual(query["metrics"], ["userPerceivedCrashRate"])
+        self.assertEqual(query["dimensions"], ["countryCode", "versionCode", "deviceType"])
+        self.assertEqual(query["filter"], 'countryCode = "UZ"')
+        self.assertEqual(query["timelineSpec"]["startTime"], status.boundary(date(2026, 12, 7)))
+        self.assertEqual(query["timelineSpec"]["endTime"], status.boundary(date(2026, 12, 9)))
+
+    def test_wear_anr_is_attributed_only_to_its_own_series(self):
+        watch = report_row()
+        watch["dimensions"][0]["stringValue"] = "WEAR"
+        watch["dimensions"][1]["int64Value"] = "1000019"
+        watch["metrics"] = [{"metric": "userPerceivedAnrRate", "decimalValue": {"value": "0.42"}}]
+        with patch.object(status, "read_google", side_effect=[self.fresh, {"rows": [watch]}]):
+            result = status.tester_rates("anrRateMetricSet", date(2026, 12, 10))
+        self.assertEqual(result["dailyPercent"], {"19": {}, "1000019": {"2026-12-07": 0.42}})
 
     def test_rejects_mixed_populations_and_partial_or_ambiguous_rows(self):
         foreign = report_row()

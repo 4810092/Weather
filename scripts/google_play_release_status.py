@@ -108,45 +108,51 @@ def tester_rates(resource: str, today: date) -> dict:
     ]
     end = min(today, read_day(daily["latestEndTime"]))
     start = max(FIRST_FULL_DAY, end - timedelta(days=7))
-    result = {"endExclusive": end.isoformat(), "dailyPercent": {}}
-    for code, device in TARGETS.values():
-        rates = {}
-        result["dailyPercent"][str(code)] = rates
-        if end <= start:
-            continue
-        query = {
-            "timelineSpec": {
-                "aggregationPeriod": "DAILY",
-                "startTime": boundary(start),
-                "endTime": boundary(end),
-            },
-            "userCohort": "APP_TESTERS",
-            "dimensions": ["countryCode", "versionCode", "deviceType"],
-            "filter": f'countryCode = "UZ" AND versionCode = {code} AND deviceType = "{device}"',
-            "metrics": [metric],
+    devices = {str(code): device for code, device in TARGETS.values()}
+    series = {code: {} for code in devices}
+    result = {"endExclusive": end.isoformat(), "dailyPercent": series}
+    if end <= start:
+        return result
+
+    # Use the same country equality as the weekly export. The two other
+    # dimensions identify the exact release and form factor on each row.
+    query = {
+        "timelineSpec": {
+            "aggregationPeriod": "DAILY",
+            "startTime": boundary(start),
+            "endTime": boundary(end),
+        },
+        "userCohort": "APP_TESTERS",
+        "dimensions": ["countryCode", "versionCode", "deviceType"],
+        "filter": 'countryCode = "UZ"',
+        "metrics": [metric],
+    }
+    response = read_google(url + ":query", query)
+    if response.get("nextPageToken"):
+        raise ValueError("incomplete daily response")
+    for row in response.get("rows", []):
+        dimensions = {
+            item["dimension"]: item.get("stringValue", item.get("int64Value"))
+            for item in row["dimensions"]
         }
-        response = read_google(url + ":query", query)
-        if response.get("nextPageToken"):
-            raise ValueError("incomplete daily response")
-        for row in response.get("rows", []):
-            day = read_day(row["startTime"])
-            expected = {"countryCode": "UZ", "versionCode": str(code), "deviceType": device}
-            dimensions = {
-                item["dimension"]: item.get("stringValue", item.get("int64Value"))
-                for item in row["dimensions"]
-            }
-            if len(row["dimensions"]) != 3 or dimensions != expected:
-                raise ValueError("unexpected tester population")
-            if row["aggregationPeriod"] != "DAILY" or not start <= day < end or day.isoformat() in rates:
-                raise ValueError("unexpected or duplicate day")
-            (observation,) = row["metrics"]
-            raw = observation["decimalValue"]["value"]
-            if not isinstance(raw, str):
-                raise ValueError("invalid provider decimal")
-            value = float(raw)
-            if observation["metric"] != metric or not math.isfinite(value) or not 0 <= value <= 100:
-                raise ValueError("invalid metric")
-            rates[day.isoformat()] = value
+        if len(row["dimensions"]) != 3 or set(dimensions) != set(query["dimensions"]):
+            raise ValueError("missing or duplicate dimension")
+        if dimensions["countryCode"] != "UZ":
+            raise ValueError("unexpected country")
+        code = dimensions["versionCode"]
+        if code not in devices or dimensions["deviceType"] != devices[code]:
+            continue
+        day = read_day(row["startTime"])
+        if row["aggregationPeriod"] != "DAILY" or not start <= day < end or day.isoformat() in series[code]:
+            raise ValueError("unexpected or duplicate day")
+        (observation,) = row["metrics"]
+        raw = observation["decimalValue"]["value"]
+        if not isinstance(raw, str):
+            raise ValueError("invalid provider decimal")
+        value = float(raw)
+        if observation["metric"] != metric or not math.isfinite(value) or not 0 <= value <= 100:
+            raise ValueError("invalid metric")
+        series[code][day.isoformat()] = value
     return result
 
 
@@ -160,7 +166,16 @@ def main() -> int:
         else:
             raise ValueError("unknown status scope")
     except urllib.error.HTTPError as error:
-        print(f"Google Play status unavailable: HTTP {error.code}", file=sys.stderr)
+        detail = ""
+        if error.code == 400:
+            # Only emit field names from our own allowlist, never response text.
+            message = error.read(8192).lower()
+            fields = ("filter", "versionCode", "deviceType", "countryCode", "dimensions",
+                      "userCohort", "APP_TESTERS", "metrics", "aggregationPeriod", "timelineSpec")
+            hints = [key for key in fields if key.lower().encode() in message]
+            if hints:
+                detail = " (" + ", ".join(hints) + ")"
+        print(f"Google Play status unavailable: HTTP {error.code}{detail}", file=sys.stderr)
         return 1
     except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
         print("Google Play status unavailable: invalid or incomplete response", file=sys.stderr)
