@@ -18,7 +18,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("store/previews/growth-2026-08/manifest.json")
-UPLOAD_MANIFEST = Path("store/upload-manifest-1.1.0.json")
+UPLOAD_MANIFEST = Path("store/upload-manifest-1.2.0.json")
 QUALITY_GATES = Path("growth/quality/gates.json")
 EXPECTED_LOCALES = {"en-US", "ru-RU", "uz-UZ"}
 REQUIRED_PREVIEW_GATES = {

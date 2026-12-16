@@ -1,5 +1,7 @@
 # Nimbo Uzbekistan growth implementation
 
+Candidate 20 uses source `f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4` for phone `1.2.0 (20)`, Wear OS `1.2.0 (1000020)`, and Apple `1.2.0 (20)`. Only Apple is planned for store delivery. Build 20 awaits signing and distribution checks. [Build 20 source](../growth/quality/release20-iphone-duo-2026-12-16.md) [Build 19 signing](../growth/quality/signed-candidate-run-47679595698.md)
+
 Nimbo 1.1.0 shipped from revision `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0`. Apple released build 19 on December 8, 2026 in 175 territories for iPhone, iPad and Apple Watch. Google Play published Android 19 and Wear OS 1000019 on December 11. On December 16 both Google releases showed 100% rollout in all 178 configured countries and regions, including Uzbekistan. The Uzbekistan storefronts listed Nimbo in both stores. [Signing evidence](../growth/quality/signed-candidate-run-47679595698.md) [Build 19 source](../growth/quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](../growth/quality/signed-candidate-run-47612374405.md)
 
 The earlier signing, validation and delivery narrative below is historical; it does not establish authority for the new local source.
@@ -9,12 +11,12 @@ Target checkpoint: February 28, 2027
 Current decision: **HOLD ACQUISITION**
 
 <!-- release-authority-current:start -->
-<!-- source_revision:1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- physical_gate:android_physical_smoke=pass;reason_sha256=4083288dcf868f0d8bdae4d607626877e9d3bcd5e46ebbdaad635029b0f02149 -->
-<!-- physical_gate:ios_physical_smoke=pass;reason_sha256=6240e7b2e2e25556a6c6a080b1ceb90420f230f7558d98e92abd2fad11fa5f84 -->
+<!-- source_revision:f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=4fd390936abc05e677d320775e50e4f5a68c37c6afee730ee2eab5c618878bd1 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bf1adca8ceff8c285b6774527dd2ab7259b8269a32bf6b1c02f8126da6e25dad -->
 <!-- release-authority-current:end -->
 
 The historical September 28 checkpoint bound source

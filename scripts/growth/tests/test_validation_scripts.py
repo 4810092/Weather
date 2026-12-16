@@ -85,7 +85,7 @@ class ValidationScriptsTest(unittest.TestCase):
 
     def upload_manifest(self) -> dict:
         return json.loads(
-            (ROOT / "store/upload-manifest-1.1.0.json").read_text(encoding="utf-8")
+            (ROOT / "store/upload-manifest-1.2.0.json").read_text(encoding="utf-8")
         )
 
     def blocked_upload_manifest(self) -> dict:
@@ -528,7 +528,7 @@ class ValidationScriptsTest(unittest.TestCase):
 
     def test_upload_artifacts_match_source_and_preserve_fail_closed_state(self) -> None:
         failures: list[str] = []
-        validate_upload_artifacts(self.upload_manifest(), "1.1.0", failures)
+        validate_upload_artifacts(self.upload_manifest(), "1.2.0", failures)
         self.assertEqual(failures, [])
 
     def test_blocked_upload_artifact_cannot_claim_current_evidence(self) -> None:
@@ -546,7 +546,7 @@ class ValidationScriptsTest(unittest.TestCase):
                 manifest = self.blocked_upload_manifest()
                 manifest["artifacts"]["android_phone"][field] = value
                 failures: list[str] = []
-                validate_upload_artifacts(manifest, "1.1.0", failures)
+                validate_upload_artifacts(manifest, "1.2.0", failures)
                 self.assertIn(
                     "upload manifest artifact android_phone: blocked artifact "
                     f"must keep {field} null",
@@ -559,7 +559,7 @@ class ValidationScriptsTest(unittest.TestCase):
         invalid_build = source_build - 1
         manifest["artifacts"]["apple"]["build"] = invalid_build
         failures: list[str] = []
-        validate_upload_artifacts(manifest, "1.1.0", failures)
+        validate_upload_artifacts(manifest, "1.2.0", failures)
         self.assertTrue(
             any(
                 f"declared build {invalid_build} differs from source {source_build}" in item
@@ -607,12 +607,12 @@ class ValidationScriptsTest(unittest.TestCase):
         self.assertIsNone(wear["historical_candidate"]["physical_qa_evidence"])
 
         failures: list[str] = []
-        validate_upload_artifacts(manifest, "1.1.0", failures)
+        validate_upload_artifacts(manifest, "1.2.0", failures)
         self.assertEqual(failures, [])
 
         wear["historical_candidate"]["version_code"] = wear["version_code"] + 1
         failures = []
-        validate_upload_artifacts(manifest, "1.1.0", failures)
+        validate_upload_artifacts(manifest, "1.2.0", failures)
         self.assertIn(
             "upload manifest artifact wear_os: historical identity must not "
             "exceed current source",

@@ -122,9 +122,9 @@ UZ_TITLE = "Nimbo Weather: Ob-havo"
 UZ_SHORT = "Toshkent va O‘zbekiston ob-havosi: chiqish uchun eng yaxshi vaqtni toping."
 RU_TITLE = "Nimbo: Погода и прогноз"
 RU_SHORT = "Прогноз погоды: найдите лучшее время, чтобы выйти на улицу."
-EN_APP_STORE_SUBTITLE = "Best time to go outside"
+EN_APP_STORE_SUBTITLE = "10-Day Forecast & Air Quality"
 APPLE_UZ_DEFAULT_LOCALE = "en-GB"
-RU_APP_STORE_SUBTITLE = "Лучшее время для прогулки"
+RU_APP_STORE_SUBTITLE = "Прогноз на 10 дней и AQI"
 EXPECTED_PUBLIC_URLS = {
     "marketing": "https://nimbo.uz/",
     "support": "https://nimbo.uz/support/",
@@ -247,7 +247,7 @@ def validate_app_store_default_metadata(
     }:
         failures.append(
             "app-store-default must preserve the query-first Russian title and "
-            "Best Time Outside subtitle"
+            "forecast and AQI subtitle"
         )
 
 

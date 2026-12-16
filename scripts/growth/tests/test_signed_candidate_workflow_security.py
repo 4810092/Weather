@@ -102,6 +102,20 @@ class SignedCandidateWorkflowSecurityTest(unittest.TestCase):
     def test_repository_workflow_passes(self) -> None:
         self.assertEqual(validate_signed_candidate_workflow(self.workflow), [])
 
+    def test_old_runner_sdk_or_release_is_rejected(self) -> None:
+        self.assert_rejected(
+            self.workflow.replace("runs-on: xcode-27", "runs-on: macos-26", 1),
+            "must use the standard xcode-27 runner",
+        )
+        self.assert_rejected(
+            self.workflow.replace("< (27, 1)", "< (26, 5)", 1),
+            "run block differs from policy: Build exact-source unsigned Apple archive",
+        )
+        self.assert_rejected(
+            self.workflow.replace("upload-manifest-1.2.0", "upload-manifest-1.1.0"),
+            "run block differs from policy: Byte-verify the complete signed candidate",
+        )
+
     def test_reviewed_verifier_pins_match_repository_bytes(self) -> None:
         for filename, expected_digest in REVIEWED_VERIFIER_SHA256.items():
             with self.subTest(filename=filename):
@@ -159,8 +173,8 @@ class SignedCandidateWorkflowSecurityTest(unittest.TestCase):
         )
         self.assert_rejected(
             self.workflow.replace(
-                "    runs-on: macos-26\n",
-                "    permissions: write-all\n    runs-on: macos-26\n",
+                "    runs-on: xcode-27\n",
+                "    permissions: write-all\n    runs-on: xcode-27\n",
                 1,
             ),
             "must not override permissions",
@@ -201,8 +215,8 @@ class SignedCandidateWorkflowSecurityTest(unittest.TestCase):
     def test_build_secret_and_duplicate_secret_are_rejected(self) -> None:
         self.assert_rejected(
             self.workflow.replace(
-                "    runs-on: macos-26\n",
-                "    env:\n      BAD: ${{ secrets.BAD }}\n    runs-on: macos-26\n",
+                "    runs-on: xcode-27\n",
+                "    env:\n      BAD: ${{ secrets.BAD }}\n    runs-on: xcode-27\n",
                 1,
             ),
             "unsigned build job must never reference secrets",

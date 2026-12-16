@@ -11,7 +11,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "growth/featuring/manifest.json"
-UPLOAD_MANIFEST = ROOT / "store/upload-manifest-1.1.0.json"
+UPLOAD_MANIFEST = ROOT / "store/upload-manifest-1.2.0.json"
 GATES = ROOT / "growth/quality/gates.json"
 APPLE_DRAFT = ROOT / "growth/featuring/apple-2026-09.md"
 GOOGLE_DRAFT = ROOT / "growth/featuring/google-2026-09.md"
@@ -25,6 +25,8 @@ EXPECTED_INTERNAL_ACTIONS = [
     "apple_testflight_internal_build10",
 ]
 CURRENT_EVIDENCE = [
+    "growth/quality/release20-iphone-duo-2026-12-16.md",
+    "store/upload-manifest-1.2.0.json",
     "growth/quality/signed-candidate-run-47679595698.md",
     "growth/quality/release19-signed-source-sync-2026-12-06.md",
     "growth/quality/release19-widget-suspension-2026-12-06.md",

@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "release": "1.2.0",
+  "source_revision": "f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4",
+  "prepared_on": "2026-12-16",
+  "status": "draft-blocked",
+  "metadata": "store/metadata.json",
+  "creative_manifest": "store/creative-sets/growth-2026-08.json",
+  "verification_policy": {
+    "artifact_root_env": "NIMBO_RELEASE_ARTIFACT_ROOT",
+    "bundletool_jar_env": "NIMBO_BUNDLETOOL_JAR",
+    "bundletool_version": "1.18.3",
+    "bundletool_sha256": "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
+    "android_package_id": "uz.ganikhodjaev.weather",
+    "android_upload_certificate_sha256": "431548a4871c9c090eee808ac3a34898f5d78602d9e747dfe81e228415aac252",
+    "apple_team_id": "5SWEZ7HTYP",
+    "apple_distribution_certificate_sha256": "fd4d8668a7e0f4eb9f64a12b5f0ddec0075ccde31dad50a96e978926e0e743f1",
+    "apple_archive_relative_path": "Nimbo.xcarchive",
+    "apple_export_options_relative_path": "ExportOptions.plist",
+    "apple_source_revision_info_key": "NimboSourceRevision"
+  },
+  "artifacts": {
+    "android_phone": {
+      "filename": "nimbo-phone-1.2.0-vc20.aab",
+      "version_code": 20,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
+      "physical_qa_evidence": null,
+      "source_sync_evidence": "growth/quality/release20-iphone-duo-2026-12-16.md",
+      "historical_candidate": {
+        "filename": "nimbo-phone-1.1.0-vc19.aab",
+        "version_code": 19,
+        "sha256": "d38c26ac9f2a60282f2d366d7fa4feff93bd7b421c0cf0fb2436976a135b8d9d",
+        "signing_evidence": "growth/quality/signed-candidate-run-47679595698.md",
+        "physical_qa_evidence": "growth/quality/release19-widget-suspension-2026-12-06.md",
+        "status": "historical-superseded"
+      }
+    },
+    "wear_os": {
+      "filename": "nimbo-wear-1.2.0-vc1000020.aab",
+      "version_code": 1000020,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
+      "physical_qa_evidence": null,
+      "source_sync_evidence": "growth/quality/release20-iphone-duo-2026-12-16.md",
+      "historical_candidate": {
+        "filename": "nimbo-wear-1.1.0-vc1000019.aab",
+        "version_code": 1000019,
+        "sha256": "e06c9020a939e829e7bdf9a7ba59ac791009e44c334dc4fb3d29a3696f7bcfae",
+        "signing_evidence": "growth/quality/signed-candidate-run-47679595698.md",
+        "physical_qa_evidence": "growth/quality/release19-widget-suspension-2026-12-06.md",
+        "status": "historical-superseded"
+      }
+    },
+    "apple": {
+      "filename": "Nimbo.ipa",
+      "build": 20,
+      "source_sync": "blocked",
+      "sha256": null,
+      "signing_evidence": null,
+      "physical_qa_evidence": null,
+      "source_sync_evidence": "growth/quality/release20-iphone-duo-2026-12-16.md",
+      "historical_candidate": {
+        "filename": "Nimbo.ipa",
+        "build": 19,
+        "sha256": "c35720306de30c527411f0f2af6f06e5f3f4420987f2fe19dcd45b78db56732d",
+        "signing_evidence": "growth/quality/signed-candidate-run-47679595698.md",
+        "physical_qa_evidence": "growth/quality/release19-widget-suspension-2026-12-06.md",
+        "status": "historical-superseded"
+      }
+    }
+  },
+  "listing_payloads": [
+    {
+      "listing_id": "app-store-default",
+      "store_locales": [
+        "en-US",
+        "en-GB",
+        "ru-RU",
+        "ar",
+        "es-ES",
+        "fr-FR",
+        "de-DE",
+        "pt-PT",
+        "zh-CN",
+        "ja-JP",
+        "ko-KR",
+        "hi-IN",
+        "tr-TR"
+      ],
+      "asset_root": "store/screenshots/app-store",
+      "growth_creatives": "store/creatives/growth-2026-08/app-store",
+      "asset_locale_aliases": {
+        "en-GB": "en-US"
+      }
+    },
+    {
+      "listing_id": "app-store-uz-custom-product-page",
+      "store_locales": [
+        "en-GB",
+        "ru-RU"
+      ],
+      "audience_locale": "uz-UZ",
+      "store_locale_fallback": "en-GB",
+      "keyword_assignment_gate": {
+        "status": "blocked-pending-base-version-approval",
+        "candidate_source_version": "1.2.0",
+        "required_sequence": [
+          "submit-base-version-keywords",
+          "wait-for-base-version-approval",
+          "assign-custom-product-page-keywords"
+        ]
+      },
+      "localized_asset_roots": {
+        "en-GB": "store/creatives/growth-2026-08/app-store/uz-UZ",
+        "ru-RU": "store/creatives/growth-2026-08/app-store/ru-RU"
+      }
+    },
+    {
+      "listing_id": "google-play-default",
+      "store_locales": [
+        "en-US",
+        "ru-RU",
+        "ar",
+        "es-ES",
+        "fr-FR",
+        "de-DE",
+        "pt-PT",
+        "zh-CN",
+        "ja-JP",
+        "ko-KR",
+        "hi-IN",
+        "tr-TR"
+      ],
+      "asset_root": "store/screenshots/google-play",
+      "growth_creatives": "store/creatives/growth-2026-08/google-play",
+      "feature_graphic": "store/assets/google-play/feature-graphic-en-US-1024x500.jpg"
+    },
+    {
+      "listing_id": "google-play-uz-country-listing",
+      "store_locales": [
+        "en-US",
+        "ru-RU"
+      ],
+      "default_store_locale": "en-US",
+      "targeting": {
+        "type": "country",
+        "country_targets": [
+          "UZ"
+        ]
+      },
+      "full_description_sources": {
+        "en-US": "metadata.localizations.uz-UZ.description",
+        "ru-RU": "metadata.localizations.ru-RU.description"
+      },
+      "localized_asset_roots": {
+        "en-US": "store/creatives/growth-2026-08/google-play/uz-UZ",
+        "ru-RU": "store/creatives/growth-2026-08/google-play/ru-RU"
+      },
+      "feature_graphics": {
+        "en-US": "store/assets/google-play/feature-graphic-uz-UZ-1024x500.jpg",
+        "ru-RU": "store/assets/google-play/feature-graphic-ru-RU-1024x500.jpg"
+      }
+    }
+  ],
+  "blocking_gates": [
+    "Protected signing and independent byte verification of all three build 20 artifacts",
+    "Current-source Android phone, tablet and Wear runtime checks and post-delivery Vitals before any Play production release",
+    "Apple 1.2.0 (20) distribution widget, background refresh and crash checks before publication",
+    "App Store base 1.2.0 keyword approval before new CPP keyword assignment"
+  ],
+  "boundary": "This manifest resolves local inputs only. It is not proof of upload, review, publication, or public availability."
+}

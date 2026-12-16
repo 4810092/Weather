@@ -37,7 +37,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=ROOT / "store/upload-manifest-1.1.0.json",
+        default=ROOT / "store/upload-manifest-1.2.0.json",
     )
     parser.add_argument(
         "--artifact-root",

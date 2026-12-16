@@ -36,7 +36,7 @@ AUTHORITY_DOCUMENTS = (
     DOCUMENT,
     Path("docs/RELEASE.md"),
 )
-UPLOAD_MANIFEST = Path("store/upload-manifest-1.1.0.json")
+UPLOAD_MANIFEST = Path("store/upload-manifest-1.2.0.json")
 QUALITY_GATES = Path("growth/quality/gates.json")
 CURRENT_BLOCK_START = "<!-- release-qa-current:start -->"
 CURRENT_BLOCK_END = "<!-- release-qa-current:end -->"
@@ -373,17 +373,41 @@ def _existing_repository_file(
     return True
 
 
+def _historical_release(artifacts: dict[str, Any], failures: list[str]) -> str | None:
+    # The three artifacts move together. In schema v2 only the two Android
+    # filenames include the previous marketing version. The IPA is always Nimbo.ipa.
+    versions = set()
+    for key, prefix in (("android_phone", "phone"), ("wear_os", "wear")):
+        artifact = artifacts.get(key)
+        previous = (
+            artifact.get("historical_candidate") if isinstance(artifact, dict) else None
+        )
+        if not isinstance(previous, dict):
+            continue
+        match = re.fullmatch(
+            rf"nimbo-{prefix}-(\d+\.\d+\.\d+)-vc(\d+)\.aab",
+            str(previous.get("filename")),
+        )
+        if match is None or match[2] != str(previous.get("version_code")):
+            failures.append(f"{key}: historical filename must match its version code")
+            continue
+        versions.add(match[1])
+    if len(versions) > 1:
+        failures.append("historical artifacts must share one release version")
+        return None
+    return next(iter(versions), None)
+
+
 def _historical_identity(
     artifact: dict[str, Any],
     field: str,
-    release: object,
+    version: str | None,
 ) -> str | None:
     historical = artifact.get("historical_candidate")
     if not isinstance(historical, dict):
         return None
-    version = historical.get("version", release)
     identity = historical.get(field)
-    if not isinstance(version, str) or not version or isinstance(identity, bool):
+    if not version or isinstance(identity, bool):
         return None
     if not isinstance(identity, int):
         return None
@@ -453,6 +477,7 @@ def _expected_blocks(
     rows: list[str] = []
     authority_artifact_rows: list[str] = []
     historical_identities: list[str] = []
+    historical_release = _historical_release(artifacts, failures)
     for surface in SURFACES:
         artifact_id = surface["artifact"]
         artifact = artifacts.get(artifact_id)
@@ -506,7 +531,7 @@ def _expected_blocks(
             binding="the manifest source_revision",
         )
 
-        historical_identity = _historical_identity(artifact, field, release)
+        historical_identity = _historical_identity(artifact, field, historical_release)
         if source_sync == "blocked":
             if historical_identity is None:
                 failures.append(f"{artifact_id}: historical candidate identity is missing")

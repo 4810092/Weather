@@ -150,7 +150,7 @@
         "required": "pass",
         "actual": "blocked",
         "status": "fail",
-        "reason": "The build-19 distribution widget and main-app background checks passed. The post-event iPhone 8 Plus scan found four historical build-16 widget reports and zero build-19 reports. The growth stability gate still requires the historical production diagnostics and source-defined post-rollout stability evidence. See growth/quality/release19-widget-suspension-2026-12-06.md and growth/quality/ios-crash-gate.md."
+        "reason": "The distribution build requires a natural background refresh and crash inspection. Build 19 observations cannot establish build 20 stability. See growth/quality/release20-iphone-duo-2026-12-16.md."
       },
       {
         "id": "open_meteo_promotion_clearance",
@@ -162,23 +162,23 @@
       {
         "id": "release_artifact_source_sync",
         "required": "pass",
-        "actual": "pass",
-        "status": "pass",
-        "reason": "Protected signing run 47679595698 and independent local byte verification confirmed the atomic 3/3 artifact set for phone 19, Wear 1000019 and Apple build 19 from 1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47679595698.md."
+        "actual": "blocked",
+        "status": "fail",
+        "reason": "Product source f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4 defines phone 20, Wear 1000020 and Apple 20. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification are pending. See growth/quality/release20-iphone-duo-2026-12-16.md."
       },
       {
         "id": "android_physical_smoke",
         "required": "pass",
-        "actual": "pass",
-        "status": "pass",
-        "reason": "Phone 19 and Wear 1000019 passed the Galaxy S22 Ultra, tablet emulator and paired Wear OS emulator checks. A scheduled phone refresh reached the watch before the phone app reopened. On December 10 the owner moved the UZ crash and ANR check for 1.1.0 to after rollout. Both rates remain unknown. See growth/quality/release19-widget-suspension-2026-12-06.md."
+        "actual": "blocked",
+        "status": "fail",
+        "reason": "Phone 20 and Wear 1000020 require source-bound runtime verification before any Play delivery. The published versions remain 19 and 1000019. See growth/quality/release20-iphone-duo-2026-12-16.md."
       },
       {
         "id": "ios_physical_smoke",
         "required": "pass",
-        "actual": "pass",
-        "status": "pass",
-        "reason": "Both physical iPhones confirmed TestFlight 19. The iPhone 8 Plus widgets refreshed naturally, then iOS invoked the Nimbo host at 07:34:25 Istanbul on December 7. The post-event scan found zero build-19 reports. The paired Apple Watch matched the phone forecast, and iPad simulator share and widget checks passed. See growth/quality/release19-widget-suspension-2026-12-06.md."
+        "actual": "blocked",
+        "status": "fail",
+        "reason": "Build 20 requires source-bound Duo posture changes, iPhone and iPad forecast, widget, share sheet and watch handoff checks. See growth/quality/release20-iphone-duo-2026-12-16.md."
       },
       {
         "id": "domain_activation",

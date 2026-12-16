@@ -6,16 +6,19 @@
   "storyboard": "store/previews/growth-2026-08/storyboard.md",
   "candidate_identity": {
     "apple": {
-      "version": "1.1.0",
-      "build": "19"
+      "version": "1.2.0",
+      "build": "20"
     },
     "google": {
-      "version": "1.1.0",
-      "version_code": 19
+      "version": "1.2.0",
+      "version_code": 20
     }
   },
   "blocking_gates": [
-    "ios_crash_gate"
+    "ios_crash_gate",
+    "android_physical_smoke",
+    "ios_physical_smoke",
+    "release_artifact_source_sync"
   ],
   "clips": [
     {

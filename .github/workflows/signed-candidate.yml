@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build-unsigned:
     if: github.repository == '4810092/Weather' && github.ref == 'refs/heads/master'
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 55
     outputs:
       source_revision: ${{ steps.release.outputs.source_revision }}
@@ -44,7 +44,7 @@ jobs:
           import re
           from pathlib import Path
 
-          manifest = json.loads(Path("store/upload-manifest-1.1.0.json").read_text())
+          manifest = json.loads(Path("store/upload-manifest-1.2.0.json").read_text())
           revision = manifest.get("source_revision")
           if not isinstance(revision, str) or re.fullmatch(r"[0-9a-f]{40}", revision) is None:
               raise SystemExit("manifest source revision is not a full lowercase Git SHA")
@@ -72,7 +72,7 @@ jobs:
           import json
           from pathlib import Path
 
-          manifest = json.loads(Path("store/upload-manifest-1.1.0.json").read_text())
+          manifest = json.loads(Path("store/upload-manifest-1.2.0.json").read_text())
           artifacts = manifest["artifacts"]
           print(f"source_revision={manifest['source_revision']}")
           print(f"phone_filename={artifacts['android_phone']['filename']}")
@@ -302,6 +302,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          sdk_version="$(xcrun --sdk iphoneos --show-sdk-version)"
+          python3 -I - "$sdk_version" <<'PY'
+          import re
+          import sys
+
+          sdk = sys.argv[1]
+          if not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", sdk) or tuple(map(int, sdk.split("."))) < (27, 1):
+              raise SystemExit(f"iPhone Duo requires the iOS 27.1 SDK or later, found {sdk!r}")
+          PY
           cd "$NIMBO_SOURCE_ROOT"
           xcodebuild \
             -project iosApp/Nimbo.xcodeproj \
@@ -526,7 +535,7 @@ jobs:
     if: github.repository == '4810092/Weather' && github.ref == 'refs/heads/master' && needs.build-unsigned.result == 'success'
     needs: build-unsigned
     environment: release-signing
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -561,7 +570,7 @@ jobs:
           import re
           from pathlib import Path
 
-          manifest = json.loads(Path("store/upload-manifest-1.1.0.json").read_text())
+          manifest = json.loads(Path("store/upload-manifest-1.2.0.json").read_text())
           revision = manifest.get("source_revision")
           artifacts = manifest.get("artifacts")
           if not isinstance(revision, str) or re.fullmatch(r"[0-9a-f]{40}", revision) is None:
@@ -1119,7 +1128,7 @@ jobs:
             "$NIMBO_VERIFIER_ROOT" \
             --repository-root "$GITHUB_WORKSPACE" \
             --source-root "$NIMBO_SOURCE_ROOT" \
-            --manifest "$GITHUB_WORKSPACE/store/upload-manifest-1.1.0.json" \
+            --manifest "$GITHUB_WORKSPACE/store/upload-manifest-1.2.0.json" \
             --artifact-root "$NIMBO_ARTIFACT_ROOT" \
             --bundletool-jar "$NIMBO_BUNDLETOOL_JAR" \
             --output "$NIMBO_PACKAGE_ROOT/signed-candidate-receipt.json" \

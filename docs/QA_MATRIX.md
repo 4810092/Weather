@@ -1,5 +1,7 @@
 # Release QA matrix
 
+Candidate 20 uses source `f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4` for phone `1.2.0 (20)`, Wear OS `1.2.0 (1000020)`, and Apple `1.2.0 (20)`. Only Apple is planned for store delivery. Build 20 awaits signing and distribution checks. [Build 20 source](../growth/quality/release20-iphone-duo-2026-12-16.md) [Build 19 signing](../growth/quality/signed-candidate-run-47679595698.md)
+
 Nimbo 1.1.0 shipped from revision `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0`. Apple released build 19 on December 8, 2026 in 175 territories for iPhone, iPad and Apple Watch. Google Play published Android 19 and Wear OS 1000019 on December 11. On December 16 both Google releases showed 100% rollout in all 178 configured countries and regions, including Uzbekistan. The Uzbekistan storefronts listed Nimbo in both stores. [Signing evidence](../growth/quality/signed-candidate-run-47679595698.md) [Build 19 source](../growth/quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](../growth/quality/signed-candidate-run-47612374405.md)
 
 Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 exact visual comparisons, and shared/platform/surface tests. Two state-restoration defects were fixed and checked in running apps. [TESTING.md](TESTING.md#independent-acceptance--october-7-2026) records source identity, live simulator recovery/accessibility checks, foreground Watch delivery, physical-device blockers and the uncompleted speech/widget/background paths. [PERFORMANCE.md](PERFORMANCE.md) records current emulator baselines without transferring historical physical or release proof.
@@ -7,17 +9,17 @@ Local acceptance on October 7 passed the complete local gate: 75 UI tests, 28 ex
 Release status verified on December 16, 2026. [Store release details](RELEASE.md#release-process)
 
 <!-- release-authority-current:start -->
-<!-- source_revision:1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0 -->
-<!-- artifact:android_phone;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- artifact:wear_os;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- artifact:apple;source_sync=verified-current;byte_verified=true;physical_qa_evidence=growth/quality/release19-widget-suspension-2026-12-06.md -->
-<!-- physical_gate:android_physical_smoke=pass;reason_sha256=4083288dcf868f0d8bdae4d607626877e9d3bcd5e46ebbdaad635029b0f02149 -->
-<!-- physical_gate:ios_physical_smoke=pass;reason_sha256=6240e7b2e2e25556a6c6a080b1ceb90420f230f7558d98e92abd2fad11fa5f84 -->
+<!-- source_revision:f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4 -->
+<!-- artifact:android_phone;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:wear_os;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- artifact:apple;source_sync=blocked;byte_verified=false;physical_qa_evidence=none -->
+<!-- physical_gate:android_physical_smoke=blocked;reason_sha256=4fd390936abc05e677d320775e50e4f5a68c37c6afee730ee2eab5c618878bd1 -->
+<!-- physical_gate:ios_physical_smoke=blocked;reason_sha256=bf1adca8ceff8c285b6774527dd2ab7259b8269a32bf6b1c02f8126da6e25dad -->
 <!-- release-authority-current:end -->
 
-This document separates the exact `1.1.0` release candidate from historical
+This document separates the exact `1.2.0` release candidate from historical
 store and device evidence. The current block below is checked against
-[`store/upload-manifest-1.1.0.json`](../store/upload-manifest-1.1.0.json),
+[`store/upload-manifest-1.2.0.json`](../store/upload-manifest-1.2.0.json),
 [`growth/quality/gates.json`](../growth/quality/gates.json), and the platform
 build files by `python3 scripts/check_release_qa_matrix.py`. A historical pass
 must never satisfy a current artifact, signing, physical-device, store-review,
@@ -27,14 +29,14 @@ authority block in this file, `growth/README.md`, `docs/GROWTH_RELEASE.md`, and
 state from the upload manifest, and physical-gate status plus reason digest must
 remain exact.
 
-## Exact-current 1.1.0 candidate
+## Exact-current 1.2.0 candidate
 
 <!-- release-qa-current:start -->
 | Surface | Exact candidate | Manifest source sync | Manifest entry reverified/current | Release/source gate | Required runtime QA (legacy gate ID) | Fail-closed status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android phone/tablet | `1.1.0 (19)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: pass` | **READY** |
-| Wear OS | `1.1.0 (1000019)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `android_physical_smoke: pass` | **READY** |
-| Apple app/widget/watch | `1.1.0 (19)` | `verified-current` | `true` | `release_artifact_source_sync: pass` | `ios_physical_smoke: pass` | **READY** |
+| Android phone/tablet | `1.2.0 (20)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Wear OS | `1.2.0 (1000020)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `android_physical_smoke: blocked` | **BLOCKED** |
+| Apple app/widget/watch | `1.2.0 (20)` | `blocked` | `false` | `release_artifact_source_sync: blocked` | `ios_physical_smoke: blocked` | **BLOCKED** |
 <!-- release-qa-current:end -->
 
 `READY` is permitted only when the corresponding artifact is
@@ -143,14 +145,25 @@ The historical build 15 matrix below records the previous device observations. T
 
 ### Current runtime acceptance
 
+| Surface | Build 20 acceptance | Status |
+| --- | --- | --- |
+| Android phone and tablet | Forecast, notifications, widgets, sharing and background health | Pending. No Play delivery planned. |
+| Wear OS | Distribution install and forecast transfer | Pending. No Play delivery planned. |
+| iPhone and iPad | Duo posture changes and selection, notifications, sharing, widgets and background crash inspection | Awaiting source-bound acceptance. |
+| Apple Watch | Companion install and forecast transfer | Awaiting source-bound acceptance. |
+
+## Historical evidence — non-transferable
+
+### Build 19 runtime matrix
+
+Phone and Apple `1.1.0 (19)` and Wear OS `1.1.0 (1000019)` used source `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0`. [Build 19 runtime evidence](../growth/quality/release19-widget-suspension-2026-12-06.md)
+
 | Surface | Build 19 acceptance | Status |
 | --- | --- | --- |
 | Android phone and tablet | Upgrade, current forecast and AQI at the hour change, spoken units, widget, sharing and background health | The offline API 24 upgrade retained Tashkent and its cached forecast. The Google-signed APK advanced its forecast and AQI together at Tashkent midnight. API 36 emulators also passed share, tablet layout, widget and tap checks. Google Play updated the Galaxy S22 Ultra from 17. The native share preview and widget tap passed. No Nimbo crash or ANR appeared during the 30-minute observation. The scheduled worker succeeded at 00:00 Istanbul. The watch received its forecast before the next phone launch. On December 16 Google provided insufficient data for regional crash and ANR rates. |
 | Wear OS | Distribution install and fresh forecast transfer over a paired Data Layer | A watch emulator launched the signed-bundle APK with its own test certificate and rendered the unpaired prompt and precipitation fixture. The Play-signed watch emulator received two subsequent live updates from the physical Samsung on Play 19. City, temperature, precipitation, AQI and update time matched. The 30-minute crash and ANR check passed. |
 | iPhone and iPad | Hour transition in the app, home widget, sharing, natural main-app refresh and crash inspection | Both simulator upgrades retained their cities. The iPhone forecast and AQI advanced together at midnight, and the home widget refreshed naturally. The iPad share preview, widget and tap matched the saved forecast. Both physical iPhones have the exact TestFlight 19 build. The iPhone 8 Plus small and medium widgets matched on city, temperature, daily range and timestamp, with clear margins on all sides. Both iPhone 8 Plus widget families updated naturally from 21:22 to 22:22. A subsequent device inspection found zero build-19 reports. On December 7 at 07:34 Istanbul, iOS ran the Nimbo host’s background task on the physical iPhone 8 Plus. The follow-up inspection at 07:37 found four historical build-16 reports and zero build-19 reports. |
 | Apple Watch | Companion install and fresh paired forecast handoff | On the paired simulators the watch initially received Tashkent without AQI. An ordinary refresh delivered all nine fields including AQI 113 within 11 seconds. The return to Samarkand transferred all fields. On the physical Series 5 the city and 22:04 update read by the owner matched the paired iPhone database to the minute. The owner confirmed the watch build; Xcode timed out when querying the package. |
-
-## Historical evidence — non-transferable
 
 ### Build 18 runtime matrix
 

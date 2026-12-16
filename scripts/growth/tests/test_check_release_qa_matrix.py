@@ -14,6 +14,7 @@ from scripts.check_release_qa_matrix import (
     DOCUMENT,
     HISTORICAL_HEADING,
     ROOT,
+    UPLOAD_MANIFEST,
     expected_authority_block,
     expected_current_block,
     validate,
@@ -28,19 +29,19 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         self.root = Path(self.temporary_directory.name)
         self._write_text(
             "app/build.gradle.kts",
-            'versionCode = 8\nversionName = "1.1.0"\n',
+            'versionCode = 8\nversionName = "1.2.0"\n',
         )
         self._write_text(
             "wearApp/build.gradle.kts",
-            'versionCode = 1_000_008\nversionName = "1.1.0"\n',
+            'versionCode = 1_000_008\nversionName = "1.2.0"\n',
         )
         self._write_text(
             "iosApp/project.yml",
-            "MARKETING_VERSION: 1.1.0\nCURRENT_PROJECT_VERSION: 6\n",
+            "MARKETING_VERSION: 1.2.0\nCURRENT_PROJECT_VERSION: 6\n",
         )
         self._write_text(
             "iosApp/Nimbo.xcodeproj/project.pbxproj",
-            "MARKETING_VERSION = 1.1.0;\nCURRENT_PROJECT_VERSION = 6;\n",
+            "MARKETING_VERSION = 1.2.0;\nCURRENT_PROJECT_VERSION = 6;\n",
         )
         self.source_revision = self._commit_release_source()
         self._write_text(
@@ -63,15 +64,15 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
                 f"historical artifact SHA-256: {historical_digests[artifact_id]}\n",
             )
         self._write_json(
-            "store/upload-manifest-1.1.0.json",
+            UPLOAD_MANIFEST,
             {
                 "schema_version": 2,
-                "release": "1.1.0",
+                "release": "1.2.0",
                 "source_revision": self.source_revision,
                 "verification_policy": EXPECTED_POLICY,
                 "artifacts": {
                     "android_phone": {
-                        "filename": "nimbo-phone-1.1.0-vc8.aab",
+                        "filename": "nimbo-phone-1.2.0-vc8.aab",
                         "version_code": 8,
                         "source_sync": "blocked",
                         "sha256": None,
@@ -88,7 +89,7 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
                         },
                     },
                     "wear_os": {
-                        "filename": "nimbo-wear-1.1.0-vc1000008.aab",
+                        "filename": "nimbo-wear-1.2.0-vc1000008.aab",
                         "version_code": 1_000_008,
                         "source_sync": "blocked",
                         "sha256": None,
@@ -180,10 +181,10 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
-    def _write_json(self, relative: str, payload: object) -> None:
+    def _write_json(self, relative: str | Path, payload: object) -> None:
         self._write_text(relative, json.dumps(payload, indent=2) + "\n")
 
-    def _read_json(self, relative: str) -> dict:
+    def _read_json(self, relative: str | Path) -> dict:
         return json.loads((self.root / relative).read_text(encoding="utf-8"))
 
     def _commit_records(self, message: str) -> None:
@@ -239,7 +240,7 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         )
 
     def _set_ready_authority(self) -> None:
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         digests = {
             "android_phone": "a" * 64,
             "wear_os": "b" * 64,
@@ -255,7 +256,7 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
                 f"growth/quality/{artifact_id}-physical.md"
             )
             artifact["historical_candidate"] = None
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
         for artifact_id, digest in digests.items():
             self._write_text(
                 f"growth/quality/{artifact_id}-signing.md",
@@ -293,6 +294,23 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
 
     def test_fixture_contract_passes(self) -> None:
         self.assertEqual(validate(self.root), [])
+
+    def test_previous_release_is_preserved_for_the_whole_candidate(self) -> None:
+        _, failures, identities = expected_current_block(self.root)
+        self.assertEqual(failures, [])
+        self.assertCountEqual(
+            identities, ["`1.1.0 (7)`", "`1.1.0 (1000008)`", "`1.1.0 (5)`"]
+        )
+
+    def test_inconsistent_historical_releases_fail_closed(self) -> None:
+        manifest = self._read_json(UPLOAD_MANIFEST)
+        manifest["artifacts"]["wear_os"]["historical_candidate"]["filename"] = (
+            "nimbo-wear-1.2.0-vc1000008.aab"
+        )
+        self._write_json(UPLOAD_MANIFEST, manifest)
+        self.assertIn(
+            "historical artifacts must share one release version", validate(self.root)
+        )
 
     def test_contract_only_never_invokes_private_byte_verifier(self) -> None:
         self._set_ready_authority()
@@ -332,7 +350,7 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         self.assertEqual(failures, [])
 
     def test_contract_only_rejects_partial_manifest_promotion(self) -> None:
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         artifact = manifest["artifacts"]["android_phone"]
         artifact["source_sync"] = "verified-current"
         artifact["sha256"] = "d" * 64
@@ -342,7 +360,7 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
             "growth/quality/android-current.md",
             f"verified current SHA-256: {'d' * 64}\n",
         )
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         failures = validate_contract_only(self.root)
 
@@ -402,11 +420,11 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
 
     def test_blocked_manifest_cannot_claim_physical_evidence(self) -> None:
         self._write_text("growth/second-evidence.md", "new fixture evidence\n")
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["artifacts"]["android_phone"]["physical_qa_evidence"] = (
             "growth/second-evidence.md"
         )
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         failures = validate(self.root)
 
@@ -431,9 +449,9 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         )
 
     def test_manifest_identity_drift_fails_closed(self) -> None:
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["artifacts"]["android_phone"]["version_code"] = 9
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         failures = validate(self.root)
 
@@ -473,9 +491,9 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         )
 
     def test_source_revision_requires_full_lowercase_commit(self) -> None:
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["source_revision"] = self.source_revision[:12]
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         failures = validate(self.root)
 
@@ -490,9 +508,9 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
             cwd=self.root,
             text=True,
         ).strip()
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["source_revision"] = tree_revision
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
         gates = self._read_json("growth/quality/gates.json")
         gates["gates"]["release_artifact_source_sync"][
             "source_revision"
@@ -556,9 +574,9 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
         )
 
     def test_unknown_source_sync_is_not_rendered_as_blocked_or_ready(self) -> None:
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["artifacts"]["wear_os"]["source_sync"] = "probably-current"
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         failures = validate(self.root)
 
@@ -587,9 +605,9 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
 
     def test_ready_requires_a_64_hex_sha256(self) -> None:
         self._set_ready_authority()
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["artifacts"]["android_phone"]["sha256"] = "not-a-digest"
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         with mock.patch(
             "scripts.check_release_qa_matrix.verify_manifest_artifacts",
@@ -604,9 +622,9 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
 
     def test_ready_requires_existing_signing_evidence(self) -> None:
         self._set_ready_authority()
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["artifacts"]["wear_os"]["signing_evidence"] = None
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         with mock.patch(
             "scripts.check_release_qa_matrix.verify_manifest_artifacts",
@@ -621,11 +639,11 @@ class ReleaseQaMatrixCheckTest(unittest.TestCase):
 
     def test_ready_requires_existing_physical_qa_evidence(self) -> None:
         self._set_ready_authority()
-        manifest = self._read_json("store/upload-manifest-1.1.0.json")
+        manifest = self._read_json(UPLOAD_MANIFEST)
         manifest["artifacts"]["apple"]["physical_qa_evidence"] = (
             "growth/quality/missing-physical-evidence.md"
         )
-        self._write_json("store/upload-manifest-1.1.0.json", manifest)
+        self._write_json(UPLOAD_MANIFEST, manifest)
 
         with mock.patch(
             "scripts.check_release_qa_matrix.verify_manifest_artifacts",

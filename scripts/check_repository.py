@@ -184,7 +184,7 @@ featuring_manifest = json.loads(
     (ROOT / "growth/featuring/manifest.json").read_text(encoding="utf-8")
 )
 upload_manifest = json.loads(
-    (ROOT / "store/upload-manifest-1.1.0.json").read_text(encoding="utf-8")
+    (ROOT / "store/upload-manifest-1.2.0.json").read_text(encoding="utf-8")
 )
 quality_gates = json.loads(
     (ROOT / "growth/quality/gates.json").read_text(encoding="utf-8")
@@ -444,8 +444,8 @@ growth_release_versions = {
     match.group(1) if match is not None else None
     for match in (android_version_name, wear_version_name, ios_marketing_version)
 }
-if growth_release_versions != {"1.1.0"}:
-    fail("phone, Wear OS, and Apple targets must use coordinated growth version 1.1.0")
+if growth_release_versions != {"1.2.0"}:
+    fail("phone, Wear OS, and Apple targets must use coordinated growth version 1.2.0")
 if "implementation(libs.androidx.core.splashscreen)" not in wear:
     fail("Wear OS must use the AndroidX splash screen compatibility library")
 
@@ -639,7 +639,7 @@ if primary_section_positions != sorted(primary_section_positions):
 
 first_forecast_tip_contract = (
     "onAddLocationFromFirstForecastTip: () -> Unit",
-    "FirstForecastTip(\n                                onAddLocationFromFirstForecastTip,\n                                onDismissFirstForecastTip",
+    "FirstForecastTip(\n                                    onAddLocationFromFirstForecastTip,\n                                    onDismissFirstForecastTip",
     "private fun FirstForecastTip(onAddLocation: () -> Unit, onDismiss: () -> Unit)",
     "onClick = onAddLocation",
     "Res.string.first_forecast_tip_add_city",

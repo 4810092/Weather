@@ -1,5 +1,7 @@
 # Store release material
 
+Candidate 20 uses source `f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4` for phone `1.2.0 (20)`, Wear OS `1.2.0 (1000020)`, and Apple `1.2.0 (20)`. Only Apple is planned for store delivery. Build 20 awaits signing and distribution checks. [Build 20 source](../growth/quality/release20-iphone-duo-2026-12-16.md) [Build 19 signing](../growth/quality/signed-candidate-run-47679595698.md)
+
 Nimbo 1.1.0 shipped from revision `1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0`. Apple released build 19 on December 8, 2026 in 175 territories for iPhone, iPad and Apple Watch. Google Play published Android 19 and Wear OS 1000019 on December 11. On December 16 both Google releases showed 100% rollout in all 178 configured countries and regions, including Uzbekistan. The Uzbekistan storefronts listed Nimbo in both stores. [Signing evidence](../growth/quality/signed-candidate-run-47679595698.md) [Build 19 source](../growth/quality/release19-widget-suspension-2026-12-06.md) [Build 18 signing](../growth/quality/signed-candidate-run-47612374405.md)
 
 This directory contains version-controlled metadata, declarations, artwork,
@@ -14,18 +16,10 @@ creative-set references, experiment gates, and marketing/support/privacy URLs.
 Its `product.release` identifies the coordinated candidate described by the
 repository, not the currently public store versions; the validator requires it
 to match the Android, Wear OS, and Apple source versions.
-`upload-manifest-1.1.0.json` schema version 2 resolves each store surface to its
-exact locale, metadata, creative, and artifact source-sync state. It remains
-top-level `draft-blocked`: phone 12, Wear 1000012, and Apple build 12 from
-source `0faf1105cc5da072e4e9ee043c46e2e9de4f4ada` are atomically verified-current
-with exact signed hashes. Runtime evidence remains null and blocked. Protected signing run
-`36361077488` passed for the exact set. Local validation and independent byte
-verification passed. Delivery, runtime QA, review, rollout, and public
-availability remain separate, unfinished stages. Build-11 hashes are retained only
-as historical-superseded provenance. The full `source_revision` is shared with
-the release/source gate; `check_release_qa_matrix.py` fails if it differs from
-current product/build inputs or either authority drifts. Historical observations
-cannot satisfy current runtime fields.
+`upload-manifest-1.2.0.json` identifies the coordinated candidate. The archived
+`upload-manifest-1.1.0.json` retains the published hashes and runtime evidence.
+The exact-source gate compares the product commit with all build inputs. Each
+new release requires its own verified bytes and runtime observations.
 
 On September 28, App Store Connect showed older build 10 as Pending Developer
 Release and build 11 as the newest TestFlight binary. Neither is the current
@@ -46,9 +40,9 @@ directory with this layout (the AAB/IPA names come from the manifest):
 
 ```text
 <artifact-root>/
-├── nimbo-phone-1.1.0-vc12.aab
-├── nimbo-phone-1.1.0-vc12-mapping.txt
-├── nimbo-wear-1.1.0-vc1000012.aab
+├── nimbo-phone-1.2.0-vc20.aab
+├── nimbo-phone-1.2.0-vc20-mapping.txt
+├── nimbo-wear-1.2.0-vc1000020.aab
 ├── Nimbo.ipa
 ├── Nimbo.xcarchive/
 └── ExportOptions.plist
@@ -117,7 +111,7 @@ localization, and the UZ Custom Product Page maps its `en-GB` payload to Uzbek
 copy/assets while `ru-RU` maps to Russian copy/assets. Its keyword lists are
 planned candidates, not proof that the terms can already be assigned. Apple
 only offers terms from the latest approved base version, so the assignment gate
-remains blocked and the required sequence is: submit the base 1.1.0 keywords,
+remains blocked and the required sequence is: submit the base 1.2.0 keywords,
 wait for base-version approval, and only then assign Custom Product Page
 keywords. The installed app continues to use its complete Uzbek localization.
 The upload manifest explicitly aliases default-listing `en-GB` screenshots and

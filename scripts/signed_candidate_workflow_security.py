@@ -7,7 +7,7 @@ import hashlib
 import re
 
 
-WORKFLOW_SHA256 = "2fde461ce5f3bcf7d3da96e1bb73e3b1697dff235ff425cb462ddedbe534456b"
+WORKFLOW_SHA256 = "01f901708719d45f3c51659138ad20f78d2791c7956ab9110d29eb2475b96ec6"
 FORBIDDEN_GRADLE_VERIFICATION_OVERRIDES = (
     "--write-verification-metadata",
     "--dependency-verification",
@@ -154,23 +154,23 @@ REVIEWED_VERIFIER_SHA256 = {
     "release_artifact_verifier.py": "584c08f0acf308a4362a6f9205495a6b730694d3f6438e1499a82abaa0d2f35b",
 }
 BUILD_RUN_SHA256 = {
-    "Resolve exact release source and unsigned staging paths": "e7f591227861f1cb074317294a06906ff7da5e27e8c7c022f42e7a2244aef940",
+    "Resolve exact release source and unsigned staging paths": "0a2ab4220fa1c9dec29e2015da80277eed889a997b8d8442ed9a4b6459caf745",
     "Validate and seal exact release inputs": "37d37396443480fa2e7ab29160867b13441a393d4d9eca9cd4e3a6ee9792dc2b",
     "Build exact-source Android phone and Wear bundles": "4434b4ee00d860ab3c1777257197196d1933e55cfb5704d34a911d42c302e1dd",
-    "Build exact-source unsigned Apple archive": "2cbd799de05ca85a6f7027b3efacbe6706ee7ba8d5fe885f25a02f6f20f1c249",
+    "Build exact-source unsigned Apple archive": "b1b9818bb63dbe293b6f6a67e72f4c738bd4db8d24b4ae130914df80f9090609",
     "Verify exact release inputs remained sealed": "bf482cff97dddc861c853a9047bdb6f8c6284f6d381d026125d1f7fbfd3362d8",
     "Package inert unsigned build outputs": "4fed4cdb3bf2d514f0c4f57468527629a28466288e5dd71ea64cee150260051e",
     "Remove unsigned build clone": "e76ab6f50b0eab2675461657cb4d3ce9e767cd4c481ca5206ac97222680a3ee5",
 }
 SIGN_RUN_SHA256 = {
-    "Validate and unpack inert unsigned inputs": "9a1b2c0f679f3bb504535a2d3e201f0d5b7ad3df48a78629bcb231c8ebf111cd",
+    "Validate and unpack inert unsigned inputs": "66e9d4caf20d12fd5819275dfdf53e1d974a5c33943b3d0cf806d4dc13d8f743",
     "Fetch pinned Bundletool": "8654644e5fab003fd6b3e98bd8b61d3e9f1f7f1bf76fa290458095bc9875cc79",
     "Decode protected signing material outside the checkout": "f2485c2e40ade88500f2b583a7226a970553dce44a851b4c4ba92de6b35bc9ac",
     "Upload-sign Android phone and Wear bundles": "fced7db2bc082b396bd326021a2a0adcc860932d32aa1a63c271d8141f23a9bc",
     "Install ephemeral Apple identity and exact profiles": "dab7eb35e6873dba611735a01628f12243aad5b73e34ba90d3657a6a5fd4dba4",
     "Export and retain distribution-signed Apple candidate": "2fbe7e66b71018577dc839c19b44c5d0b7f465050baacdc7c45e901161532a8b",
     "Destroy signing material before byte verification": "0821e57e2755cf08959d8cd1fdb55f043a54f937baf69584b39203936b2e9c8e",
-    "Byte-verify the complete signed candidate": "90d4fe173d08ed1ddc10585f814625bca178dd82552b62954dafbf8541ed1219",
+    "Byte-verify the complete signed candidate": "85072b11b2f1eff949a55cf02688779f5c287500eb97123eb151daf311699287",
     "Destroy ephemeral signing material": "3f3b4c37fbe6ac8e436cc9f7d207f1dcc0c9065f761b2d5a55fdb299b26186d1",
 }
 
@@ -332,8 +332,8 @@ def validate_signed_candidate_workflow(text: str) -> list[str]:
             failures.append(f"{job_name} must not define job-level env")
         if any(line.startswith("    permissions:") for line in job):
             failures.append(f"{job_name} must not override permissions")
-        if "    runs-on: macos-26" not in job:
-            failures.append(f"{job_name} must use the standard macos-26 runner")
+        if "    runs-on: xcode-27" not in job:
+            failures.append(f"{job_name} must use the standard xcode-27 runner")
     if "secrets." in "\n".join(build) or "secrets[" in "\n".join(build):
         failures.append("unsigned build job must never reference secrets")
     build_text = "\n".join(build)

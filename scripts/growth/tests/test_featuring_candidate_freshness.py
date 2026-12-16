@@ -20,7 +20,7 @@ class FeaturingCandidateFreshnessTest(unittest.TestCase):
             (ROOT / "growth/featuring/manifest.json").read_text(encoding="utf-8")
         )
         cls.upload = json.loads(
-            (ROOT / "store/upload-manifest-1.1.0.json").read_text(encoding="utf-8")
+            (ROOT / "store/upload-manifest-1.2.0.json").read_text(encoding="utf-8")
         )
         cls.gates = json.loads(
             (ROOT / "growth/quality/gates.json").read_text(encoding="utf-8")

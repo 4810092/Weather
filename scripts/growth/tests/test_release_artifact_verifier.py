@@ -777,7 +777,7 @@ class ReleaseArtifactVerifierTest(unittest.TestCase):
 
     def test_repository_manifest_passes_static_current_contract(self) -> None:
         manifest = json.loads(
-            (ROOT / "store/upload-manifest-1.1.0.json").read_text(encoding="utf-8")
+            (ROOT / "store/upload-manifest-1.2.0.json").read_text(encoding="utf-8")
         )
         failures: list[str] = []
 

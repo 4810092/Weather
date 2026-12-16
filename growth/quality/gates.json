@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-16",
   "gates": {
     "ios_crash_gate": {
       "status": "blocked",
       "blocks_publication": true,
-      "reason": "The build-19 distribution widget and main-app background checks passed. The post-event iPhone 8 Plus scan found four historical build-16 widget reports and zero build-19 reports. The growth stability gate still requires the historical production diagnostics and source-defined post-rollout stability evidence. See growth/quality/release19-widget-suspension-2026-12-06.md and growth/quality/ios-crash-gate.md."
+      "reason": "The distribution build requires a natural background refresh and crash inspection. Build 19 observations cannot establish build 20 stability. See growth/quality/release20-iphone-duo-2026-12-16.md."
     },
     "open_meteo_promotion_clearance": {
       "status": "pass",
@@ -13,21 +13,21 @@
       "reason": "The complete authenticated Gmail record was checked read-only on 2026-08-29. The 06:05:07 +05:00 request described Nimbo as free and non-monetized, with no subscriptions, advertising, paid features, affiliate links, accounts, analytics SDK, or sale of user data, and limited promotion to unpaid localized posts, one personalized contact plus at most one follow-up, genuine Apple/Google editorial submissions, and ordinary unpaid links. At 17:25 +05:00, Nicoletta Addimando via OpenMeteo GmbH replied in ticket 234272 and explicitly confirmed that under those terms Nimbo is entitled to use the non-commercial API. This pass is limited to that exact scope and the published Free API limits; monetization, paid promotion, attribution removal, limit changes, or other material facts require a new licensing decision."
     },
     "android_physical_smoke": {
-      "status": "pass",
+      "status": "blocked",
       "blocks_publication": true,
       "next_action": "Check production crash and ANR rates in Uzbekistan for phone 19 and Wear OS 1000019 after the 1.1.0 rollout and before scaling acquisition.",
-      "reason": "Phone 19 and Wear 1000019 passed the Galaxy S22 Ultra, tablet emulator and paired Wear OS emulator checks. A scheduled phone refresh reached the watch before the phone app reopened. On December 10 the owner moved the UZ crash and ANR check for 1.1.0 to after rollout. Both rates remain unknown. See growth/quality/release19-widget-suspension-2026-12-06.md."
+      "reason": "Phone 20 and Wear 1000020 require source-bound runtime verification before any Play delivery. The published versions remain 19 and 1000019. See growth/quality/release20-iphone-duo-2026-12-16.md."
     },
     "ios_physical_smoke": {
-      "status": "pass",
+      "status": "blocked",
       "blocks_publication": true,
-      "reason": "Both physical iPhones confirmed TestFlight 19. The iPhone 8 Plus widgets refreshed naturally, then iOS invoked the Nimbo host at 07:34:25 Istanbul on December 7. The post-event scan found zero build-19 reports. The paired Apple Watch matched the phone forecast, and iPad simulator share and widget checks passed. See growth/quality/release19-widget-suspension-2026-12-06.md."
+      "reason": "Build 20 requires source-bound Duo posture changes, iPhone and iPad forecast, widget, share sheet and watch handoff checks. See growth/quality/release20-iphone-duo-2026-12-16.md."
     },
     "release_artifact_source_sync": {
-      "status": "pass",
+      "status": "blocked",
       "blocks_publication": true,
-      "source_revision": "1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0",
-      "reason": "Protected signing run 47679595698 and independent local byte verification confirmed the atomic 3/3 artifact set for phone 19, Wear 1000019 and Apple build 19 from 1b6763bfe05e51d7dfe3a390eabf25ccc39d90f0. The artifact hashes, Android upload certificate and mapping, Apple distribution signatures and provisioning, archive and dSYMs matched the signing receipt. See growth/quality/signed-candidate-run-47679595698.md."
+      "source_revision": "f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4",
+      "reason": "Product source f4227ff6aa757434dc9b5a6c8a33ca83f95d24f4 defines phone 20, Wear 1000020 and Apple 20. The manifest atomically marks Apple, phone, and Wear artifacts blocked. Protected signing and independent byte verification are pending. See growth/quality/release20-iphone-duo-2026-12-16.md."
     },
     "domain_activation": {
       "status": "pass",
@@ -41,5 +41,5 @@
     }
   },
   "scale_status": "hold",
-  "scale_status_reason": "Public acquisition remains on hold pending production iOS stability evidence and post-rollout Android and Wear OS Vitals in Uzbekistan."
+  "scale_status_reason": "Public acquisition remains on hold while build 20 awaits signing and distribution acceptance."
 }
