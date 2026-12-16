@@ -145,7 +145,6 @@
     }
   ],
   "blocking_gates": [
-    "Google Play approval of both production releases in submission 18",
     "App Store base 1.1.0 keyword approval before CPP keyword assignment"
   ],
   "post_release_checks": [

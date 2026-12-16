@@ -102,6 +102,38 @@ class GooglePlayReleaseStatusTest(unittest.TestCase):
         read.assert_called_once_with(status.REPORTING + "/anrRateMetricSet")
         self.assertEqual(result["dailyPercent"], {"19": {}, "1000019": {}})
 
+    def test_public_series_starts_after_rollout_and_uses_only_complete_days(self):
+        fresh = {"freshnessInfo": {"freshnesses": [{
+            "aggregationPeriod": "DAILY",
+            "latestEndTime": status.boundary(date(2026, 12, 15)),
+        }]}}
+        phone = report_row()
+        phone["startTime"] = status.boundary(date(2026, 12, 11))
+        with patch.object(status, "read_google", side_effect=[fresh, {"rows": [phone]}]) as read:
+            rates = status.daily_rates("crashRateMetricSet", date(2026, 12, 16), cohort="OS_PUBLIC")
+        query = read.call_args.args[1]
+        self.assertEqual(query["userCohort"], "OS_PUBLIC")
+        self.assertEqual(query["filter"], 'countryCode = "UZ"')
+        self.assertEqual(query["timelineSpec"]["startTime"], phone["startTime"])
+        self.assertEqual(query["timelineSpec"]["endTime"], status.boundary(date(2026, 12, 15)))
+        self.assertEqual(rates["dailyPercent"], {"19": {"2026-12-11": 0.0}, "1000019": {}})
+        with patch.object(status, "read_google", side_effect=[fresh, {"rows": [report_row()]}]):
+            with self.assertRaisesRegex(ValueError, "unexpected or duplicate day"):
+                status.daily_rates("crashRateMetricSet", date(2026, 12, 16), cohort="OS_PUBLIC")
+
+    @patch.dict(os.environ, NIMBO_PLAY_STATUS_SCOPE="playdeveloperreporting")
+    def test_status_output_keeps_public_metrics_separate_from_testers(self):
+        def read_rates(resource, today, *, cohort):
+            return {"cohort": cohort, "metric": status.METRICS[resource]}
+
+        with patch.object(status, "daily_rates", side_effect=read_rates), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(status.main(), 0)
+        report = json.loads(output.getvalue())
+        for metric in status.METRICS.values():
+            self.assertEqual(report[metric], {"cohort": "APP_TESTERS", "metric": metric})
+            self.assertEqual(report["OS_PUBLIC"][metric], {"cohort": "OS_PUBLIC", "metric": metric})
+
     @patch.dict(os.environ, NIMBO_PLAY_STATUS_SCOPE="androidpublisher", NIMBO_PLAY_STATUS_TOKEN="dummy")
     @patch("urllib.request.build_opener")
     def test_restricts_token_destinations_and_redacts_http_errors(self, opener):

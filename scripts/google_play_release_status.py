@@ -1,4 +1,4 @@
-"""Read the two Nimbo 1.1.0 production states and daily UZ tester rates.
+"""Read Nimbo 1.1.0 production states and separate UZ tester and public rates.
 
 Only normalized observations leave the runner. An empty series or a missing
 release is unknown. This probe never authorizes or triggers a rollout.
@@ -22,6 +22,8 @@ REPORTING = f"https://playdeveloperreporting.googleapis.com/v1beta1/apps/{PACKAG
 TARGETS = {"production": (19, "PHONE"), "wear:production": (1000019, "WEAR")}
 # Both Internal releases became available on December 6 Pacific time.
 FIRST_FULL_DAY = date(2026, 12, 7)
+# Play published both releases on December 10 at 22:33 Pacific time.
+FIRST_FULL_PUBLIC_DAY = date(2026, 12, 11)
 PACIFIC = ZoneInfo("America/Los_Angeles")
 METRICS = {
     "crashRateMetricSet": "userPerceivedCrashRate",
@@ -98,7 +100,8 @@ def read_day(value: dict) -> date:
     return date(value["year"], value["month"], value["day"])
 
 
-def tester_rates(resource: str, today: date) -> dict:
+def daily_rates(resource: str, today: date, *, cohort: str) -> dict:
+    first_day = {"APP_TESTERS": FIRST_FULL_DAY, "OS_PUBLIC": FIRST_FULL_PUBLIC_DAY}[cohort]
     metric = METRICS[resource]
     url = f"{REPORTING}/{resource}"
     metadata = read_google(url)
@@ -107,10 +110,14 @@ def tester_rates(resource: str, today: date) -> dict:
         if item["aggregationPeriod"] == "DAILY"
     ]
     end = min(today, read_day(daily["latestEndTime"]))
-    start = max(FIRST_FULL_DAY, end - timedelta(days=7))
+    start = max(first_day, end - timedelta(days=7))
     devices = {str(code): device for code, device in TARGETS.values()}
     series = {code: {} for code in devices}
-    result = {"endExclusive": end.isoformat(), "dailyPercent": series}
+    result = {
+        "startInclusive": min(start, end).isoformat(),
+        "endExclusive": end.isoformat(),
+        "dailyPercent": series,
+    }
     if end <= start:
         return result
 
@@ -122,7 +129,7 @@ def tester_rates(resource: str, today: date) -> dict:
             "startTime": boundary(start),
             "endTime": boundary(end),
         },
-        "userCohort": "APP_TESTERS",
+        "userCohort": cohort,
         "dimensions": ["countryCode", "versionCode", "deviceType"],
         "filter": 'countryCode = "UZ"',
         "metrics": [metric],
@@ -156,13 +163,22 @@ def tester_rates(resource: str, today: date) -> dict:
     return result
 
 
+def tester_rates(resource: str, today: date) -> dict:
+    return daily_rates(resource, today, cohort="APP_TESTERS")
+
+
 def main() -> int:
     try:
         if os.environ["NIMBO_PLAY_STATUS_SCOPE"] == "androidpublisher":
             report = production_status()
         elif os.environ["NIMBO_PLAY_STATUS_SCOPE"] == "playdeveloperreporting":
             today = datetime.now(PACIFIC).date()
+            # Preserve the existing tester series for consumers of older artifacts.
             report = {metric: tester_rates(key, today) for key, metric in METRICS.items()}
+            report["OS_PUBLIC"] = {
+                metric: daily_rates(key, today, cohort="OS_PUBLIC")
+                for key, metric in METRICS.items()
+            }
         else:
             raise ValueError("unknown status scope")
     except urllib.error.HTTPError as error:
@@ -171,7 +187,7 @@ def main() -> int:
             # Only emit field names from our own allowlist, never response text.
             message = error.read(8192).lower()
             fields = ("filter", "versionCode", "deviceType", "countryCode", "dimensions",
-                      "userCohort", "APP_TESTERS", "metrics", "aggregationPeriod", "timelineSpec")
+                      "userCohort", "APP_TESTERS", "OS_PUBLIC", "metrics", "aggregationPeriod", "timelineSpec")
             hints = [key for key in fields if key.lower().encode() in message]
             if hints:
                 detail = " (" + ", ".join(hints) + ")"
