@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">무엇을 입을까요?</string>
+    <string name="clothing_winter_coat">겨울 코트와 장갑이 좋아요.</string>
+    <string name="clothing_warm_jacket">따뜻한 재킷이 좋아요.</string>
+    <string name="clothing_light_jacket">얇은 재킷이 좋아요.</string>
+    <string name="clothing_light_layers">얇은 옷을 겹쳐 입으세요.</string>
+    <string name="clothing_breathable">가볍고 통풍이 잘되는 옷이 좋아요.</string>
+    <string name="clothing_wet">방수 신발을 추천해요.</string>
+</resources>

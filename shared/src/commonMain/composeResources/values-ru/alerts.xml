@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">Уведомления о погоде</string>
+    <string name="alerts_description">По местному времени выбранного города. О дожде и росте AQI предупредим за 30 минут. Время доставки зависит от обновления прогноза и устройства.</string>
+    <string name="alert_rain">Ожидается дождь</string>
+    <string name="alert_air">Ухудшение качества воздуха · AQI выше 100</string>
+    <string name="alert_morning">Утренний прогноз · 07:00</string>
+    <string name="alerts_denied">Разрешите уведомления Nimbo в настройках устройства.</string>
+</resources>

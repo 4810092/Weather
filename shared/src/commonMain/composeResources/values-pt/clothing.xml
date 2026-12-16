@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">O que vestir?</string>
+    <string name="clothing_winter_coat">Um casaco de inverno e luvas.</string>
+    <string name="clothing_warm_jacket">Um casaco quente.</string>
+    <string name="clothing_light_jacket">Um casaco leve.</string>
+    <string name="clothing_light_layers">Várias camadas finas.</string>
+    <string name="clothing_breathable">Roupa leve e respirável.</string>
+    <string name="clothing_wet">Prefira calçado impermeável.</string>
+</resources>

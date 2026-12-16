@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState as rememberVerticalScrollState
@@ -96,6 +97,7 @@ import uz.ganikhodjaev.weather.shared.domain.TemperatureComparison
 import uz.ganikhodjaev.weather.shared.domain.UpcomingInsight
 import uz.ganikhodjaev.weather.shared.domain.WeatherInsightEngine
 import uz.ganikhodjaev.weather.shared.domain.WeatherInsights
+import uz.ganikhodjaev.weather.shared.domain.clothingAdvice
 import uz.ganikhodjaev.weather.shared.formatShareMessage
 import uz.ganikhodjaev.weather.shared.model.DailyForecast
 import uz.ganikhodjaev.weather.shared.model.DisplayUnits
@@ -133,6 +135,7 @@ internal fun WeatherScreen(
     onAddLocationFromFirstForecastTip: () -> Unit,
     onDismissFirstForecastTip: () -> Unit,
     themePreference: ThemePreference,
+    alertSettings: @Composable () -> Unit = {},
     onThemePreferenceChanged: (ThemePreference) -> Unit
 ) {
     var page by rememberSaveable { mutableStateOf("forecast") }
@@ -184,6 +187,7 @@ internal fun WeatherScreen(
                         onUnitPreferenceChanged,
                         onThemePreferenceChanged,
                         reviewUrl,
+                        alertSettings,
                         { page = "forecast" },
                         { page = "licenses" }
                     )
@@ -762,116 +766,139 @@ private fun WeatherContent(
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wideLayout = maxWidth >= 720.dp && LocalDensity.current.fontScale <= 1.4f
+            val split = LocalForecastDivision.current?.split(
+                maxWidth.value,
+                maxHeight.value,
+                LocalLayoutDirection.current == LayoutDirection.Rtl
+            )
+            val wideLayout = split == null &&
+                maxWidth >= 720.dp &&
+                LocalDensity.current.fontScale <= 1.4f
             val horizontalPadding = if (wideLayout) 32.dp else NimboLayout.Gutter
             val recentDays = remember(weather) { recentDaySummaries(weather) }
             val openPage = rememberWebPageOpener()
-            Column(
-                Modifier.align(Alignment.TopCenter).widthIn(max = 1120.dp).fillMaxSize()
-                    .padding(vertical = 8.dp)
-            ) {
-                CenteredSection(horizontalPadding) {
-                    WeatherHeader(state, onRefresh, onChangeLocation, onSettings)
-                }
-                Column(
-                    Modifier.weight(1f).verticalScroll(rememberVerticalScrollState())
-                        .testTag("forecast-scroll")
-                ) {
-                    CenteredSection(horizontalPadding) {
-                        Spacer(Modifier.height(12.dp))
-                        CurrentSummary(state, condition, insights, now)
-                    }
-                    Spacer(Modifier.height(20.dp))
-                    Timeline(
-                        weather,
-                        selected,
-                        state.displayUnits,
-                        horizontalPadding,
-                        onSelected = { selectedEpoch = it.epochSeconds },
-                        onCurrent = { selectedEpoch = null },
-                        now = weather.observedAtEpochSeconds
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    CenteredSection(horizontalPadding) {
-                        if (wideLayout) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                                Column(Modifier.weight(1f)) {
-                                    SelectedHour(
-                                        selected,
-                                        weather.location.timezone,
-                                        state.displayUnits
-                                    )
-                                }
-                                Column(Modifier.weight(1f)) {
-                                    OutsideCard(
-                                        outside,
-                                        weather.location.timezone,
-                                        state.displayUnits
-                                    )
-                                }
-                            }
-                        } else {
-                            SelectedHour(selected, weather.location.timezone, state.displayUnits)
+            var selectedDay by rememberSaveable(weather.location.id) { mutableStateOf<Long?>(null) }
+            var focusedDay by rememberSaveable(weather.location.id) { mutableStateOf(false) }
+            val dayScroll = rememberLazyListState()
+            Box(Modifier.align(Alignment.TopCenter).widthIn(max = 1120.dp).fillMaxSize()) {
+                ForecastPanes(
+                    split = split,
+                    focusDetails = focusedDay,
+                    header = {
+                        CenteredSection(horizontalPadding) {
+                            WeatherHeader(state, onRefresh, onChangeLocation, onSettings)
                         }
-                    }
-                    if (weather.dailyForecast.isNotEmpty()) {
-                        Spacer(Modifier.height(18.dp))
-                        TenDayForecast(
-                            days = weather.dailyForecast,
-                            timezone = weather.location.timezone,
-                            units = state.displayUnits,
-                            contentPadding = horizontalPadding
+                    },
+                    summary = {
+                        CenteredSection(horizontalPadding) {
+                            Spacer(Modifier.height(12.dp))
+                            CurrentSummary(state, condition, insights, now)
+                        }
+                    },
+                    timeline = {
+                        Timeline(
+                            weather,
+                            selected,
+                            state.displayUnits,
+                            horizontalPadding,
+                            onSelected = {
+                                focusedDay = false
+                                selectedEpoch = it.epochSeconds
+                            },
+                            onCurrent = {
+                                focusedDay = false
+                                selectedEpoch = null
+                            },
+                            now = weather.observedAtEpochSeconds
                         )
-                    }
-                    if (!wideLayout) {
+                    },
+                    hour = {
                         Spacer(Modifier.height(16.dp))
                         CenteredSection(horizontalPadding) {
-                            OutsideCard(outside, weather.location.timezone, state.displayUnits)
+                            if (wideLayout) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                                    Column(Modifier.weight(1f)) {
+                                        SelectedHour(selected, weather, state.displayUnits, now)
+                                    }
+                                    Column(Modifier.weight(1f)) {
+                                        OutsideCard(
+                                            outside,
+                                            weather.location.timezone,
+                                            state.displayUnits
+                                        )
+                                    }
+                                }
+                            } else {
+                                SelectedHour(selected, weather, state.displayUnits, now)
+                            }
                         }
-                    }
-                    if (state.showFirstForecastTip) {
-                        Spacer(Modifier.height(16.dp))
-                        CenteredSection(horizontalPadding) {
-                            FirstForecastTip(
-                                onAddLocationFromFirstForecastTip,
-                                onDismissFirstForecastTip
+                    },
+                    details = {
+                        if (weather.dailyForecast.isNotEmpty()) {
+                            Spacer(Modifier.height(18.dp))
+                            TenDayForecast(
+                                days = weather.dailyForecast,
+                                timezone = weather.location.timezone,
+                                units = state.displayUnits,
+                                contentPadding = horizontalPadding,
+                                selectedDay = selectedDay,
+                                onDay = {
+                                    selectedDay = it
+                                    focusedDay = it != null
+                                },
+                                dayScroll = dayScroll
                             )
                         }
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    WeatherDetails(state, recentDays, horizontalPadding, now)
-                    Spacer(Modifier.height(20.dp))
-                    CenteredSection(horizontalPadding) {
-                        Text(
-                            stringResource(
-                                Res.string.last_updated,
-                                localDateTime(
-                                    weather.fetchedAtEpochSeconds,
-                                    weather.location.timezone
-                                )
-                            ),
-                            color = MaterialTheme.colorScheme.secondary,
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            TextButton(onClick = { onShareText(shareMessage) }) {
-                                Icon(
-                                    painterResource(Res.drawable.ic_share),
-                                    null,
-                                    Modifier.size(18.dp)
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text(stringResource(Res.string.share_weather))
+                        if (!wideLayout) {
+                            Spacer(Modifier.height(16.dp))
+                            CenteredSection(horizontalPadding) {
+                                OutsideCard(outside, weather.location.timezone, state.displayUnits)
                             }
-                            TextButton(onClick = { openPage("https://open-meteo.com/") }) {
-                                Text(
-                                    stringResource(Res.string.attribution),
-                                    style = MaterialTheme.typography.labelSmall
+                        }
+                        if (state.showFirstForecastTip) {
+                            Spacer(Modifier.height(16.dp))
+                            CenteredSection(horizontalPadding) {
+                                FirstForecastTip(
+                                    onAddLocationFromFirstForecastTip,
+                                    onDismissFirstForecastTip
                                 )
                             }
                         }
+                        Spacer(Modifier.height(16.dp))
+                        WeatherDetails(state, recentDays, horizontalPadding, now)
+                        Spacer(Modifier.height(20.dp))
+                        CenteredSection(horizontalPadding) {
+                            Text(
+                                stringResource(
+                                    Res.string.last_updated,
+                                    localDateTime(
+                                        weather.fetchedAtEpochSeconds,
+                                        weather.location.timezone
+                                    )
+                                ),
+                                color = MaterialTheme.colorScheme.secondary,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                TextButton(onClick = { onShareText(shareMessage) }) {
+                                    Icon(
+                                        painterResource(Res.drawable.ic_share),
+                                        null,
+                                        Modifier.size(18.dp)
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(stringResource(Res.string.share_weather))
+                                }
+                                TextButton(onClick = { openPage("https://open-meteo.com/") }) {
+                                    Text(
+                                        stringResource(Res.string.attribution),
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                }
+                            }
+                        }
                     }
-                }
+                )
             }
         }
     }
@@ -1151,11 +1178,13 @@ private fun TenDayForecast(
     days: List<DailyForecast>,
     timezone: String,
     units: DisplayUnits,
-    contentPadding: Dp
+    contentPadding: Dp,
+    selectedDay: Long?,
+    onDay: (Long?) -> Unit,
+    dayScroll: LazyListState
 ) {
-    var selectedDay by rememberSaveable { mutableStateOf<Long?>(null) }
     val selected = days.firstOrNull { it.epochSeconds == selectedDay }
-    val cardWidth = (152 * LocalDensity.current.fontScale.coerceAtMost(2f)).dp
+    val cardScale = LocalDensity.current.fontScale.coerceAtMost(2f)
     val cardText = days.map { day ->
         listOf(
             ForecastCardText(
@@ -1180,50 +1209,76 @@ private fun TenDayForecast(
             )
         )
     }
-    val cardHeight = uniformForecastCardHeight(
-        cardText,
-        cardWidth - 32.dp,
-        listOf(16.dp, 16.dp, 28.dp) + List(4) { 8.dp }
-    )
-    NimboBackHandler(enabled = selected != null) { selectedDay = null }
+    NimboBackHandler(enabled = selected != null) { onDay(null) }
     Column {
         CenteredSection(contentPadding) {
             Text(stringResource(Res.string.ten_day_forecast), fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(10.dp))
-        LazyRow(
-            modifier = Modifier.fillMaxWidth().testTag("daily-forecast"),
-            contentPadding = PaddingValues(horizontal = contentPadding),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(days.size, key = { days[it].epochSeconds }) { index ->
-                val day = days[index]
-                val texts = cardText[index]
-                Column(
-                    Modifier.width(cardWidth).height(cardHeight)
-                        .nimboGlass(
-                            shape = RoundedCornerShape(18.dp),
-                            selected =
-                            selectedDay == day.epochSeconds
-                        )
-                        .clickable {
-                            selectedDay =
-                                if (selectedDay == day.epochSeconds) null else day.epochSeconds
-                        }
-                        .semantics(mergeDescendants = true) {
-                            this.selected =
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val dual = LocalForecastDivision.current != null
+            val innerWidth = maxWidth - contentPadding * 2
+            val columns = ((innerWidth + 8.dp) / (148 * cardScale).dp).toInt().coerceIn(1, 4)
+            val cardWidth = if (dual) {
+                (innerWidth - 8.dp * (columns - 1)) / columns
+            } else {
+                (152 * cardScale).dp
+            }
+            val cardHeight = uniformForecastCardHeight(
+                cardText,
+                cardWidth - 32.dp,
+                listOf(16.dp, 16.dp, 28.dp) + List(4) { 8.dp }
+            )
+            val offset = with(LocalDensity.current) {
+                ((innerWidth - cardWidth) / 2).roundToPx().coerceAtLeast(0)
+            }
+            LaunchedEffect(maxWidth, cardWidth, dual) {
+                val index = days.indexOfFirst { it.epochSeconds == selectedDay }
+                if (index >= 0) {
+                    if (dual) {
+                        dayScroll.scrollToItem(index / columns * columns)
+                    } else {
+                        dayScroll.scrollToItem(index, -offset)
+                    }
+                }
+            }
+            LazyRow(
+                state = dayScroll,
+                modifier = Modifier.fillMaxWidth().testTag("daily-forecast")
+                    .padding(horizontal = if (dual) contentPadding else 0.dp),
+                contentPadding = PaddingValues(horizontal = if (dual) 0.dp else contentPadding),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(days.size, key = { days[it].epochSeconds }) { index ->
+                    val day = days[index]
+                    val texts = cardText[index]
+                    Column(
+                        Modifier.width(cardWidth).height(cardHeight)
+                            .nimboGlass(
+                                shape = RoundedCornerShape(18.dp),
+                                selected =
                                 selectedDay == day.epochSeconds
-                            role = Role.Button
+                            )
+                            .clickable {
+                                onDay(
+                                    if (selectedDay == day.epochSeconds) null else day.epochSeconds
+                                )
+                            }
+                            .semantics(mergeDescendants = true) {
+                                this.selected =
+                                    selectedDay == day.epochSeconds
+                                role = Role.Button
+                            }
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(texts[0].text, style = texts[0].style)
+                        WeatherIcon(weatherCondition(day.weatherCode), Modifier.size(28.dp))
+                        Text(texts[1].text, style = texts[1].style)
+                        Text(texts[2].text, style = texts[2].style)
+                        day.precipitationProbabilityMax?.let {
+                            Text(texts[3].text, style = texts[3].style)
                         }
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(texts[0].text, style = texts[0].style)
-                    WeatherIcon(weatherCondition(day.weatherCode), Modifier.size(28.dp))
-                    Text(texts[1].text, style = texts[1].style)
-                    Text(texts[2].text, style = texts[2].style)
-                    day.precipitationProbabilityMax?.let {
-                        Text(texts[3].text, style = texts[3].style)
                     }
                 }
             }
@@ -1295,7 +1350,7 @@ private fun TenDayForecast(
                         }
                     }
                     GlassButton(onClick = {
-                        selectedDay = null
+                        onDay(null)
                     }) { Text(stringResource(Res.string.close_details)) }
                 }
             }
@@ -1563,7 +1618,12 @@ private fun UnitButton(
 }
 
 @Composable
-private fun SelectedHour(hour: WeatherHour, timezone: String, units: DisplayUnits) {
+private fun SelectedHour(
+    hour: WeatherHour,
+    weather: WeatherSnapshot,
+    units: DisplayUnits,
+    now: Long
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth().quietTransition(hour.epochSeconds)
@@ -1571,7 +1631,7 @@ private fun SelectedHour(hour: WeatherHour, timezone: String, units: DisplayUnit
             .padding(18.dp)
     ) {
         Text(
-            localDateTime(hour.epochSeconds, timezone),
+            localDateTime(hour.epochSeconds, weather.location.timezone),
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.testTag("selected-hour-time")
         )
@@ -1585,6 +1645,7 @@ private fun SelectedHour(hour: WeatherHour, timezone: String, units: DisplayUnit
         ) {
             HourDetails(hour, units)
         }
+        clothingAdvice(weather, hour, now)?.let { ClothingHint(it) }
     }
 }
 
@@ -1739,6 +1800,7 @@ private fun SettingsScreen(
     onUnits: (UnitPreference) -> Unit,
     onTheme: (ThemePreference) -> Unit,
     reviewUrl: String,
+    alertSettings: @Composable () -> Unit,
     onBack: () -> Unit,
     onLicenses: () -> Unit
 ) {
@@ -1762,6 +1824,7 @@ private fun SettingsScreen(
         )
         UnitsCard(state.unitPreference, state.displayUnits, onUnits)
         ThemeCard(theme, onTheme)
+        alertSettings()
         listOf(
             Res.string.about_nimbo to servicePageUrl(language),
             Res.string.help_and_feedback to servicePageUrl(language, "support"),

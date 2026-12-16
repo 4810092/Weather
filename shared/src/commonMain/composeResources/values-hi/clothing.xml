@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">क्या पहनें?</string>
+    <string name="clothing_winter_coat">सर्दियों का कोट और दस्ताने।</string>
+    <string name="clothing_warm_jacket">गर्म जैकेट।</string>
+    <string name="clothing_light_jacket">हल्की जैकेट।</string>
+    <string name="clothing_light_layers">हल्के कपड़ों की कुछ परतें।</string>
+    <string name="clothing_breathable">हल्के और हवादार कपड़े।</string>
+    <string name="clothing_wet">पानी से बचाने वाले जूते पहनें।</string>
+</resources>

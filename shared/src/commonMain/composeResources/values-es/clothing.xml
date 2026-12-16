@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">¿Qué me pongo?</string>
+    <string name="clothing_winter_coat">Abrigo de invierno y guantes.</string>
+    <string name="clothing_warm_jacket">Una chaqueta de abrigo.</string>
+    <string name="clothing_light_jacket">Una chaqueta ligera.</string>
+    <string name="clothing_light_layers">Varias capas finas.</string>
+    <string name="clothing_breathable">Ropa ligera y transpirable.</string>
+    <string name="clothing_wet">Conviene usar calzado impermeable.</string>
+</resources>

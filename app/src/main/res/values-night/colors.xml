@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_background">#1B2B37</color>
+    <color name="widget_sun_start">#13283C</color>
+    <color name="widget_sun_end">#40332E</color>
+    <color name="widget_cloud_start">#162837</color>
+    <color name="widget_cloud_end">#2D3947</color>
+    <color name="widget_rain_start">#142B48</color>
+    <color name="widget_rain_end">#153E40</color>
+    <color name="widget_snow_start">#162F48</color>
+    <color name="widget_snow_end">#254253</color>
+    <color name="widget_storm_start">#242842</color>
+    <color name="widget_storm_end">#3C324D</color>
+    <color name="widget_aqi_good">#6AE0B2</color>
+    <color name="widget_aqi_moderate">#FFCA6B</color>
+    <color name="widget_aqi_elevated">#FF94A8</color>
     <color name="widget_primary">#EDF4F8</color>
     <color name="widget_secondary">#C2D3DE</color>
     <color name="widget_tertiary">#A8BECD</color>

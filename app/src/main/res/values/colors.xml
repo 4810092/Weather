@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_background">#E8F0F5</color>
+    <color name="widget_sun_start">#CDEBFF</color>
+    <color name="widget_sun_end">#FFF2D7</color>
+    <color name="widget_cloud_start">#E9F0F5</color>
+    <color name="widget_cloud_end">#D7E2F1</color>
+    <color name="widget_rain_start">#CFE7F9</color>
+    <color name="widget_rain_end">#D8F5EF</color>
+    <color name="widget_snow_start">#F8FBFF</color>
+    <color name="widget_snow_end">#D8EDFF</color>
+    <color name="widget_storm_start">#DEE3FC</color>
+    <color name="widget_storm_end">#F1E9F9</color>
+    <color name="widget_aqi_good">#0B6C4D</color>
+    <color name="widget_aqi_moderate">#934D0B</color>
+    <color name="widget_aqi_elevated">#AB334F</color>
     <color name="widget_primary">#1A3040</color>
     <color name="widget_secondary">#374F60</color>
-    <color name="widget_tertiary">#526778</color>
+    <color name="widget_tertiary">#455E70</color>
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -11,6 +24,6 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="widget_accent">#42718C</color>
+    <color name="widget_accent">#376581</color>
     <color name="widget_divider">#C4D4DF</color>
 </resources>

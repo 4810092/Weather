@@ -52,6 +52,7 @@ private struct WeatherProvider: TimelineProvider {
 private struct NimboWidgetView: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let entry: WeatherEntry
 
     @ViewBuilder
@@ -164,6 +165,7 @@ private struct NimboWidgetView: View {
         isStale: Bool
     ) -> some View {
         let compact = family == .systemSmall
+        let airQuality = isStale ? nil : snapshot.airQuality
         return VStack(alignment: .leading, spacing: 0) {
             Text(snapshot.location)
                 .font(.subheadline.weight(.semibold))
@@ -184,24 +186,16 @@ private struct NimboWidgetView: View {
                             .symbolRenderingMode(.hierarchical)
                             .foregroundStyle(weatherTint)
                     }
-                    if snapshot.hasDailyRange {
-                        Text(rangeText(snapshot))
-                            .font(.caption.weight(.medium))
-                            .monospacedDigit()
-                            .foregroundStyle(detailColor)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            .accessibilityLabel(dailyRangeAccessibilityLabel(snapshot))
-                    }
+                    homeDetails(snapshot, compact: compact, airQuality: airQuality)
                 }
-                if !compact && (snapshot.rainChance != nil || snapshot.airQuality != nil) {
+                if !compact && (snapshot.rainChance != nil || airQuality != nil) {
                     Spacer(minLength: 0)
                     VStack(alignment: .leading, spacing: 5) {
                         if let precipitation = snapshot.precipitationLabel {
                             Text(precipitation)
                         }
-                        if let airQuality = snapshot.airQuality {
-                            Text("AQI \(airQuality)")
+                        if let airQuality {
+                            airQualityBadge(airQuality, compact: false)
                         }
                     }
                     .font(.subheadline.weight(.medium))
@@ -230,7 +224,104 @@ private struct NimboWidgetView: View {
             .accessibilityLabel(updateLabel(snapshot.updatedAt))
             .accessibilityValue(isStale ? String(localized: "Saved weather · update needed") : "")
         }
-        .nimboWidgetBackground(widgetBackgroundColor, compact: compact)
+        .nimboWidgetBackground(
+            homeBackground(snapshot.weatherCode, isStale: isStale),
+            compact: compact
+        )
+    }
+
+    @ViewBuilder
+    private func homeDetails(
+        _ snapshot: SurfaceWeatherSnapshot,
+        compact: Bool,
+        airQuality: Int?
+    ) -> some View {
+        if snapshot.hasDailyRange {
+            let range = Text(rangeText(snapshot))
+                .font(.caption.weight(.medium))
+                .monospacedDigit()
+                .foregroundStyle(detailColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .accessibilityLabel(dailyRangeAccessibilityLabel(snapshot))
+            if compact, let airQuality {
+                let combined = HStack(spacing: 5) {
+                    range
+                    airQualityBadge(airQuality, compact: true)
+                }
+                if #available(iOS 16.0, *) {
+                    ViewThatFits(in: .horizontal) {
+                        combined.fixedSize(horizontal: true, vertical: false)
+                        range
+                    }
+                } else if dynamicTypeSize <= .large && rangeText(snapshot).count <= 12 && airQuality < 1000 {
+                    // Keep the existing range legible on small iOS 15 home screens.
+                    combined
+                } else {
+                    range
+                }
+            } else {
+                range
+            }
+        } else if compact, let airQuality {
+            airQualityBadge(airQuality, compact: true)
+        }
+    }
+
+    private func airQualityBadge(_ value: Int, compact: Bool) -> some View {
+        let tint: Color
+        switch value {
+        case ...50: tint = skyColor(0x0B6C4D, 0x6AE0B2)
+        case ...100: tint = skyColor(0x934D0B, 0xFFCA6B)
+        default: tint = skyColor(0xAB334F, 0xFF94A8)
+        }
+        return HStack(spacing: 4) {
+            Circle()
+                .fill(tint)
+                .frame(width: compact ? 6 : 7, height: compact ? 6 : 7)
+                .accessibilityHidden(true)
+            Text("AQI \(value)")
+                .font(compact ? .caption2.weight(.semibold) : .subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .padding(.horizontal, compact ? 0 : 7)
+        .padding(.vertical, compact ? 0 : 3)
+        .background(Capsule().fill(tint.opacity(compact ? 0 : 0.12)))
+    }
+
+    private func skyColor(_ light: UInt32, _ dark: UInt32) -> Color {
+        let rgb = colorScheme == .dark ? dark : light
+        return Color(
+            red: Double((rgb >> 16) & 0xFF) / 255,
+            green: Double((rgb >> 8) & 0xFF) / 255,
+            blue: Double(rgb & 0xFF) / 255
+        )
+    }
+
+    private func homeBackground(_ code: Int, isStale: Bool) -> LinearGradient {
+        let colors: [Color]
+        if isStale {
+            colors = [widgetBackgroundColor, widgetBackgroundColor]
+        } else {
+            switch code {
+            case 0, 1, 2:
+                colors = [skyColor(0xCDEBFF, 0x13283C), skyColor(0xFFF2D7, 0x40332E)]
+            case 3, 45, 48:
+                colors = [skyColor(0xE9F0F5, 0x162837), skyColor(0xD7E2F1, 0x2D3947)]
+            case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82:
+                colors = [skyColor(0xCFE7F9, 0x142B48), skyColor(0xD8F5EF, 0x153E40)]
+            case 71, 73, 75, 77, 85, 86:
+                colors = [skyColor(0xF8FBFF, 0x162F48), skyColor(0xD8EDFF, 0x254253)]
+            case 95, 96, 99:
+                colors = [skyColor(0xDEE3FC, 0x242842), skyColor(0xF1E9F9, 0x3C324D)]
+            default:
+                colors = [widgetBackgroundColor, widgetBackgroundColor]
+            }
+        }
+        return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     private func homeUpdateTime(_ date: Date, compact: Bool) -> String {
@@ -402,7 +493,7 @@ private struct NimboWidgetViewPreviews: PreviewProvider {
 
 private extension View {
     @ViewBuilder
-    func nimboWidgetBackground(_ color: Color, compact: Bool) -> some View {
+    func nimboWidgetBackground<Surface: View>(_ color: Surface, compact: Bool) -> some View {
         if #available(iOS 17.0, *) {
             frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .containerBackground(for: .widget) { color }

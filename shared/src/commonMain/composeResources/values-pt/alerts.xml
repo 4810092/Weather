@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">Avisos meteorológicos</string>
+    <string name="alerts_description">Hora local da cidade escolhida. Avisos de chuva e AQI programados com 30 minutos de antecedência. A entrega depende do dispositivo e das atualizações da previsão.</string>
+    <string name="alert_rain">Chuva provável</string>
+    <string name="alert_air">Pior qualidade do ar · AQI acima de 100</string>
+    <string name="alert_morning">Previsão matinal · 07:00</string>
+    <string name="alerts_denied">Permita as notificações do Nimbo nas definições do dispositivo.</string>
+</resources>

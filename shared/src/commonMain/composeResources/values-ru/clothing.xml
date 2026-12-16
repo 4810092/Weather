@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">Что надеть?</string>
+    <string name="clothing_winter_coat">Зимнее пальто и перчатки.</string>
+    <string name="clothing_warm_jacket">Тёплую куртку.</string>
+    <string name="clothing_light_jacket">Лёгкую куртку.</string>
+    <string name="clothing_light_layers">Футболку и тонкую кофту.</string>
+    <string name="clothing_breathable">Лёгкую одежду из дышащей ткани.</string>
+    <string name="clothing_wet">Пригодится непромокаемая обувь.</string>
+</resources>

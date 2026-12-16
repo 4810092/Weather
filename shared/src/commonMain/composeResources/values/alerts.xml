@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">Weather notifications</string>
+    <string name="alerts_description">For the selected city, in its local time. Rain and AQI alerts are scheduled 30 minutes ahead. Timing depends on forecast updates and your device.</string>
+    <string name="alert_rain">Rain likely</string>
+    <string name="alert_air">Air quality · AQI above 100</string>
+    <string name="alert_morning">Morning forecast · 07:00</string>
+    <string name="alerts_denied">Allow notifications for Nimbo in your device settings.</string>
+</resources>

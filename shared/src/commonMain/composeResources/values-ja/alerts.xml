@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">天気の通知</string>
+    <string name="alerts_description">選択した都市の現地時間で、雨や大気質の悪化を30分前に通知するよう設定します。配信時刻は予報の更新状況や端末により異なります。</string>
+    <string name="alert_rain">雨の予報</string>
+    <string name="alert_air">大気質の悪化 · AQI 100超</string>
+    <string name="alert_morning">朝の予報 · 07:00</string>
+    <string name="alerts_denied">端末の設定でNimboの通知を許可してください。</string>
+</resources>

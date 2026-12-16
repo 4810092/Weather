@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">ماذا أرتدي؟</string>
+    <string name="clothing_winter_coat">معطفًا شتويًا وقفازات.</string>
+    <string name="clothing_warm_jacket">سترة دافئة.</string>
+    <string name="clothing_light_jacket">سترة خفيفة.</string>
+    <string name="clothing_light_layers">طبقات خفيفة من الملابس.</string>
+    <string name="clothing_breathable">ملابس خفيفة تسمح بمرور الهواء.</string>
+    <string name="clothing_wet">يُفضّل ارتداء حذاء مقاوم للماء.</string>
+</resources>

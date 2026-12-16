@@ -14,6 +14,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
+import uz.ganikhodjaev.weather.shared.alerts.scheduleForecastAlerts
 import uz.ganikhodjaev.weather.shared.data.WeatherDataSource
 import uz.ganikhodjaev.weather.shared.model.Location
 import uz.ganikhodjaev.weather.shared.model.WeatherSnapshot
@@ -41,6 +42,9 @@ class BackgroundWeatherUpdater(platformContext: PlatformContext) {
         ) { snapshot ->
             val units = repository.unitPreference().resolve(automaticUnitSystem())
             publishWeatherSnapshot(context, snapshot.surfaceForecast(units))
+            scheduleForecastAlerts(context, snapshot, units) {
+                repository.activeLocation()?.id == snapshot.location.id
+            }
         }
     }
 

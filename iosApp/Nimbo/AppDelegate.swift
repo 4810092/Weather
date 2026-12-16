@@ -87,6 +87,43 @@ private func makeBackgroundRefreshCompletion(
     }
 }
 
+// Query in layoutSubviews so UIKit observes the reservation as the hinge moves,
+// including when the window itself does not change size.
+@available(iOS 27.1, *)
+private final class ForecastRegionObserver: UIView {
+    let forecast: ForecastWindow
+
+    init(in view: UIView, forecast: ForecastWindow) {
+        self.forecast = forecast
+        super.init(frame: view.bounds)
+        autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        isUserInteractionEnabled = false
+        accessibilityElementsHidden = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let safe = bounds.inset(by: safeAreaInsets)
+        let divisions = reservedRegions(kind: .division, options: .includeInactive)
+        guard let region = divisions.first(where: { $0.isActive }) ?? divisions.first else {
+            forecast.clearDivision()
+            return
+        }
+        let rect = region.frame
+        let vertical = rect.height > rect.width
+        forecast.setDivision(
+            vertical: vertical,
+            start: vertical ? rect.minX - safe.minX : rect.minY - safe.minY,
+            end: vertical ? rect.maxX - safe.minX : rect.maxY - safe.minY,
+            extent: vertical ? safe.width : safe.height,
+            active: region.isActive
+        )
+    }
+}
+
 private func storedInterfaceStyle() -> UIUserInterfaceStyle {
     switch UserDefaults.standard.string(forKey: nimboThemePreferenceKey) {
     case "Light":
@@ -213,13 +250,18 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
-        let rootViewController = MainViewControllerKt.MainViewController()
+        let forecast = ForecastWindow()
+        let rootViewController = MainViewControllerKt.MainViewController(window: forecast)
         let interfaceStyle = storedInterfaceStyle()
         window.overrideUserInterfaceStyle = interfaceStyle
         rootViewController.overrideUserInterfaceStyle = interfaceStyle
         rootViewController.view.backgroundColor = nimboBackgroundColor
         window.backgroundColor = nimboBackgroundColor
         window.rootViewController = rootViewController
+        if #available(iOS 27.1, *) {
+            let view = rootViewController.view!
+            view.insertSubview(ForecastRegionObserver(in: view, forecast: forecast), at: 0)
+        }
         window.makeKeyAndVisible()
         self.window = window
     }

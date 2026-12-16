@@ -55,6 +55,7 @@ kotlin {
             implementation(libs.sqldelight.coroutines)
         }
         androidMain.dependencies {
+            implementation(libs.androidx.work.runtime)
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.fragment)
             implementation(libs.ktor.client.okhttp)

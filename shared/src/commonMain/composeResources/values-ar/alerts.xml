@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">إشعارات الطقس</string>
+    <string name="alerts_description">بالتوقيت المحلي للمدينة المختارة. تُجدول تنبيهات المطر وجودة الهواء قبل 30 دقيقة. يعتمد وصولها على تحديث التوقعات والجهاز.</string>
+    <string name="alert_rain">أمطار متوقعة</string>
+    <string name="alert_air">تراجع جودة الهواء · مؤشر AQI فوق 100</string>
+    <string name="alert_morning">توقعات الصباح · 07:00</string>
+    <string name="alerts_denied">اسمح بإشعارات Nimbo من إعدادات الجهاز.</string>
+</resources>

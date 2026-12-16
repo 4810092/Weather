@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">Hava durumu bildirimleri</string>
+    <string name="alerts_description">Seçilen şehrin yerel saati kullanılır. Yağmur ve AQI bildirimleri 30 dakika öncesine planlanır. Teslim zamanı tahmin güncellemelerine ve cihazınıza bağlıdır.</string>
+    <string name="alert_rain">Yağmur bekleniyor</string>
+    <string name="alert_air">Hava kalitesi düşüyor · AQI 100’ün üzerinde</string>
+    <string name="alert_morning">Sabah tahmini · 07:00</string>
+    <string name="alerts_denied">Cihaz ayarlarından Nimbo bildirimlerine izin verin.</string>
+</resources>

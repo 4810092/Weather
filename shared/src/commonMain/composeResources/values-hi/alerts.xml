@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">मौसम की सूचनाएँ</string>
+    <string name="alerts_description">चुने गए शहर के स्थानीय समय के अनुसार। बारिश और AQI की सूचनाएँ 30 मिनट पहले के लिए तय होती हैं। मिलने का समय पूर्वानुमान के अपडेट और डिवाइस पर निर्भर है।</string>
+    <string name="alert_rain">बारिश की संभावना</string>
+    <string name="alert_air">हवा की गुणवत्ता में गिरावट · AQI 100 से अधिक</string>
+    <string name="alert_morning">सुबह का पूर्वानुमान · 07:00</string>
+    <string name="alerts_denied">डिवाइस की सेटिंग में Nimbo की सूचनाओं की अनुमति दें।</string>
+</resources>

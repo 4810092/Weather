@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">Wettermitteilungen</string>
+    <string name="alerts_description">Ortszeit der gewählten Stadt. Hinweise zu Regen und AQI sind 30 Minuten vorher geplant. Die Zustellung hängt von der Aktualisierung und dem Gerät ab.</string>
+    <string name="alert_rain">Regen erwartet</string>
+    <string name="alert_air">Schlechtere Luft · AQI über 100</string>
+    <string name="alert_morning">Morgenprognose · 07:00</string>
+    <string name="alerts_denied">Erlaube Mitteilungen für Nimbo in den Geräteeinstellungen.</string>
+</resources>

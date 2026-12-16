@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">Ob-havo xabarnomalari</string>
+    <string name="alerts_description">Tanlangan shaharning mahalliy vaqti bo‘yicha. Yomg‘ir va AQI haqida 30 daqiqa oldin xabar beriladi. Yetkazish vaqti prognoz yangilanishi va qurilmaga bog‘liq.</string>
+    <string name="alert_rain">Yomg‘ir kutilmoqda</string>
+    <string name="alert_air">Havo sifati yomonlashadi · AQI 100 dan yuqori</string>
+    <string name="alert_morning">Ertalabki prognoz · 07:00</string>
+    <string name="alerts_denied">Qurilma sozlamalarida Nimbo xabarnomalariga ruxsat bering.</string>
+</resources>

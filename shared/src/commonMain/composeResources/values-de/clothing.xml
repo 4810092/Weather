@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">Was anziehen?</string>
+    <string name="clothing_winter_coat">Wintermantel und Handschuhe.</string>
+    <string name="clothing_warm_jacket">Eine warme Jacke.</string>
+    <string name="clothing_light_jacket">Eine leichte Jacke.</string>
+    <string name="clothing_light_layers">Mehrere dünne Schichten.</string>
+    <string name="clothing_breathable">Leichte, luftige Kleidung.</string>
+    <string name="clothing_wet">Wasserdichte Schuhe sind praktisch.</string>
+</resources>

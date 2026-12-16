@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
@@ -31,6 +32,7 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
@@ -69,6 +71,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
+import uz.ganikhodjaev.weather.shared.PlatformContext
 import uz.ganikhodjaev.weather.shared.layoutDirectionForLanguage
 import uz.ganikhodjaev.weather.shared.model.AirQualityHour
 import uz.ganikhodjaev.weather.shared.model.DailyForecast
@@ -773,6 +776,7 @@ class WeatherScreenAndroidUiTest {
                 onNodeWithText("Back").performClick()
                 onNodeWithText("Settings").assertIsDisplayed()
                 onNodeWithText("Open-source licenses").performScrollTo().performClick()
+                onNodeWithText("Runtime library licenses", substring = true).assertIsDisplayed()
                 runOnUiThread { activity?.onBackPressedDispatcher?.onBackPressed() }
                 onNodeWithText("Settings").assertIsDisplayed()
                 runOnUiThread { activity?.onBackPressedDispatcher?.onBackPressed() }
@@ -989,6 +993,10 @@ class WeatherScreenAndroidUiTest {
                     null
                 }
             )
+            for (kind in listOf("Rain", "Air", "Morning")) {
+                onNodeWithTag("alert-$kind").performScrollTo().assertIsDisplayed()
+                    .assertIsOff().assertHasClickAction()
+            }
             onNodeWithText(
                 "Лицензии открытого ПО"
             ).performScrollTo().assertIsDisplayed().assertHasClickAction()
@@ -1077,6 +1085,7 @@ internal fun TestWeatherScreen(
                 onAddLocationFromFirstForecastTip = onAddLocationFromFirstForecastTip,
                 onDismissFirstForecastTip = onDismissFirstForecastTip,
                 themePreference = theme,
+                alertSettings = { ForecastAlertSettings(PlatformContext(LocalContext.current)) {} },
                 onThemePreferenceChanged = onThemePreferenceChanged
             )
         }

@@ -107,6 +107,7 @@
         <TextView
             android:id="@+id/widget_details"
             android:text="@string/widget_preview_details"
+            android:drawablePadding="6dp"
             android:textAlignment="viewStart"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

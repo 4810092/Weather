@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">Nima kiyish kerak?</string>
+    <string name="clothing_winter_coat">Qishki palto va qo‘lqop.</string>
+    <string name="clothing_warm_jacket">Issiq kurtka.</string>
+    <string name="clothing_light_jacket">Yengil kurtka.</string>
+    <string name="clothing_light_layers">Futbolka va yupqa kofta.</string>
+    <string name="clothing_breathable">Yengil, havo o‘tkazadigan kiyim.</string>
+    <string name="clothing_wet">Suv o‘tkazmaydigan poyabzal kiying.</string>
+</resources>

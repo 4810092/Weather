@@ -1,0 +1,8 @@
+<resources>
+    <string name="alerts_title">天气通知</string>
+    <string name="alerts_description">按所选城市的当地时间，降雨和空气质量提醒会安排在预计变化前 30 分钟。实际送达时间取决于预报更新和设备。</string>
+    <string name="alert_rain">预计有雨</string>
+    <string name="alert_air">空气质量下降 · AQI 超过 100</string>
+    <string name="alert_morning">早间预报 · 07:00</string>
+    <string name="alerts_denied">请在设备设置中允许 Nimbo 发送通知。</string>
+</resources>

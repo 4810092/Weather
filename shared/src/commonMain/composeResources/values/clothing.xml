@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">What to wear?</string>
+    <string name="clothing_winter_coat">A winter coat and gloves.</string>
+    <string name="clothing_warm_jacket">A warm jacket.</string>
+    <string name="clothing_light_jacket">A light jacket.</string>
+    <string name="clothing_light_layers">Light layers.</string>
+    <string name="clothing_breathable">Light, breathable clothing.</string>
+    <string name="clothing_wet">Choose waterproof shoes.</string>
+</resources>

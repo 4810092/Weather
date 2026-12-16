@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">Comment s’habiller ?</string>
+    <string name="clothing_winter_coat">Un manteau d’hiver et des gants.</string>
+    <string name="clothing_warm_jacket">Une veste chaude.</string>
+    <string name="clothing_light_jacket">Une veste légère.</string>
+    <string name="clothing_light_layers">Plusieurs couches fines.</string>
+    <string name="clothing_breathable">Des vêtements légers et respirants.</string>
+    <string name="clothing_wet">Prévoyez des chaussures imperméables.</string>
+</resources>

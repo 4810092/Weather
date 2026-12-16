@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">何を着る？</string>
+    <string name="clothing_winter_coat">冬用のコートと手袋。</string>
+    <string name="clothing_warm_jacket">暖かいジャケット。</string>
+    <string name="clothing_light_jacket">薄手のジャケット。</string>
+    <string name="clothing_light_layers">薄手の服を重ね着。</string>
+    <string name="clothing_breathable">軽くて通気性のよい服。</string>
+    <string name="clothing_wet">防水の靴がおすすめです。</string>
+</resources>

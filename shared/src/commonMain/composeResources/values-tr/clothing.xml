@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">Ne giymeli?</string>
+    <string name="clothing_winter_coat">Kışlık mont ve eldiven.</string>
+    <string name="clothing_warm_jacket">Kalın bir mont.</string>
+    <string name="clothing_light_jacket">İnce bir ceket.</string>
+    <string name="clothing_light_layers">Üst üste birkaç ince kat.</string>
+    <string name="clothing_breathable">Hafif, hava alan giysiler.</string>
+    <string name="clothing_wet">Su geçirmez ayakkabı tercih edin.</string>
+</resources>

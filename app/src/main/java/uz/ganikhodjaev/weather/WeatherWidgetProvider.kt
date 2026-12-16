@@ -7,9 +7,13 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Paint
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.format.DateUtils
+import android.text.style.StyleSpan
 import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
@@ -109,7 +113,13 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         val locale = context.resources.configuration.locales[0]
         val numbers = NumberFormat.getIntegerInstance(locale)
         val temperature = numbers.format(requireNotNull(model.temperature)) + model.temperatureUnit
-        val (icon, label) = conditionResources(requireNotNull(model.weatherCode))
+        val weather = weatherCondition(requireNotNull(model.weatherCode))
+        val (icon, label) = conditionResources(weather)
+        val background = if (model.showsStaleStatus) {
+            R.drawable.widget_background
+        } else {
+            weatherBackground(weather)
+        }
         val condition = context.getString(label)
         val range = if (model.showsDailyRange) {
             context.getString(
@@ -120,13 +130,13 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         } else {
             null
         }
-        val metrics = listOfNotNull(
-            model.rainChance?.let {
-                val percent = NumberFormat.getPercentInstance(locale).format(it / 100.0)
-                context.getString(R.string.widget_precipitation, percent)
-            },
-            model.airQuality?.let { context.getString(R.string.widget_aqi, it) }
-        ).joinToString("  ·  ")
+        val percent = model.rainChance?.let {
+            NumberFormat.getPercentInstance(locale).format(it / 100.0)
+        }
+        val precipitation = percent?.let { context.getString(R.string.widget_precipitation, it) }
+        val airQuality = model.airQuality?.takeUnless { model.showsStaleStatus }
+        val aqiLabel = airQuality?.let { context.getString(R.string.widget_aqi, it) }
+        val metrics = listOfNotNull(aqiLabel, precipitation).joinToString("  ·  ")
         val updated = Date(requireNotNull(model.updatedAtEpochSeconds) * 1000)
         val time = android.text.format.DateFormat.getTimeFormat(context).format(updated)
         val date = DateFormat.getDateInstance(DateFormat.SHORT, locale).format(updated)
@@ -167,10 +177,22 @@ class WeatherWidgetProvider : AppWidgetProvider() {
             height < 150 * fontScale -> 12
             else -> 16
         }
-        val footerWidth = textWidth(context, metrics, 13f) + textWidth(context, status, 12f)
+        // Reserve the marker, its gap and the extra width of the bold AQI label.
+        val markerWidth = if (aqiLabel == null) 0f else 14f + 4f * fontScale
+        val availableWidth = width - 2 * padding
+        val details = if (aqiLabel != null &&
+            percent != null &&
+            textWidth(context, metrics, 13f) + markerWidth > availableWidth
+        ) {
+            "$aqiLabel  ·  $percent"
+        } else {
+            metrics
+        }
+        val footerWidth = textWidth(context, details, 13f) + markerWidth +
+            textWidth(context, status, 12f)
         val inlineStatus = showMetrics &&
             width >= 260 * fontScale &&
-            footerWidth + 16 <= width - 2 * padding
+            footerWidth + 16 <= availableWidth
         val footer = when {
             !slim -> status
             model.showsStaleStatus -> context.getString(R.string.saved_weather_short)
@@ -178,6 +200,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         }
         val inset = (padding * context.resources.displayMetrics.density + 0.5f).toInt()
         return RemoteViews(context.packageName, R.layout.weather_widget).apply {
+            setInt(R.id.widget_root, "setBackgroundResource", background)
             setViewPadding(R.id.widget_root, inset, inset, inset, inset)
             setContentDescription(R.id.widget_root, description)
             setTextViewText(R.id.widget_location, model.location)
@@ -185,7 +208,23 @@ class WeatherWidgetProvider : AppWidgetProvider() {
             setImageViewResource(R.id.widget_icon, icon)
             setTextViewText(R.id.widget_condition, condition)
             setTextViewText(R.id.widget_temperature_range, range)
-            setTextViewText(R.id.widget_details, metrics)
+            val highlighted = SpannableString(details)
+            if (aqiLabel != null) {
+                highlighted.setSpan(
+                    StyleSpan(Typeface.BOLD),
+                    0,
+                    aqiLabel.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+            setTextViewText(R.id.widget_details, highlighted)
+            setTextViewCompoundDrawablesRelative(
+                R.id.widget_details,
+                airQualityMarker(airQuality),
+                0,
+                0,
+                0
+            )
             setTextViewText(R.id.widget_status_inline, status)
             setTextViewText(R.id.widget_status, footer)
             setViewVisibility(R.id.widget_outlook, visible(showOutlook))
@@ -238,7 +277,25 @@ class WeatherWidgetProvider : AppWidgetProvider() {
 
     private fun visible(show: Boolean): Int = if (show) View.VISIBLE else View.GONE
 
-    private fun conditionResources(code: Int): Pair<Int, Int> = when (weatherCondition(code)) {
+    private fun airQualityMarker(aqi: Int?): Int = when {
+        aqi == null -> 0
+        aqi <= 50 -> R.drawable.widget_aqi_good
+        aqi <= 100 -> R.drawable.widget_aqi_moderate
+        else -> R.drawable.widget_aqi_elevated
+    }
+
+    private fun weatherBackground(weather: WeatherCondition): Int = when (weather) {
+        WeatherCondition.Clear, WeatherCondition.MainlyClear -> R.drawable.widget_sky_sun
+        WeatherCondition.Cloudy, WeatherCondition.Fog -> R.drawable.widget_sky_cloud
+        WeatherCondition.Drizzle,
+        WeatherCondition.Rain,
+        WeatherCondition.Showers -> R.drawable.widget_sky_rain
+        WeatherCondition.Snow -> R.drawable.widget_sky_snow
+        WeatherCondition.Thunderstorm -> R.drawable.widget_sky_storm
+        WeatherCondition.Unknown -> R.drawable.widget_background
+    }
+
+    private fun conditionResources(weather: WeatherCondition): Pair<Int, Int> = when (weather) {
         WeatherCondition.Clear -> R.drawable.widget_clear to R.string.widget_condition_clear
         WeatherCondition.MainlyClear ->
             R.drawable.widget_mainly_clear to

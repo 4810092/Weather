@@ -7,6 +7,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isSelected
@@ -36,9 +37,9 @@ class PremiumForecastUiTest {
     fun hourlyAccessibilityDistinguishesMissingPrecipitationFromZero() = withTestLocale("ru-RU") {
         runAndroidComposeUiTest<NimboLocaleTestActivity> {
             val base = premiumState()
-            fun withProbability(missingFields: Int): WeatherUiState.Content {
+            fun withProbability(missingFields: Int, chance: Int = 0): WeatherUiState.Content {
                 val current = base.weather.current.copy(
-                    precipitationProbability = 0,
+                    precipitationProbability = chance,
                     missingFields = missingFields
                 )
                 return base.copy(
@@ -54,9 +55,16 @@ class PremiumForecastUiTest {
             setContent { TestWeatherScreen(state) }
             val unknown = hasContentDescription("Вероятность осадков неизвестна", substring = true)
             onNode(isSelected() and unknown).assertIsDisplayed()
+            val hint = onNodeWithTag("clothing-advice")
+            val outfit = "Что надеть? Лёгкую одежду из дышащей ткани."
+            hint.assertTextEquals(outfit)
             runOnIdle { state = withProbability(0) }
             val zero = hasContentDescription("Вероятность осадков 0 процентов", substring = true)
             onNode(isSelected() and zero).assertIsDisplayed()
+            hint.assertTextEquals(outfit)
+            runOnIdle { state = withProbability(0, chance = 70) }
+            hint.performScrollTo().assertIsDisplayed()
+                .assertTextEquals("$outfit Пригодится непромокаемая обувь.")
         }
     }
 
@@ -136,6 +144,7 @@ class PremiumForecastUiTest {
                     )
                     setContent { TestWeatherScreen(state, scale, theme) }
                     onNodeWithTag("current-temperature").assertIsDisplayed()
+                    onNodeWithTag("clothing-advice").assertExists()
                     if (scale == 1f) {
                         onNodeWithTag("hourly-forecast").assertIsDisplayed()
                         val plot = onNodeWithTag(
@@ -159,6 +168,7 @@ class PremiumForecastUiTest {
                             refreshMessage = UiMessage.RefreshFailedShowingSaved
                         )
                     }
+                    onNodeWithTag("clothing-advice").assertDoesNotExist()
                     captureFeedbackScreenshot("premium-$locale-offline-${scale.toInt()}")
                 }
             }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="clothing_title">穿什么？</string>
+    <string name="clothing_winter_coat">冬季大衣和手套。</string>
+    <string name="clothing_warm_jacket">保暖外套。</string>
+    <string name="clothing_light_jacket">薄外套。</string>
+    <string name="clothing_light_layers">可以叠穿几件薄衣服。</string>
+    <string name="clothing_breathable">轻便透气的衣服。</string>
+    <string name="clothing_wet">建议穿防水鞋。</string>
+</resources>

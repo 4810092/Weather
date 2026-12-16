@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import uz.ganikhodjaev.weather.shared.alerts.cancelForecastAlerts
+import uz.ganikhodjaev.weather.shared.alerts.scheduleForecastAlerts
 import uz.ganikhodjaev.weather.shared.location.rememberDeviceLocationProvider
 import uz.ganikhodjaev.weather.shared.model.ThemePreference
 import uz.ganikhodjaev.weather.shared.onboarding.createOnboardingStateStore
@@ -41,6 +43,7 @@ import uz.ganikhodjaev.weather.shared.resources.Res
 import uz.ganikhodjaev.weather.shared.resources.app_start_unavailable
 import uz.ganikhodjaev.weather.shared.resources.try_again
 import uz.ganikhodjaev.weather.shared.review.considerReviewPrompt
+import uz.ganikhodjaev.weather.shared.ui.ForecastAlertSettings
 import uz.ganikhodjaev.weather.shared.ui.NimboTheme
 import uz.ganikhodjaev.weather.shared.ui.WeatherScreen
 import uz.ganikhodjaev.weather.shared.ui.createThemePreferenceStore
@@ -84,6 +87,7 @@ fun NimboApp(platformContext: PlatformContext) {
             scope,
             automaticRefreshAttemptStore = container.automaticRefreshAttemptStore,
             onWidgetConfigurationChanged = { location, units ->
+                cancelForecastAlerts(platformContext)
                 configureWidgetRefresh(platformContext, location, units)
             }
         )
@@ -111,6 +115,15 @@ fun NimboApp(platformContext: PlatformContext) {
     }
     LaunchedEffect(platformContext, surfaceForecast) {
         surfaceForecast?.let { publishWeatherSnapshot(platformContext, it) }
+    }
+    var reminderRevision by remember { mutableIntStateOf(0) }
+    val content = state as? WeatherUiState.Content
+    LaunchedEffect(content?.weather, content?.displayUnits, reminderRevision, isForeground) {
+        if (content != null && isForeground) {
+            scheduleForecastAlerts(platformContext, content.weather, content.displayUnits) {
+                container.weatherRepository.activeLocation()?.id == content.weather.location.id
+            }
+        }
     }
 
     val reviewEligibleForecastId = (state as? WeatherUiState.Content)
@@ -155,6 +168,9 @@ fun NimboApp(platformContext: PlatformContext) {
                         },
                         onDismissFirstForecastTip = stateHolder::dismissFirstForecastTip,
                         themePreference = themePreference,
+                        alertSettings = {
+                            ForecastAlertSettings(platformContext) { reminderRevision++ }
+                        },
                         onThemePreferenceChanged = { preference: ThemePreference ->
                             themePreferenceStore.write(preference)
                             themePreference = preference
